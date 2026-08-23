@@ -1,0 +1,185 @@
+# 10 – Offene Entscheide und spätere Ausbaupfade
+
+## 1. Zweck
+
+Diese Punkte sind bewusst **nicht** vor Beginn der Kernimplementierung zu entscheiden. Der Code soll Erweiterung erlauben, aber keine hypothetische Komplexität vorwegnehmen.
+
+## 2. Exakte Java-smart2-Detailkompatibilität
+
+Die Grundstrategie ist festgelegt; einzelne Naming-/Trafo-Details müssen mit dem Oracle-Korpus bestimmt werden.
+
+Vorgehen:
+
+1. Minimalmodell schreiben.
+2. Java ili2pg/ili2gpkg mit explizitem smart2 ausführen.
+3. Schema + `T_ILI2DB_*` normalisieren.
+4. C++-Plan vergleichen.
+5. Entscheidung als Test fixieren.
+
+Keine Interpretation allein anhand des Java-Quellcodes, wenn Verhalten ausführbar messbar ist.
+
+## 3. Sequence-Basis 0 oder 1
+
+`T_Seq`-Konvention für LIST/Structures wird in Phase 3 anhand Java-Oracle eindeutig fixiert.
+
+Das IR behandelt Sequenz zunächst als Integer ohne Annahme über Startwert.
+
+## 4. Structure Parent-Storage
+
+Java ili2db hat historisch mehrere Parent-/Attribute-Muster. Der C++-IR modelliert abstrakt `ParentLinkMapping`.
+
+In Phase 3 wird für den smart2-v1-Profile anhand der Java-Metadaten exakt festgelegt:
+
+- per-Property Parent-FK-Spalten vs. generische `T_Parent*`-Spalten,
+- Verhalten bei derselben Structure-Klasse in mehreren Owner-Properties,
+- Verhalten bei polymorphem Parent.
+
+Die Runtime darf davon erst implementiert werden, wenn diese Tests grün sind.
+
+## 5. Referenzstorage bei polymorphen Targets
+
+Mögliche Varianten:
+
+- gemeinsamer `T_Id`-Raum und ein FK-artiges Feld,
+- mehrere Zielspalten,
+- Text-OID bei nicht eindeutigem Ziel.
+
+Für smart2-v1 wird das Java-Verhalten pro Fall empirisch fixiert. `ReferenceMapping` ist absichtlich flexibel genug, mehrere Targets zu kennen.
+
+## 6. Modellpersistierung
+
+Zu klären in Phase 5:
+
+- welche MODEL-Spalten Java 5.5.3 zwingend erwartet,
+- ob komplettes Modellfile, Name/Version oder beides geschrieben wird,
+- Verhalten bei importierten Basismodellen.
+
+Ziel: Export ohne externe Modeldir, wenn Java-kompatible Metadaten dies zulassen.
+
+## 7. iox-cpp WKB→IOM
+
+Initial lokale Implementierung in `ili2db-cpp`.
+
+Nach Phase 7 prüfen:
+
+- ist Decoder allgemein genug?
+- verwendet `duckdb-interlis` ihn ebenfalls sinnvoll?
+- kann eine neue additive `iox::geometry::WkbGeometryConverter`-API entstehen?
+
+Nur dann upstreamen. Bestehende `IomGeometryConverter`-API unverändert lassen.
+
+## 8. Multi-SRS / deferred generics
+
+Nicht im MVP, aber `ModelView::crs(..., GenericBindingSet)` und `CrsBinding` sind vorbereitet.
+
+Später braucht es:
+
+- Context-/Generic-Binding-Auflösung aus ilic.
+- möglicherweise mehrere physische Tabellen/Geometry-Spalten pro EPSG-Variante oder andere Strategie.
+- Java `useEpsgInNames`/SRS assignment Oracle-Analyse.
+
+Das ist ein eigener Feature-Track, nicht Teil der ersten Implementierung.
+
+## 9. Arc-Stroking als Kompatibilitätsprofil
+
+Native Curves sind **kein offener Zukunftsentscheid mehr**: Das MVP erhält INTERLIS-Kreisbögen verlustfrei. PostgreSQL verwendet SQL/MM-/PostGIS-Curves; GeoPackage verwendet die standardisierte Non-Linear Geometry Types Extension.
+
+Offen für später bleibt nur ein explizites verlustbehaftetes Profil, z.B.:
+
+- `portable-stroked-v1`
+
+Dieses Profil dient ausschliesslich der Interoperabilität mit Clients, die nicht-lineare Geometrien nicht lesen können. Es benötigt eine dokumentierte Toleranz und eigene Roundtrip-/Approximationstests. Es darf die verlustfreie Default-Semantik nicht verändern.
+
+## 10. Views
+
+Transferable Views können später wie read/write Transferobjekte behandelt werden, benötigen aber zusätzliche Analyse von:
+
+- View Topics,
+- transient/derived Views,
+- OID-Semantik,
+- Java ili2db Mapping.
+
+Bis dahin fail closed.
+
+## 11. DB Constraints
+
+Nach 1.0 können optionale DB-Constraints ergänzt werden:
+
+- Unique,
+- numeric range,
+- text length/regex soweit sinnvoll,
+- date/time ranges,
+- type discriminator constraints.
+
+Wichtig: Diese sind Datenbankhilfen, **kein Ersatz für INTERLIS-Validierung**.
+
+## 12. Update / Replace / Delete
+
+Java `TransferFromXtf` zeigt erhebliche zusätzliche Komplexität:
+
+- bestehende Dataset/Basket-Ermittlung,
+- Objektvergleich,
+- referenzielle Reihenfolge,
+- Delete across inheritance/secondary tables,
+- import-operation metadata.
+
+Deshalb eigener späterer Track:
+
+1. Dataset delete.
+2. Replace als delete+import in Transaction.
+3. Update mit TID-basiertem Identity lookup.
+4. inkrementelle XTF operations.
+
+Nicht vorher in ImportSession hineinmischen.
+
+## 13. Spatial Index GeoPackage
+
+Nach funktionalem Roundtrip:
+
+- RTree Extension.
+- Trigger.
+- SQLite custom functions für Envelope/Empty, falls nötig.
+- Test mit GDAL/QGIS.
+
+## 14. Naming Profiles
+
+MVP: ein kompatibles Naming.
+
+Später:
+
+- fully qualified.
+- topic-qualified.
+- no optimization.
+
+Jeder neue Naming Profile braucht eigene Metadata-/Cross-Tests.
+
+## 15. Weitere DB-Backends
+
+Der Architekturtest für eine neue DB lautet:
+
+> Kann sie durch `BackendCapabilities`, `SqlDialect`, `Connection`, GeometryBinder und MetadataDialect ergänzt werden, ohne `MappingPlanner` fachlich zu ändern?
+
+Wenn nein, ist zuerst zu prüfen, ob das Problem wirklich fachlich oder nur Backend-Implementation ist.
+
+## 16. DuckDB-Integration
+
+`duckdb-interlis` bleibt unverändert. Später kann es freiwillig Teile von `ili2db::model`/`mapping` verwenden.
+
+Das ist **kein** Ziel des ili2db-cpp MVP und darf nicht als Grund dienen, die neue API auf DuckDB-Bedürfnisse zuzuschneiden.
+
+## 17. C API / Bindings
+
+Erst bei realem Consumer-Bedarf. Eine C API sollte auf `Engine`/Request-Level liegen, nicht den ganzen Mapping-IR ABI-stabil machen.
+
+## 18. Licensing / Clean-room
+
+Das neue Repository sollte die gewünschte eigene Lizenz verwenden können, sofern Dependencies dies erlauben.
+
+Entwicklungsregel:
+
+- Verhalten analysieren.
+- kleine Testfälle gegen Java-Oracle schreiben.
+- C++-Design selbständig implementieren.
+- keine mechanische Zeile-für-Zeile-Übersetzung von LGPL-Java-Klassen.
+
+Die vorliegende Spezifikation beschreibt Verhalten und Architektur, nicht kopierten Quellcode.
