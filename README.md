@@ -91,9 +91,43 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-23, **Phase 0 und Phase 1 abgeschlossen** (Repository, Build,
-Dependency-Canary, `ModelView` und Modellinspektion). Phasenplan:
-`06-implementation-phases.md`.
+Stand: 2026-08-23, **Phasen 0–2 abgeschlossen** (Repository, Build,
+Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für flache
+Klassen). Phasenplan: `06-implementation-phases.md`.
+
+### Phase 2 – RelationalModel für einfache Klassen und primitive Attribute
+
+Umgesetzt:
+
+- `MappingOptions` (Profil `ili2db-smart2-v1`, Inheritance/ArcStorage,
+  Naming-Optionen, Basket-/Dataset-/TID-Optionen, Default-CRS),
+  `BackendCapabilities` mit Factories `postgresCapabilities()` und
+  `geoPackageCapabilities()`.
+- `NamingPolicy`/`NameRegistry`: Normalisierung, Topic-/FQN-Qualifikation,
+  deterministische Kollisionsauflösung, Trunkierung auf das
+  Backend-Identifier-Limit (63), reservierte Systemspaltennamen.
+- `RelationalModel` (immutabel, nur über Builder/Planner konstruierbar),
+  `TableMapping`/`ColumnMapping`/`ClassMapping` mit stabilen, von
+  SQL-Namen getrennten IDs, Systemspalten `T_Id`/`T_basket`/`T_Ili_Tid`,
+  primitive `ScalarMapping`s, Enum als Text, `MetadataPlan`,
+  `MappingValidator` (alle anwendbaren Invarianten aus 03 §19 inkl.
+  vorwärtskompatibler Checks für Phase 3/4), kanonischer JSON-Serializer
+  und `fingerprint()`.
+- `MappingPlanner` mit deterministischen internen Passes
+  (`ModelIndexPass`, `ClassTablePlanningPass`, `PropertyPlanningPass`,
+  `MetadataPlanningPass`, `MappingValidationPass`); gleiche Eingabe ⇒
+  byte-identisches canonical JSON (100×-Test).
+- Fail-closed: Vererbung, Structures, Collections, Referenzen,
+  Assoziationen, Views und Geometrien erzeugen `UnsupportedFeature` mit
+  Modell-/Klassen-/Property-Kontext; unbekannte Profile erzeugen
+  `UnsupportedMappingProfile`.
+- `inspect-mapping --model A.ili [--backend postgres|gpkg] [--format
+  canonical-json]` in allen drei Frontends (Vertrag:
+  `docs/mapping-json.md`).
+- Testkorpus 2xx (21 Fälle: 14 positive flache Modelle inkl.
+  Namenskollisionen, Identifier-Limits, OID/UUIDOID, leere Klassen,
+  transiente Properties; 7 negative Fail-closed-Fälle) mit reviewed
+  Goldens je Backend.
 
 ### Phase 1 – `ModelView` und Modellinspektion
 

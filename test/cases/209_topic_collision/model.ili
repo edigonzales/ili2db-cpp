@@ -1,0 +1,18 @@
+INTERLIS 2.3;
+
+MODEL TopicCollision (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC TopicA =
+    CLASS Thing =
+      aValue : TEXT*10;
+    END Thing;
+  END TopicA;
+
+  TOPIC TopicB =
+    CLASS Thing =
+      bValue : TEXT*10;
+    END Thing;
+  END TopicB;
+
+END TopicCollision.

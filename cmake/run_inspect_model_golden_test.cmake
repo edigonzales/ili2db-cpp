@@ -10,12 +10,18 @@ if(NOT DEFINED ILI2DB_CLI_ILI2PG OR
         "run_inspect_model_golden_test.cmake: required -D variables missing")
 endif()
 
-file(GLOB _ili2db_models "${ILI2DB_TEST_CASES_DIR}/*/model.ili")
-list(SORT _ili2db_models)
+file(GLOB _ili2db_case_dirs "${ILI2DB_TEST_CASES_DIR}/1*")
+list(SORT _ili2db_case_dirs)
+set(_ili2db_models "")
+foreach(_ili2db_case_dir ${_ili2db_case_dirs})
+    if(EXISTS "${_ili2db_case_dir}/model.ili")
+        list(APPEND _ili2db_models "${_ili2db_case_dir}/model.ili")
+    endif()
+endforeach()
 list(LENGTH _ili2db_models _ili2db_model_count)
 if(_ili2db_model_count LESS 12)
     message(FATAL_ERROR
-        "expected at least 12 corpus models, found ${_ili2db_model_count}")
+        "expected at least 12 phase-1 corpus models, found ${_ili2db_model_count}")
 endif()
 
 foreach(_ili2db_model ${_ili2db_models})

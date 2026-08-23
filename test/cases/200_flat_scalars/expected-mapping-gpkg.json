@@ -1,0 +1,335 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "FlatScalars.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "FlatScalars.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "FlatScalars.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.boolattr",
+          "sqlName": "boolattr",
+          "logicalKind": "boolean",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.boolAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.mandatorytext",
+          "sqlName": "mandatorytext",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.mandatoryText"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.textattr",
+          "sqlName": "textattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.textAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.mtextattr",
+          "sqlName": "mtextattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.mtextAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.nameattr",
+          "sqlName": "nameattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.nameAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.enumattr",
+          "sqlName": "enumattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.enumAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.inlineenum",
+          "sqlName": "inlineenum",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.inlineEnum"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.xmlattr",
+          "sqlName": "xmlattr",
+          "logicalKind": "xml",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.xmlAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FlatScalars.Objects.Sample.binattr",
+          "sqlName": "binattr",
+          "logicalKind": "binary",
+          "source": {
+            "property": {
+              "path": "p:FlatScalars.Objects.Sample.binAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "FlatScalars.Objects.Sample",
+      "mainTable": "FlatScalars.Objects.Sample",
+      "inheritance": {
+        "classId": "FlatScalars.Objects.Sample",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "FlatScalars.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "FlatScalars.Objects.Sample.boolAttr",
+        "FlatScalars.Objects.Sample.mandatoryText",
+        "FlatScalars.Objects.Sample.textAttr",
+        "FlatScalars.Objects.Sample.mtextAttr",
+        "FlatScalars.Objects.Sample.nameAttr",
+        "FlatScalars.Objects.Sample.enumAttr",
+        "FlatScalars.Objects.Sample.inlineEnum",
+        "FlatScalars.Objects.Sample.xmlAttr",
+        "FlatScalars.Objects.Sample.binAttr"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.boolAttr",
+      "property": "FlatScalars.Objects.Sample.boolAttr",
+      "path": "p:FlatScalars.Objects.Sample.boolAttr",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.boolattr",
+      "scalarKind": "boolean"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.mandatoryText",
+      "property": "FlatScalars.Objects.Sample.mandatoryText",
+      "path": "p:FlatScalars.Objects.Sample.mandatoryText",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.mandatorytext",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.textAttr",
+      "property": "FlatScalars.Objects.Sample.textAttr",
+      "path": "p:FlatScalars.Objects.Sample.textAttr",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.textattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.mtextAttr",
+      "property": "FlatScalars.Objects.Sample.mtextAttr",
+      "path": "p:FlatScalars.Objects.Sample.mtextAttr",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.mtextattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.nameAttr",
+      "property": "FlatScalars.Objects.Sample.nameAttr",
+      "path": "p:FlatScalars.Objects.Sample.nameAttr",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.nameattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.enumAttr",
+      "property": "FlatScalars.Objects.Sample.enumAttr",
+      "path": "p:FlatScalars.Objects.Sample.enumAttr",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.enumattr",
+      "scalarKind": "enumeration"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.inlineEnum",
+      "property": "FlatScalars.Objects.Sample.inlineEnum",
+      "path": "p:FlatScalars.Objects.Sample.inlineEnum",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.inlineenum",
+      "scalarKind": "enumeration"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.xmlAttr",
+      "property": "FlatScalars.Objects.Sample.xmlAttr",
+      "path": "p:FlatScalars.Objects.Sample.xmlAttr",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.xmlattr",
+      "scalarKind": "xml"
+    },
+    {
+      "kind": "scalar",
+      "id": "FlatScalars.Objects.Sample.binAttr",
+      "property": "FlatScalars.Objects.Sample.binAttr",
+      "path": "p:FlatScalars.Objects.Sample.binAttr",
+      "table": "FlatScalars.Objects.Sample",
+      "column": "FlatScalars.Objects.Sample.binattr",
+      "scalarKind": "binary"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

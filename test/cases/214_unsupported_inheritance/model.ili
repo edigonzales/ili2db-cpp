@@ -1,0 +1,16 @@
+INTERLIS 2.3;
+
+MODEL UnsupportedInheritance (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Base =
+      baseAttr : TEXT*20;
+    END Base;
+
+    CLASS Sub EXTENDS Base =
+      subAttr : TEXT*20;
+    END Sub;
+  END Objects;
+
+END UnsupportedInheritance.

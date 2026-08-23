@@ -1,0 +1,216 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "TwoClasses.Objects.First",
+      "sqlName": "first",
+      "kind": "object",
+      "mappedClass": "TwoClasses.Objects.First",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "TwoClasses.Objects.First.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TwoClasses.Objects.First.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TwoClasses.Objects.First.alpha",
+          "sqlName": "alpha",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TwoClasses.Objects.First.alpha"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "TwoClasses.Objects.Second",
+      "sqlName": "second",
+      "kind": "object",
+      "mappedClass": "TwoClasses.Objects.Second",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "TwoClasses.Objects.Second.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TwoClasses.Objects.Second.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TwoClasses.Objects.Second.beta",
+          "sqlName": "beta",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TwoClasses.Objects.Second.beta"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "TwoClasses.Objects.First",
+      "mainTable": "TwoClasses.Objects.First",
+      "inheritance": {
+        "classId": "TwoClasses.Objects.First",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "TwoClasses.Objects.First"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "TwoClasses.Objects.First.alpha"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "TwoClasses.Objects.Second",
+      "mainTable": "TwoClasses.Objects.Second",
+      "inheritance": {
+        "classId": "TwoClasses.Objects.Second",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "TwoClasses.Objects.Second"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "TwoClasses.Objects.Second.beta"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "TwoClasses.Objects.First.alpha",
+      "property": "TwoClasses.Objects.First.alpha",
+      "path": "p:TwoClasses.Objects.First.alpha",
+      "table": "TwoClasses.Objects.First",
+      "column": "TwoClasses.Objects.First.alpha",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "TwoClasses.Objects.Second.beta",
+      "property": "TwoClasses.Objects.Second.beta",
+      "path": "p:TwoClasses.Objects.Second.beta",
+      "table": "TwoClasses.Objects.Second",
+      "column": "TwoClasses.Objects.Second.beta",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

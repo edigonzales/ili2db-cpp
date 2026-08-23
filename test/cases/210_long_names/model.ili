@@ -1,0 +1,12 @@
+INTERLIS 2.3;
+
+MODEL LongNames (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend =
+      anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit : TEXT*10;
+    END AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend;
+  END Objects;
+
+END LongNames.

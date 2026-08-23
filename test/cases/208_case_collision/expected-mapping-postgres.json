@@ -1,0 +1,216 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "CaseCollision.Objects.FOO",
+      "sqlName": "foo",
+      "kind": "object",
+      "mappedClass": "CaseCollision.Objects.FOO",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CaseCollision.Objects.FOO.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CaseCollision.Objects.FOO.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CaseCollision.Objects.FOO.other",
+          "sqlName": "other",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:CaseCollision.Objects.FOO.other"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "CaseCollision.Objects.Foo",
+      "sqlName": "objects_foo",
+      "kind": "object",
+      "mappedClass": "CaseCollision.Objects.Foo",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CaseCollision.Objects.Foo.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CaseCollision.Objects.Foo.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CaseCollision.Objects.Foo.value",
+          "sqlName": "value",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:CaseCollision.Objects.Foo.value"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "CaseCollision.Objects.FOO",
+      "mainTable": "CaseCollision.Objects.FOO",
+      "inheritance": {
+        "classId": "CaseCollision.Objects.FOO",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "CaseCollision.Objects.FOO"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "CaseCollision.Objects.FOO.other"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "CaseCollision.Objects.Foo",
+      "mainTable": "CaseCollision.Objects.Foo",
+      "inheritance": {
+        "classId": "CaseCollision.Objects.Foo",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "CaseCollision.Objects.Foo"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "CaseCollision.Objects.Foo.value"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "CaseCollision.Objects.FOO.other",
+      "property": "CaseCollision.Objects.FOO.other",
+      "path": "p:CaseCollision.Objects.FOO.other",
+      "table": "CaseCollision.Objects.FOO",
+      "column": "CaseCollision.Objects.FOO.other",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "CaseCollision.Objects.Foo.value",
+      "property": "CaseCollision.Objects.Foo.value",
+      "path": "p:CaseCollision.Objects.Foo.value",
+      "table": "CaseCollision.Objects.Foo",
+      "column": "CaseCollision.Objects.Foo.value",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

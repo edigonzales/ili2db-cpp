@@ -1,0 +1,110 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "EmptyClass.Objects.Bare",
+      "sqlName": "bare",
+      "kind": "object",
+      "mappedClass": "EmptyClass.Objects.Bare",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "EmptyClass.Objects.Bare.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "EmptyClass.Objects.Bare.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "EmptyClass.Objects.Bare",
+      "mainTable": "EmptyClass.Objects.Bare",
+      "inheritance": {
+        "classId": "EmptyClass.Objects.Bare",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "EmptyClass.Objects.Bare"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

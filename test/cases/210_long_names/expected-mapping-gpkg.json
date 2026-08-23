@@ -1,0 +1,135 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+      "sqlName": "aclasswithanextremelylongnamethatexceedstheidentifierlimitofthe",
+      "kind": "object",
+      "mappedClass": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anattributewithanextremelylongnamethatalsoexceedstheidentifierl",
+          "sqlName": "anattributewithanextremelylongnamethatalsoexceedstheidentifierl",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+      "mainTable": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+      "inheritance": {
+        "classId": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit",
+      "property": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit",
+      "path": "p:LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit",
+      "table": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+      "column": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anattributewithanextremelylongnamethatalsoexceedstheidentifierl",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

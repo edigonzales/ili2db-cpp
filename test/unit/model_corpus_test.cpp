@@ -58,6 +58,12 @@ int main(int argc, char** argv) {
     std::vector<std::filesystem::path> models;
     for (const auto& entry :
          std::filesystem::directory_iterator(casesDir)) {
+        const std::string caseName = entry.path().filename().string();
+        // Phase 1 golden cases: the 1xx series. Mapping cases (2xx) have
+        // their own corpus test with mapping goldens.
+        if (caseName.empty() || caseName[0] != '1') {
+            continue;
+        }
         const std::filesystem::path model = entry.path() / "model.ili";
         if (std::filesystem::exists(model)) {
             models.push_back(model);

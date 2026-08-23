@@ -1,0 +1,11 @@
+INTERLIS 2.3;
+
+MODEL EmptyClass (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Bare =
+    END Bare;
+  END Objects;
+
+END EmptyClass.

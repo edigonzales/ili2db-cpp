@@ -1,0 +1,16 @@
+INTERLIS 2.4;
+
+MODEL UnsupportedReference (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Target =
+      name : TEXT*20;
+    END Target;
+
+    CLASS Holder =
+      ref : REFERENCE TO Target;
+    END Holder;
+  END Objects;
+
+END UnsupportedReference.

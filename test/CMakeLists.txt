@@ -70,6 +70,65 @@ ili2db_set_warnings(ili2db_model_corpus_test)
 add_test(NAME ili2db_model_corpus COMMAND ili2db_model_corpus_test)
 set_tests_properties(ili2db_model_corpus PROPERTIES LABELS "unit")
 
+# Phase 2: mapping core (flat scalar classes).
+add_executable(ili2db_mapping_options_test unit/mapping_options_test.cpp)
+target_link_libraries(ili2db_mapping_options_test PRIVATE ili2db::mapping)
+target_include_directories(ili2db_mapping_options_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_mapping_options_test)
+add_test(NAME ili2db_mapping_options COMMAND ili2db_mapping_options_test)
+set_tests_properties(ili2db_mapping_options PROPERTIES LABELS "unit")
+
+add_executable(ili2db_naming_test unit/naming_test.cpp)
+target_link_libraries(ili2db_naming_test PRIVATE ili2db::mapping)
+target_include_directories(ili2db_naming_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_naming_test)
+add_test(NAME ili2db_naming COMMAND ili2db_naming_test)
+set_tests_properties(ili2db_naming PROPERTIES LABELS "unit")
+
+add_executable(ili2db_mapping_flat_test unit/mapping_flat_test.cpp)
+target_link_libraries(ili2db_mapping_flat_test PRIVATE ili2db::mapping)
+target_include_directories(ili2db_mapping_flat_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_mapping_flat_test)
+add_test(NAME ili2db_mapping_flat COMMAND ili2db_mapping_flat_test)
+set_tests_properties(ili2db_mapping_flat PROPERTIES LABELS "unit")
+
+add_executable(ili2db_mapping_validator_test
+    unit/mapping_validator_test.cpp)
+target_link_libraries(ili2db_mapping_validator_test PRIVATE ili2db::mapping)
+target_include_directories(ili2db_mapping_validator_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_mapping_validator_test)
+add_test(NAME ili2db_mapping_validator COMMAND ili2db_mapping_validator_test)
+set_tests_properties(ili2db_mapping_validator PROPERTIES LABELS "unit")
+
+add_executable(ili2db_mapping_corpus_test unit/mapping_corpus_test.cpp)
+target_link_libraries(ili2db_mapping_corpus_test PRIVATE ili2db::mapping)
+target_include_directories(ili2db_mapping_corpus_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+target_compile_definitions(ili2db_mapping_corpus_test PRIVATE
+    ILI2DB_TEST_CASES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/cases")
+ili2db_set_warnings(ili2db_mapping_corpus_test)
+add_test(NAME ili2db_mapping_corpus COMMAND ili2db_mapping_corpus_test)
+set_tests_properties(ili2db_mapping_corpus PROPERTIES LABELS "unit")
+
+# CLI golden test: inspect-mapping must match the reviewed goldens for both
+# backends, and negative cases must fail closed through the CLI.
+if(ILI2DB_BUILD_CLI)
+    add_test(
+        NAME ili2db_inspect_mapping_cli_golden
+        COMMAND "${CMAKE_COMMAND}"
+            "-DILI2DB_CLI_ILI2PG=$<TARGET_FILE:ili2pg>"
+            "-DILI2DB_TEST_CASES_DIR=${CMAKE_CURRENT_SOURCE_DIR}/cases"
+            -P "${PROJECT_SOURCE_DIR}/cmake/run_inspect_mapping_golden_test.cmake"
+    )
+    set_tests_properties(ili2db_inspect_mapping_cli_golden PROPERTIES
+        LABELS "cli;golden"
+    )
+endif()
+
 # CLI golden test: the inspect-model command output must match the reviewed
 # golden files byte for byte.
 if(ILI2DB_BUILD_CLI)

@@ -1,0 +1,152 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "OidStandard.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "OidStandard.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "OidStandard.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidStandard.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidStandard.Objects.Sample.T_Ili_Tid",
+          "sqlName": "T_Ili_Tid",
+          "logicalKind": "string",
+          "source": {
+            "system": "iliTid"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidStandard.Objects.Sample.name",
+          "sqlName": "name",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:OidStandard.Objects.Sample.name"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "OidStandard.Objects.Sample",
+      "mainTable": "OidStandard.Objects.Sample",
+      "inheritance": {
+        "classId": "OidStandard.Objects.Sample",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "OidStandard.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": {
+        "column": "OidStandard.Objects.Sample.T_Ili_Tid",
+        "domain": "INTERLIS.STANDARDOID",
+        "uuid": false
+      },
+      "properties": [
+        "OidStandard.Objects.Sample.name"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "OidStandard.Objects.Sample.name",
+      "property": "OidStandard.Objects.Sample.name",
+      "path": "p:OidStandard.Objects.Sample.name",
+      "table": "OidStandard.Objects.Sample",
+      "column": "OidStandard.Objects.Sample.name",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

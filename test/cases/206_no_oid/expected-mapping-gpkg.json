@@ -1,0 +1,135 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "NoOidModel.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "NoOidModel.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "NoOidModel.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "NoOidModel.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "NoOidModel.Objects.Sample.name",
+          "sqlName": "name",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:NoOidModel.Objects.Sample.name"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "NoOidModel.Objects.Sample",
+      "mainTable": "NoOidModel.Objects.Sample",
+      "inheritance": {
+        "classId": "NoOidModel.Objects.Sample",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "NoOidModel.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "NoOidModel.Objects.Sample.name"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "NoOidModel.Objects.Sample.name",
+      "property": "NoOidModel.Objects.Sample.name",
+      "path": "p:NoOidModel.Objects.Sample.name",
+      "table": "NoOidModel.Objects.Sample",
+      "column": "NoOidModel.Objects.Sample.name",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

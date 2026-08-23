@@ -1,0 +1,23 @@
+INTERLIS 2.3;
+
+MODEL FlatScalars (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    Color = (red, green, blue);
+
+  TOPIC Objects =
+    CLASS Sample =
+      boolAttr : BOOLEAN;
+      mandatoryText : MANDATORY TEXT*40;
+      textAttr : TEXT*40;
+      mtextAttr : MTEXT;
+      nameAttr : NAME;
+      enumAttr : Color;
+      inlineEnum : (one, two, three);
+      xmlAttr : BLACKBOX XML;
+      binAttr : BLACKBOX BINARY;
+    END Sample;
+  END Objects;
+
+END FlatScalars.

@@ -2,7 +2,9 @@
 
 #include "ili2db/core/Config.h"
 #include "ili2db/core/DependencyInfo.h"
+#include "ili2db/core/Error.h"
 #include "ili2db/core/Version.h"
+#include "ili2db/mapping/MappingPlanner.h"
 #include "ili2db/model/ModelInspection.h"
 #include "ili2db/model/ModelView.h"
 
@@ -112,19 +114,29 @@ void printUsage(std::FILE* out, const std::string& program,
     std::fprintf(out,
                  "Usage: %s <command>\n"
                  "\n"
-                 "%s %s - ili2db-cpp INTERLIS-2 transfer (phase 1)\n"
+                 "%s %s - ili2db-cpp INTERLIS-2 transfer (phase 2)\n"
                  "\n"
                  "Commands:\n"
-                 "  version        Print version information of this program and "
-                 "its dependencies\n"
-                 "  doctor         Report build, dependency and backend status\n"
-                 "  inspect-model  Inspect INTERLIS model files as canonical "
+                 "  version         Print version information of this program "
+                 "and its dependencies\n"
+                 "  doctor          Report build, dependency and backend "
+                 "status\n"
+                 "  inspect-model   Inspect INTERLIS model files as canonical "
                  "JSON\n"
-                 "  help           Show this help\n"
+                 "  inspect-mapping Inspect the relational mapping as "
+                 "canonical JSON\n"
+                 "  help            Show this help\n"
                  "\n"
                  "inspect-model options:\n"
                  "  --model <file>  INTERLIS model file (.ili), repeatable\n"
-                 "  --format json   Output format (only json is supported)\n",
+                 "  --format json   Output format (only json is supported)\n"
+                 "\n"
+                 "inspect-mapping options:\n"
+                 "  --model <file>  INTERLIS model file (.ili), repeatable\n"
+                 "  --format canonical-json\n"
+                 "                  Output format (only canonical-json)\n"
+                 "  --backend postgres|gpkg\n"
+                 "                  Backend capabilities (default: postgres)\n",
                  program.c_str(), program.c_str(), ili2db::version());
 
     const char* backendNote = "";
@@ -173,6 +185,25 @@ bool readModelFile(const std::string& path, std::string& content) {
     return true;
 }
 
+void printCompilationDiagnostics(
+    const ilic::ModelCompilation& compilation) {
+    for (const ilic::Diagnostic& diagnostic :
+         compilation.result().diagnostics) {
+        std::fprintf(stderr, "error [%s]: %s\n", diagnostic.code.c_str(),
+                     diagnostic.message.c_str());
+        if (diagnostic.range.valid && !diagnostic.range.uri.empty()) {
+            std::fprintf(stderr, "  at %s:%zu:%zu\n",
+                         diagnostic.range.uri.c_str(),
+                         diagnostic.range.start.line,
+                         diagnostic.range.start.character);
+        }
+    }
+    if (!compilation.result().missingModels.empty()) {
+        std::fprintf(stderr, "error: missing models: %s\n",
+                     compilation.result().missingModels[0].c_str());
+    }
+}
+
 int runInspectModel(const std::vector<std::string>& modelFiles,
                     const std::string& format) {
     if (format != "json") {
@@ -201,22 +232,7 @@ int runInspectModel(const std::vector<std::string>& modelFiles,
 
     ilic::ModelCompilation compilation(std::move(input));
     if (!compilation.success()) {
-        for (const ilic::Diagnostic& diagnostic :
-             compilation.result().diagnostics) {
-            std::fprintf(stderr, "error [%s]: %s\n",
-                         diagnostic.code.c_str(),
-                         diagnostic.message.c_str());
-            if (diagnostic.range.valid && !diagnostic.range.uri.empty()) {
-                std::fprintf(stderr, "  at %s:%zu:%zu\n",
-                             diagnostic.range.uri.c_str(),
-                             diagnostic.range.start.line,
-                             diagnostic.range.start.character);
-            }
-        }
-        if (!compilation.result().missingModels.empty()) {
-            std::fprintf(stderr, "error: missing models: %s\n",
-                         compilation.result().missingModels[0].c_str());
-        }
+        printCompilationDiagnostics(compilation);
         return 1;
     }
 
@@ -226,6 +242,72 @@ int runInspectModel(const std::vector<std::string>& modelFiles,
     const std::string json = ili2db::model::toCanonicalJson(inspection);
     std::fwrite(json.data(), 1, json.size(), stdout);
     return 0;
+}
+
+int runInspectMapping(const std::vector<std::string>& modelFiles,
+                      const std::string& format,
+                      const std::string& backend) {
+    if (format != "canonical-json") {
+        std::fprintf(stderr,
+                     "error: unsupported format '%s' (only "
+                     "'canonical-json' is supported)\n",
+                     format.c_str());
+        return 2;
+    }
+    if (backend != "postgres" && backend != "gpkg") {
+        std::fprintf(stderr,
+                     "error: unsupported backend '%s' (supported: postgres, "
+                     "gpkg)\n",
+                     backend.c_str());
+        return 2;
+    }
+    if (modelFiles.empty()) {
+        std::fprintf(stderr,
+                     "error: inspect-mapping requires at least one --model "
+                     "<file>\n");
+        return 2;
+    }
+
+    ilic::ModelCompilationInput input;
+    for (const std::string& path : modelFiles) {
+        std::string content;
+        if (!readModelFile(path, content)) {
+            return 1;
+        }
+        input.sources.push_back({path, std::move(content), 0});
+        input.request.roots.push_back(path);
+    }
+
+    ilic::ModelCompilation compilation(std::move(input));
+    if (!compilation.success()) {
+        printCompilationDiagnostics(compilation);
+        return 1;
+    }
+
+    try {
+        const ili2db::model::ModelView view(compilation.models());
+        const ili2db::mapping::BackendCapabilities capabilities =
+            backend == "gpkg" ? ili2db::mapping::geoPackageCapabilities()
+                              : ili2db::mapping::postgresCapabilities();
+        ili2db::mapping::MappingPlanner planner(
+            view, ili2db::mapping::MappingOptions{}, capabilities);
+        const ili2db::mapping::RelationalModel model = planner.plan();
+        const std::string json = model.canonicalJson();
+        std::fwrite(json.data(), 1, json.size(), stdout);
+        return 0;
+    } catch (const ili2db::Ili2dbError& error) {
+        std::fprintf(stderr, "error: %s (%s)\n", error.what(),
+                     ili2db::errorCodeName(error.code()));
+        if (error.context().classFqn) {
+            std::fprintf(stderr, "  class: %s\n",
+                         error.context().classFqn->c_str());
+        }
+        if (error.context().propertyFqn) {
+            std::fprintf(stderr, "  property: %s\n",
+                         error.context().propertyFqn->c_str());
+        }
+        return 1;
+    }
 }
 
 } // namespace
@@ -273,6 +355,34 @@ int CliApplication::run(int argc, char** argv) {
             }
         }
         return runInspectModel(models, format);
+    }
+    if (command == "inspect-mapping") {
+        std::vector<std::string> models;
+        std::string format = "canonical-json";
+        std::string backend = "postgres";
+        for (int i = 2; i < argc; ++i) {
+            const std::string_view option = argv[i];
+            if (option == "--model" && i + 1 < argc) {
+                models.emplace_back(argv[++i]);
+            } else if (option.rfind("--model=", 0) == 0) {
+                models.emplace_back(option.substr(8));
+            } else if (option == "--format" && i + 1 < argc) {
+                format = argv[++i];
+            } else if (option.rfind("--format=", 0) == 0) {
+                format = std::string(option.substr(9));
+            } else if (option == "--backend" && i + 1 < argc) {
+                backend = argv[++i];
+            } else if (option.rfind("--backend=", 0) == 0) {
+                backend = std::string(option.substr(10));
+            } else {
+                std::fprintf(stderr, "%s: unknown option '%s'\n",
+                             program.c_str(), argv[i]);
+                std::fprintf(stderr, "Run '%s help' for usage.\n",
+                             program.c_str());
+                return kExitUnknownCommand;
+            }
+        }
+        return runInspectMapping(models, format, backend);
     }
 
     std::fprintf(stderr, "%s: unknown command '%s'\n", program.c_str(),

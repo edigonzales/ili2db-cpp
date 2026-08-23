@@ -1,0 +1,16 @@
+INTERLIS 2.3;
+
+MODEL CaseCollision (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Foo =
+      value : TEXT*10;
+    END Foo;
+
+    CLASS FOO =
+      other : TEXT*10;
+    END FOO;
+  END Objects;
+
+END CaseCollision.

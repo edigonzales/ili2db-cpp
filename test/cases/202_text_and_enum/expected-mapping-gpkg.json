@@ -1,0 +1,235 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "TextAndEnum.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "TextAndEnum.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "TextAndEnum.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TextAndEnum.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TextAndEnum.Objects.Sample.singlechar",
+          "sqlName": "singlechar",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TextAndEnum.Objects.Sample.singleChar"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 1,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TextAndEnum.Objects.Sample.shorttext",
+          "sqlName": "shorttext",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TextAndEnum.Objects.Sample.shortText"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TextAndEnum.Objects.Sample.longtext",
+          "sqlName": "longtext",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TextAndEnum.Objects.Sample.longText"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 300,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TextAndEnum.Objects.Sample.hugetext",
+          "sqlName": "hugetext",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TextAndEnum.Objects.Sample.hugeText"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10000,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TextAndEnum.Objects.Sample.weekday",
+          "sqlName": "weekday",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TextAndEnum.Objects.Sample.weekday"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "TextAndEnum.Objects.Sample",
+      "mainTable": "TextAndEnum.Objects.Sample",
+      "inheritance": {
+        "classId": "TextAndEnum.Objects.Sample",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "TextAndEnum.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "TextAndEnum.Objects.Sample.singleChar",
+        "TextAndEnum.Objects.Sample.shortText",
+        "TextAndEnum.Objects.Sample.longText",
+        "TextAndEnum.Objects.Sample.hugeText",
+        "TextAndEnum.Objects.Sample.weekday"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "TextAndEnum.Objects.Sample.singleChar",
+      "property": "TextAndEnum.Objects.Sample.singleChar",
+      "path": "p:TextAndEnum.Objects.Sample.singleChar",
+      "table": "TextAndEnum.Objects.Sample",
+      "column": "TextAndEnum.Objects.Sample.singlechar",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "TextAndEnum.Objects.Sample.shortText",
+      "property": "TextAndEnum.Objects.Sample.shortText",
+      "path": "p:TextAndEnum.Objects.Sample.shortText",
+      "table": "TextAndEnum.Objects.Sample",
+      "column": "TextAndEnum.Objects.Sample.shorttext",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "TextAndEnum.Objects.Sample.longText",
+      "property": "TextAndEnum.Objects.Sample.longText",
+      "path": "p:TextAndEnum.Objects.Sample.longText",
+      "table": "TextAndEnum.Objects.Sample",
+      "column": "TextAndEnum.Objects.Sample.longtext",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "TextAndEnum.Objects.Sample.hugeText",
+      "property": "TextAndEnum.Objects.Sample.hugeText",
+      "path": "p:TextAndEnum.Objects.Sample.hugeText",
+      "table": "TextAndEnum.Objects.Sample",
+      "column": "TextAndEnum.Objects.Sample.hugetext",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "TextAndEnum.Objects.Sample.weekday",
+      "property": "TextAndEnum.Objects.Sample.weekday",
+      "path": "p:TextAndEnum.Objects.Sample.weekday",
+      "table": "TextAndEnum.Objects.Sample",
+      "column": "TextAndEnum.Objects.Sample.weekday",
+      "scalarKind": "enumeration"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

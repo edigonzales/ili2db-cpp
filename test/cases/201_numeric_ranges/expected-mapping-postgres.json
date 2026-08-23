@@ -1,0 +1,266 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "NumericRanges.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "NumericRanges.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "NumericRanges.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "NumericRanges.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "NumericRanges.Objects.Sample.int32attr",
+          "sqlName": "int32attr",
+          "logicalKind": "int32",
+          "source": {
+            "property": {
+              "path": "p:NumericRanges.Objects.Sample.int32Attr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "NumericRanges.Objects.Sample.int32edgeattr",
+          "sqlName": "int32edgeattr",
+          "logicalKind": "int32",
+          "source": {
+            "property": {
+              "path": "p:NumericRanges.Objects.Sample.int32EdgeAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "NumericRanges.Objects.Sample.int64attr",
+          "sqlName": "int64attr",
+          "logicalKind": "int64",
+          "source": {
+            "property": {
+              "path": "p:NumericRanges.Objects.Sample.int64Attr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "NumericRanges.Objects.Sample.smalldecimal",
+          "sqlName": "smalldecimal",
+          "logicalKind": "decimal",
+          "source": {
+            "property": {
+              "path": "p:NumericRanges.Objects.Sample.smallDecimal"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": {
+            "precision": 4,
+            "scale": 2
+          },
+          "geometry": null
+        },
+        {
+          "id": "NumericRanges.Objects.Sample.largedecimal",
+          "sqlName": "largedecimal",
+          "logicalKind": "decimal",
+          "source": {
+            "property": {
+              "path": "p:NumericRanges.Objects.Sample.largeDecimal"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": {
+            "precision": 18,
+            "scale": 6
+          },
+          "geometry": null
+        },
+        {
+          "id": "NumericRanges.Objects.Sample.unboundedattr",
+          "sqlName": "unboundedattr",
+          "logicalKind": "double",
+          "source": {
+            "property": {
+              "path": "p:NumericRanges.Objects.Sample.unboundedAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "NumericRanges.Objects.Sample",
+      "mainTable": "NumericRanges.Objects.Sample",
+      "inheritance": {
+        "classId": "NumericRanges.Objects.Sample",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "NumericRanges.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "NumericRanges.Objects.Sample.int32Attr",
+        "NumericRanges.Objects.Sample.int32EdgeAttr",
+        "NumericRanges.Objects.Sample.int64Attr",
+        "NumericRanges.Objects.Sample.smallDecimal",
+        "NumericRanges.Objects.Sample.largeDecimal",
+        "NumericRanges.Objects.Sample.unboundedAttr"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "NumericRanges.Objects.Sample.int32Attr",
+      "property": "NumericRanges.Objects.Sample.int32Attr",
+      "path": "p:NumericRanges.Objects.Sample.int32Attr",
+      "table": "NumericRanges.Objects.Sample",
+      "column": "NumericRanges.Objects.Sample.int32attr",
+      "scalarKind": "integer"
+    },
+    {
+      "kind": "scalar",
+      "id": "NumericRanges.Objects.Sample.int32EdgeAttr",
+      "property": "NumericRanges.Objects.Sample.int32EdgeAttr",
+      "path": "p:NumericRanges.Objects.Sample.int32EdgeAttr",
+      "table": "NumericRanges.Objects.Sample",
+      "column": "NumericRanges.Objects.Sample.int32edgeattr",
+      "scalarKind": "integer"
+    },
+    {
+      "kind": "scalar",
+      "id": "NumericRanges.Objects.Sample.int64Attr",
+      "property": "NumericRanges.Objects.Sample.int64Attr",
+      "path": "p:NumericRanges.Objects.Sample.int64Attr",
+      "table": "NumericRanges.Objects.Sample",
+      "column": "NumericRanges.Objects.Sample.int64attr",
+      "scalarKind": "integer"
+    },
+    {
+      "kind": "scalar",
+      "id": "NumericRanges.Objects.Sample.smallDecimal",
+      "property": "NumericRanges.Objects.Sample.smallDecimal",
+      "path": "p:NumericRanges.Objects.Sample.smallDecimal",
+      "table": "NumericRanges.Objects.Sample",
+      "column": "NumericRanges.Objects.Sample.smalldecimal",
+      "scalarKind": "decimal"
+    },
+    {
+      "kind": "scalar",
+      "id": "NumericRanges.Objects.Sample.largeDecimal",
+      "property": "NumericRanges.Objects.Sample.largeDecimal",
+      "path": "p:NumericRanges.Objects.Sample.largeDecimal",
+      "table": "NumericRanges.Objects.Sample",
+      "column": "NumericRanges.Objects.Sample.largedecimal",
+      "scalarKind": "decimal"
+    },
+    {
+      "kind": "scalar",
+      "id": "NumericRanges.Objects.Sample.unboundedAttr",
+      "property": "NumericRanges.Objects.Sample.unboundedAttr",
+      "path": "p:NumericRanges.Objects.Sample.unboundedAttr",
+      "table": "NumericRanges.Objects.Sample",
+      "column": "NumericRanges.Objects.Sample.unboundedattr",
+      "scalarKind": "double"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

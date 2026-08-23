@@ -1,0 +1,15 @@
+INTERLIS 2.3;
+
+MODEL UnsupportedGeometry (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    Coord2 = COORD 2460000.000 .. 2870000.000 [m], 1045000.000 .. 1310000.000 [m];
+
+  TOPIC Objects =
+    CLASS Geo =
+      point : Coord2;
+    END Geo;
+  END Objects;
+
+END UnsupportedGeometry.

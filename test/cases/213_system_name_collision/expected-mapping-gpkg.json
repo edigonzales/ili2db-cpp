@@ -1,0 +1,185 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "SystemNameCollision.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "SystemNameCollision.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "SystemNameCollision.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "SystemNameCollision.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "SystemNameCollision.Objects.Sample.t_id_1",
+          "sqlName": "t_id_1",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:SystemNameCollision.Objects.Sample.T_Id"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "SystemNameCollision.Objects.Sample.t_basket_1",
+          "sqlName": "t_basket_1",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:SystemNameCollision.Objects.Sample.t_basket"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "SystemNameCollision.Objects.Sample.normal",
+          "sqlName": "normal",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:SystemNameCollision.Objects.Sample.normal"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "SystemNameCollision.Objects.Sample",
+      "mainTable": "SystemNameCollision.Objects.Sample",
+      "inheritance": {
+        "classId": "SystemNameCollision.Objects.Sample",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "SystemNameCollision.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "SystemNameCollision.Objects.Sample.T_Id",
+        "SystemNameCollision.Objects.Sample.t_basket",
+        "SystemNameCollision.Objects.Sample.normal"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "SystemNameCollision.Objects.Sample.T_Id",
+      "property": "SystemNameCollision.Objects.Sample.T_Id",
+      "path": "p:SystemNameCollision.Objects.Sample.T_Id",
+      "table": "SystemNameCollision.Objects.Sample",
+      "column": "SystemNameCollision.Objects.Sample.t_id_1",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "SystemNameCollision.Objects.Sample.t_basket",
+      "property": "SystemNameCollision.Objects.Sample.t_basket",
+      "path": "p:SystemNameCollision.Objects.Sample.t_basket",
+      "table": "SystemNameCollision.Objects.Sample",
+      "column": "SystemNameCollision.Objects.Sample.t_basket_1",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "SystemNameCollision.Objects.Sample.normal",
+      "property": "SystemNameCollision.Objects.Sample.normal",
+      "path": "p:SystemNameCollision.Objects.Sample.normal",
+      "table": "SystemNameCollision.Objects.Sample",
+      "column": "SystemNameCollision.Objects.Sample.normal",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "FormattedDates.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "FormattedDates.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "FormattedDates.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FormattedDates.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FormattedDates.Objects.Sample.adate",
+          "sqlName": "adate",
+          "logicalKind": "date",
+          "source": {
+            "property": {
+              "path": "p:FormattedDates.Objects.Sample.aDate"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FormattedDates.Objects.Sample.atime",
+          "sqlName": "atime",
+          "logicalKind": "time",
+          "source": {
+            "property": {
+              "path": "p:FormattedDates.Objects.Sample.aTime"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FormattedDates.Objects.Sample.adatetime",
+          "sqlName": "adatetime",
+          "logicalKind": "timestamp",
+          "source": {
+            "property": {
+              "path": "p:FormattedDates.Objects.Sample.aDateTime"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "FormattedDates.Objects.Sample.customcode",
+          "sqlName": "customcode",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:FormattedDates.Objects.Sample.customCode"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "FormattedDates.Objects.Sample",
+      "mainTable": "FormattedDates.Objects.Sample",
+      "inheritance": {
+        "classId": "FormattedDates.Objects.Sample",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "FormattedDates.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "FormattedDates.Objects.Sample.aDate",
+        "FormattedDates.Objects.Sample.aTime",
+        "FormattedDates.Objects.Sample.aDateTime",
+        "FormattedDates.Objects.Sample.customCode"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "FormattedDates.Objects.Sample.aDate",
+      "property": "FormattedDates.Objects.Sample.aDate",
+      "path": "p:FormattedDates.Objects.Sample.aDate",
+      "table": "FormattedDates.Objects.Sample",
+      "column": "FormattedDates.Objects.Sample.adate",
+      "scalarKind": "formatted"
+    },
+    {
+      "kind": "scalar",
+      "id": "FormattedDates.Objects.Sample.aTime",
+      "property": "FormattedDates.Objects.Sample.aTime",
+      "path": "p:FormattedDates.Objects.Sample.aTime",
+      "table": "FormattedDates.Objects.Sample",
+      "column": "FormattedDates.Objects.Sample.atime",
+      "scalarKind": "formatted"
+    },
+    {
+      "kind": "scalar",
+      "id": "FormattedDates.Objects.Sample.aDateTime",
+      "property": "FormattedDates.Objects.Sample.aDateTime",
+      "path": "p:FormattedDates.Objects.Sample.aDateTime",
+      "table": "FormattedDates.Objects.Sample",
+      "column": "FormattedDates.Objects.Sample.adatetime",
+      "scalarKind": "formatted"
+    },
+    {
+      "kind": "scalar",
+      "id": "FormattedDates.Objects.Sample.customCode",
+      "property": "FormattedDates.Objects.Sample.customCode",
+      "path": "p:FormattedDates.Objects.Sample.customCode",
+      "table": "FormattedDates.Objects.Sample",
+      "column": "FormattedDates.Objects.Sample.customcode",
+      "scalarKind": "formatted"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

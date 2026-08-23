@@ -1,0 +1,79 @@
+# Canonisches JSON von `inspect-mapping`
+
+Status: **normativ für den Golden-Test-Vertrag**  
+Stand: 2026-08-23  
+Phase: 2
+
+## 1. Zweck
+
+`ili2pg inspect-mapping --model A.ili [--backend postgres|gpkg]
+[--format canonical-json]` schreibt die kanonische JSON-Beschreibung des
+geplanten `RelationalModel` nach stdout. Für jeden positiven Phase-2-Fall
+(`test/cases/2xx/`) ist die Ausgabe je Backend als reviewed Golden
+`expected-mapping-postgres.json` / `expected-mapping-gpkg.json` gespeichert
+und wird byte-identisch verglichen.
+
+Vertragsanforderungen (07 §5): keine Pointer/Adressen, keine Build-Pfade,
+stabile ID-/Objektreihenfolge, `BackendCapabilities` explizit,
+Profile-Version enthalten. Golden-Updates sind bewusste Review-Schritte;
+Tests vergleichen nur, sie regenerieren nie.
+
+## 2. Aufbau
+
+```text
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": { BackendCapabilities },
+  "tables": [ TableEntry ],
+  "classes": [ ClassEntry ],
+  "properties": [ PropertyEntry ],
+  "metadataPlan": { "profile": …, "settings": [[k, v], …] }
+}
+```
+
+BackendCapabilities: `backendId`, `maxIdentifierLength`,
+`supportsMultipleGeometryColumns`, `supportsNativeUuid`, `supportsArrays`,
+`supportsJson`, `supportsCurvedGeometry`,
+`curvedGeometryRequiresExtensionRegistration`.
+
+TableEntry: `id` (Klassen-FQN), `sqlName`, `kind`
+(`object|association|structure|primitiveCollection|secondaryGeometry|
+metadata`), `mappedClass` (FQN|null), `mainTable` (null für Haupttabellen),
+`columns`, `foreignKeys`, `indexes`.
+
+ColumnEntry: `id` (`<TableId>.<sqlName>`), `sqlName`, `logicalKind`
+(`boolean|int32|int64|decimal|double|string|uuid|date|time|timestamp|
+binary|xml|geometry`), `source` (`{"system":"internalId|iliTid|…"}` oder
+`{"property":{"path":"p:FQN"}}`), `nullable`, `primaryKey`, `maxLength`,
+`decimal` (`{"precision","scale"}`|null), `geometry` (null in Phase 2).
+
+ClassEntry: `classId`, `mainTable`, `inheritance` (`strategy`, `baseClass`,
+`tableChain`, `discriminatorValue`), `oid` (`{"column","domain","uuid"}`
+|null), `properties` (PropertyMappingIds), `topLevelTransferable`.
+
+PropertyEntry (Phase 2: nur `kind:"scalar"`): `id` (Property-FQN),
+`property`, `path` (kanonischer PropertyPath-Key), `table`, `column`,
+`scalarKind`.
+
+## 3. Phase-2-Semantik (gepinnte Baseline)
+
+- Systemspalten: `T_Id` (int64, PK, NOT NULL), `T_basket` (int64, NOT NULL,
+  nur bei `persistBasket`), `T_Ili_Tid` (nur bei `persistTransferIds` und
+  vorhandener Topic-OID; unbounded `string`, auf PostgreSQL bei UUIDOID
+  nativ `uuid`).
+- Primitive Typen: Boolean→`boolean`; Integer→`int32`/`int64` nach
+  Wertebereich; Decimal→`decimal(p,s)`; unbounded NUMERIC→`double`;
+  TEXT/MTEXT/NAME→`string` (+`maxLength`); Enumeration→`string` (Code als
+  Text); XML→`xml`; BINARY→`binary`; FORMATTED mit erkannter
+  Date/Time/DateTime-Semantik→`date`/`time`/`timestamp`, sonst lexikalisch
+  `string`.
+- Naming: lowercased, Kollisionen deterministisch über
+  Topic-/FQN-Qualifikation und numerische Suffixe, Trunkierung auf das
+  Backend-Limit (63). Systemspaltennamen (`T_Id`, …) bleiben reserviert und
+  werden nicht umbenannt.
+- Nicht unterstützte Konstrukte (Vererbung, Structures, Collections,
+  Referenzen, Assoziationen, Views, Geometrien) scheitern geschlossen mit
+  `UnsupportedFeature` inkl. Klassen-/Property-Kontext — kein halbes
+  Mapping.

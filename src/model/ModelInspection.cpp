@@ -1,5 +1,7 @@
 #include "ili2db/model/ModelInspection.h"
 
+#include "ili2db/core/JsonWriter.h"
+
 #include "ili2db/model/ModelView.h"
 
 #include <charconv>
@@ -16,139 +18,6 @@ namespace model {
 namespace {
 
 constexpr const char* kImplicitBaseModel = "INTERLIS";
-
-// ---------------------------------------------------------------------------
-// Minimal deterministic JSON writer (no third-party dependency).
-// ---------------------------------------------------------------------------
-std::string jsonEscape(std::string_view input) {
-    std::string out;
-    out.reserve(input.size() + 8);
-    for (const char c : input) {
-        switch (c) {
-        case '"':
-            out += "\\\"";
-            break;
-        case '\\':
-            out += "\\\\";
-            break;
-        case '\b':
-            out += "\\b";
-            break;
-        case '\f':
-            out += "\\f";
-            break;
-        case '\n':
-            out += "\\n";
-            break;
-        case '\r':
-            out += "\\r";
-            break;
-        case '\t':
-            out += "\\t";
-            break;
-        default:
-            if (static_cast<unsigned char>(c) < 0x20) {
-                char buffer[8];
-                std::snprintf(buffer, sizeof(buffer), "\\u%04x",
-                              static_cast<unsigned>(c));
-                out += buffer;
-            } else {
-                out += c;
-            }
-            break;
-        }
-    }
-    return out;
-}
-
-class Writer final {
-public:
-    std::string take() { return std::move(buffer_); }
-
-    void newlineIndent() {
-        buffer_ += '\n';
-        buffer_.append(static_cast<std::size_t>(depth_) * 2, ' ');
-    }
-
-    void raw(std::string_view value) { buffer_ += value; }
-    void string(std::string_view value) {
-        buffer_ += '"';
-        buffer_ += jsonEscape(value);
-        buffer_ += '"';
-    }
-    void null() { buffer_ += "null"; }
-    void boolean(bool value) { buffer_ += value ? "true" : "false"; }
-
-    void number(std::uint64_t value) { buffer_ += std::to_string(value); }
-
-    void numberSigned(std::int64_t value) {
-        buffer_ += std::to_string(value);
-    }
-
-    void number(double value) {
-        char buffer[64];
-        const auto [ptr, error] =
-            std::to_chars(buffer, buffer + sizeof(buffer), value);
-        if (error == std::errc{}) {
-            buffer_.append(buffer, ptr);
-        } else {
-            buffer_ += "0";
-        }
-    }
-
-    int depth_ = 0;
-
-private:
-    std::string buffer_;
-};
-
-class ObjectScope final {
-public:
-    explicit ObjectScope(Writer& writer) : writer_(writer) {
-        writer_.raw("{");
-        ++writer_.depth_;
-    }
-    ~ObjectScope() {
-        --writer_.depth_;
-        writer_.newlineIndent();
-        writer_.raw("}");
-    }
-    void next() {
-        if (!first_) {
-            writer_.raw(",");
-        }
-        writer_.newlineIndent();
-        first_ = false;
-    }
-
-private:
-    Writer& writer_;
-    bool first_ = true;
-};
-
-class ArrayScope final {
-public:
-    explicit ArrayScope(Writer& writer) : writer_(writer) {
-        writer_.raw("[");
-        ++writer_.depth_;
-    }
-    ~ArrayScope() {
-        --writer_.depth_;
-        writer_.newlineIndent();
-        writer_.raw("]");
-    }
-    void next() {
-        if (!first_) {
-            writer_.raw(",");
-        }
-        writer_.newlineIndent();
-        first_ = false;
-    }
-
-private:
-    Writer& writer_;
-    bool first_ = true;
-};
 
 // ---------------------------------------------------------------------------
 // Enum name helpers
@@ -238,8 +107,8 @@ const char* strongnessName(RoleStrongness strongness) {
 // ---------------------------------------------------------------------------
 // Serializers
 // ---------------------------------------------------------------------------
-void writeMultiplicity(Writer& writer, const Multiplicity& multiplicity) {
-    ObjectScope object(writer);
+void writeMultiplicity(ili2db::core::JsonWriter& writer, const Multiplicity& multiplicity) {
+    ili2db::core::JsonObjectScope object(writer);
     object.next();
     writer.raw("\"min\": ");
     writer.number(multiplicity.min);
@@ -252,8 +121,8 @@ void writeMultiplicity(Writer& writer, const Multiplicity& multiplicity) {
     }
 }
 
-void writeScalarType(Writer& writer, const ScalarTypeInfo& scalar) {
-    ObjectScope object(writer);
+void writeScalarType(ili2db::core::JsonWriter& writer, const ScalarTypeInfo& scalar) {
+    ili2db::core::JsonObjectScope object(writer);
     object.next();
     writer.raw("\"kind\": \"scalar\"");
     object.next();
@@ -306,8 +175,8 @@ void writeScalarType(Writer& writer, const ScalarTypeInfo& scalar) {
     writer.string(scalar.interlisTypeName);
 }
 
-void writeGeometryType(Writer& writer, const GeometryInfo& geometry) {
-    ObjectScope object(writer);
+void writeGeometryType(ili2db::core::JsonWriter& writer, const GeometryInfo& geometry) {
+    ili2db::core::JsonObjectScope object(writer);
     object.next();
     writer.raw("\"kind\": \"geometry\"");
     object.next();
@@ -341,8 +210,8 @@ void writeGeometryType(Writer& writer, const GeometryInfo& geometry) {
     writer.boolean(geometry.hasLineAttributes);
 }
 
-void writeReferenceType(Writer& writer, const ReferenceInfo& reference) {
-    ObjectScope object(writer);
+void writeReferenceType(ili2db::core::JsonWriter& writer, const ReferenceInfo& reference) {
+    ili2db::core::JsonObjectScope object(writer);
     object.next();
     writer.raw("\"kind\": \"reference\"");
     object.next();
@@ -360,7 +229,7 @@ void writeReferenceType(Writer& writer, const ReferenceInfo& reference) {
     object.next();
     writer.raw("\"targetClasses\": ");
     {
-        ArrayScope array(writer);
+        ili2db::core::JsonArrayScope array(writer);
         for (const ClassId& target : reference.targetClasses) {
             array.next();
             writer.string(target.value);
@@ -368,7 +237,7 @@ void writeReferenceType(Writer& writer, const ReferenceInfo& reference) {
     }
 }
 
-void writeResolvedType(Writer& writer, const ResolvedType& type) {
+void writeResolvedType(ili2db::core::JsonWriter& writer, const ResolvedType& type) {
     if (const auto* scalar = std::get_if<ScalarTypeInfo>(&type.value)) {
         writeScalarType(writer, *scalar);
     } else if (const auto* geometry =
@@ -379,7 +248,7 @@ void writeResolvedType(Writer& writer, const ResolvedType& type) {
         writeReferenceType(writer, *reference);
     } else if (const auto* structure =
                    std::get_if<StructureTypeInfo>(&type.value)) {
-        ObjectScope object(writer);
+        ili2db::core::JsonObjectScope object(writer);
         object.next();
         writer.raw("\"kind\": \"structure\"");
         object.next();
@@ -387,7 +256,7 @@ void writeResolvedType(Writer& writer, const ResolvedType& type) {
         writer.string(structure->structureClass.value);
     } else if (const auto* collection =
                    std::get_if<CollectionTypeInfo>(&type.value)) {
-        ObjectScope object(writer);
+        ili2db::core::JsonObjectScope object(writer);
         object.next();
         writer.raw("\"kind\": \"collection\"");
         object.next();
@@ -404,15 +273,15 @@ void writeResolvedType(Writer& writer, const ResolvedType& type) {
             writer.null();
         }
     } else {
-        ObjectScope object(writer);
+        ili2db::core::JsonObjectScope object(writer);
         object.next();
         writer.raw("\"kind\": \"unknown\"");
     }
 }
 
-void writeProperty(Writer& writer,
+void writeProperty(ili2db::core::JsonWriter& writer,
                    const ModelInspection::PropertyEntry& property) {
-    ObjectScope object(writer);
+    ili2db::core::JsonObjectScope object(writer);
     object.next();
     writer.raw("\"id\": ");
     writer.string(property.id);
@@ -436,9 +305,9 @@ void writeProperty(Writer& writer,
     writeResolvedType(writer, property.type);
 }
 
-void writeClass(Writer& writer,
+void writeClass(ili2db::core::JsonWriter& writer,
                 const ModelInspection::ClassEntry& klass) {
-    ObjectScope object(writer);
+    ili2db::core::JsonObjectScope object(writer);
     object.next();
     writer.raw("\"id\": ");
     writer.string(klass.id);
@@ -470,7 +339,7 @@ void writeClass(Writer& writer,
     object.next();
     writer.raw("\"directSubclasses\": ");
     {
-        ArrayScope array(writer);
+        ili2db::core::JsonArrayScope array(writer);
         for (const std::string& sub : klass.directSubclasses) {
             array.next();
             writer.string(sub);
@@ -479,7 +348,7 @@ void writeClass(Writer& writer,
     object.next();
     writer.raw("\"oid\": ");
     if (klass.oidDomain.has_value()) {
-        ObjectScope oid(writer);
+        ili2db::core::JsonObjectScope oid(writer);
         oid.next();
         writer.raw("\"domain\": ");
         writer.string(*klass.oidDomain);
@@ -495,7 +364,7 @@ void writeClass(Writer& writer,
     object.next();
     writer.raw("\"properties\": ");
     {
-        ArrayScope array(writer);
+        ili2db::core::JsonArrayScope array(writer);
         for (const auto& property : klass.properties) {
             array.next();
             writeProperty(writer, property);
@@ -592,9 +461,9 @@ ModelInspection ModelInspection::build(const ModelView& view) {
 }
 
 std::string toCanonicalJson(const ModelInspection& inspection) {
-    Writer writer;
+    ili2db::core::JsonWriter writer;
     {
-        ObjectScope root(writer);
+        ili2db::core::JsonObjectScope root(writer);
         root.next();
         writer.raw("\"format\": \"ili2db-inspect-model\"");
         root.next();
@@ -602,10 +471,10 @@ std::string toCanonicalJson(const ModelInspection& inspection) {
         root.next();
         writer.raw("\"models\": ");
         {
-            ArrayScope models(writer);
+            ili2db::core::JsonArrayScope models(writer);
             for (const auto& model : inspection.models) {
                 models.next();
-                ObjectScope object(writer);
+                ili2db::core::JsonObjectScope object(writer);
                 object.next();
                 writer.raw("\"name\": ");
                 writer.string(model.name);
@@ -615,10 +484,10 @@ std::string toCanonicalJson(const ModelInspection& inspection) {
                 object.next();
                 writer.raw("\"topics\": ");
                 {
-                    ArrayScope topics(writer);
+                    ili2db::core::JsonArrayScope topics(writer);
                     for (const auto& topic : model.topics) {
                         topics.next();
-                        ObjectScope topicObject(writer);
+                        ili2db::core::JsonObjectScope topicObject(writer);
                         topicObject.next();
                         writer.raw("\"name\": ");
                         writer.string(topic.name);
@@ -628,7 +497,7 @@ std::string toCanonicalJson(const ModelInspection& inspection) {
                         topicObject.next();
                         writer.raw("\"classes\": ");
                         {
-                            ArrayScope classes(writer);
+                            ili2db::core::JsonArrayScope classes(writer);
                             for (const auto& klass : topic.classes) {
                                 classes.next();
                                 writeClass(writer, klass);
@@ -639,7 +508,7 @@ std::string toCanonicalJson(const ModelInspection& inspection) {
                 object.next();
                 writer.raw("\"classes\": ");
                 {
-                    ArrayScope classes(writer);
+                    ili2db::core::JsonArrayScope classes(writer);
                     for (const auto& klass : model.classes) {
                         classes.next();
                         writeClass(writer, klass);

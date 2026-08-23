@@ -1,0 +1,18 @@
+INTERLIS 2.4;
+
+MODEL FormattedDates (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    CustomCode = "0000" .. "9999";
+
+  TOPIC Objects =
+    CLASS Sample =
+      aDate : DATE;
+      aTime : TIMEOFDAY;
+      aDateTime : DATETIME;
+      customCode : CustomCode;
+    END Sample;
+  END Objects;
+
+END FormattedDates.

@@ -1,0 +1,16 @@
+INTERLIS 2.3;
+
+MODEL TwoClasses (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS First =
+      alpha : TEXT*10;
+    END First;
+
+    CLASS Second =
+      beta : TEXT*10;
+    END Second;
+  END Objects;
+
+END TwoClasses.

@@ -1,0 +1,216 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "TopicCollision.TopicA.Thing",
+      "sqlName": "thing",
+      "kind": "object",
+      "mappedClass": "TopicCollision.TopicA.Thing",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "TopicCollision.TopicA.Thing.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TopicCollision.TopicA.Thing.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TopicCollision.TopicA.Thing.avalue",
+          "sqlName": "avalue",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TopicCollision.TopicA.Thing.aValue"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "TopicCollision.TopicB.Thing",
+      "sqlName": "topicb_thing",
+      "kind": "object",
+      "mappedClass": "TopicCollision.TopicB.Thing",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "TopicCollision.TopicB.Thing.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TopicCollision.TopicB.Thing.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "TopicCollision.TopicB.Thing.bvalue",
+          "sqlName": "bvalue",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:TopicCollision.TopicB.Thing.bValue"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "TopicCollision.TopicA.Thing",
+      "mainTable": "TopicCollision.TopicA.Thing",
+      "inheritance": {
+        "classId": "TopicCollision.TopicA.Thing",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "TopicCollision.TopicA.Thing"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "TopicCollision.TopicA.Thing.aValue"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "TopicCollision.TopicB.Thing",
+      "mainTable": "TopicCollision.TopicB.Thing",
+      "inheritance": {
+        "classId": "TopicCollision.TopicB.Thing",
+        "strategy": "newClass",
+        "baseClass": null,
+        "tableChain": [
+          "TopicCollision.TopicB.Thing"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "TopicCollision.TopicB.Thing.bValue"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "TopicCollision.TopicA.Thing.aValue",
+      "property": "TopicCollision.TopicA.Thing.aValue",
+      "path": "p:TopicCollision.TopicA.Thing.aValue",
+      "table": "TopicCollision.TopicA.Thing",
+      "column": "TopicCollision.TopicA.Thing.avalue",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "TopicCollision.TopicB.Thing.bValue",
+      "property": "TopicCollision.TopicB.Thing.bValue",
+      "path": "p:TopicCollision.TopicB.Thing.bValue",
+      "table": "TopicCollision.TopicB.Thing",
+      "column": "TopicCollision.TopicB.Thing.bvalue",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ]
+  }
+}

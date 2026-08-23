@@ -1,0 +1,14 @@
+INTERLIS 2.3;
+
+MODEL SystemNameCollision (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Sample =
+      T_Id : TEXT*10;
+      t_basket : TEXT*10;
+      normal : TEXT*10;
+    END Sample;
+  END Objects;
+
+END SystemNameCollision.

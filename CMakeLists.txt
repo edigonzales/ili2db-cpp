@@ -106,6 +106,7 @@ configure_file(
 add_library(ili2db-core STATIC
     src/core/Version.cpp
     src/core/Error.cpp
+    src/core/JsonWriter.cpp
 )
 add_library(ili2db::core ALIAS ili2db-core)
 
@@ -148,18 +149,28 @@ target_link_libraries(ili2db-model PUBLIC
 ili2db_set_warnings(ili2db-model)
 
 # ---------------------------------------------------------------------------
-# ili2db-mapping — INTERFACE placeholder for the phase 2 mapping core.
+# ili2db-mapping — deterministic mapping core (phase 2: flat scalar classes).
 # Dependency rule (02-architecture.md): mapping -> core, model.
 # MUST NOT link libpq, sqlite3 or XTF readers (checked below).
 # ---------------------------------------------------------------------------
-add_library(ili2db-mapping INTERFACE)
+add_library(ili2db-mapping STATIC
+    src/mapping/BackendCapabilities.cpp
+    src/mapping/MappingJson.cpp
+    src/mapping/MappingPlanner.cpp
+    src/mapping/MappingValidator.cpp
+    src/mapping/Naming.cpp
+    src/mapping/PropertyPath.cpp
+    src/mapping/RelationalModel.cpp
+    src/mapping/Table.cpp
+)
 add_library(ili2db::mapping ALIAS ili2db-mapping)
 
-target_include_directories(ili2db-mapping INTERFACE
+target_include_directories(ili2db-mapping PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
-target_link_libraries(ili2db-mapping INTERFACE ili2db::model)
+target_link_libraries(ili2db-mapping PUBLIC ili2db::model)
+ili2db_set_warnings(ili2db-mapping)
 
 # ---------------------------------------------------------------------------
 # ili2db-cli-common — shared CLI controller (version/doctor in phase 0)
@@ -176,7 +187,9 @@ if(ILI2DB_BUILD_CLI)
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     )
     target_link_libraries(ili2db-cli-common PUBLIC ili2db::core)
-    target_link_libraries(ili2db-cli-common PRIVATE ili2db::model)
+    target_link_libraries(ili2db-cli-common PRIVATE
+        ili2db::model
+        ili2db::mapping)
     ili2db_set_warnings(ili2db-cli-common)
 
     # Native user-facing frontends. They are thin mains over CliApplication

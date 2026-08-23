@@ -1,0 +1,19 @@
+INTERLIS 2.3;
+
+MODEL TextAndEnum (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    Weekday = (mo, di, mi, do, fr, sa, so);
+
+  TOPIC Objects =
+    CLASS Sample =
+      singleChar : TEXT*1;
+      shortText : TEXT*10;
+      longText : TEXT*300;
+      hugeText : TEXT*10000;
+      weekday : Weekday;
+    END Sample;
+  END Objects;
+
+END TextAndEnum.

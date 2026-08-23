@@ -1,0 +1,13 @@
+INTERLIS 2.3;
+
+MODEL TransientOnly (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Sample =
+      name : TEXT*20;
+      derived (TRANSIENT) : TEXT*40 := name;
+    END Sample;
+  END Objects;
+
+END TransientOnly.
