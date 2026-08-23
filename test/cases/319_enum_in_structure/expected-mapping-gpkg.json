@@ -1,0 +1,291 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "EnumInStructure.Objects.Gallery",
+      "sqlName": "gallery",
+      "kind": "object",
+      "mappedClass": "EnumInStructure.Objects.Gallery",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "EnumInStructure.Objects.Gallery.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "EnumInStructure.Objects.Gallery.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "EnumInStructure.Objects.Painting",
+      "sqlName": "painting",
+      "kind": "structure",
+      "mappedClass": "EnumInStructure.Objects.Painting",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "EnumInStructure.Objects.Painting.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "EnumInStructure.Objects.Painting.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "EnumInStructure.Objects.Painting.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "EnumInStructure.Objects.Painting.color",
+          "sqlName": "color",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:EnumInStructure.Objects.Painting.color"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "EnumInStructure.Objects.Painting.ayear",
+          "sqlName": "ayear",
+          "logicalKind": "int32",
+          "source": {
+            "property": {
+              "path": "p:EnumInStructure.Objects.Painting.year"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "EnumInStructure.Objects.Painting.gallery_painting",
+          "sqlName": "gallery_painting",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "painting_EnumInStructure.Objects.Painting.gallery_painting",
+          "targetTable": "EnumInStructure.Objects.Gallery",
+          "sourceColumns": [
+            "EnumInStructure.Objects.Painting.gallery_painting"
+          ],
+          "targetColumns": [
+            "EnumInStructure.Objects.Gallery.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "painting_EnumInStructure.Objects.Painting.gallery_painting_idx",
+          "columns": [
+            "EnumInStructure.Objects.Painting.gallery_painting"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "EnumInStructure.Objects.Gallery",
+      "mainTable": "EnumInStructure.Objects.Gallery",
+      "inheritance": {
+        "classId": "EnumInStructure.Objects.Gallery",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "EnumInStructure.Objects.Gallery"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "EnumInStructure.Objects.Painting.color@EnumInStructure.Objects.Painting",
+        "EnumInStructure.Objects.Painting.year@EnumInStructure.Objects.Painting",
+        "EnumInStructure.Objects.Gallery.painting@EnumInStructure.Objects.Painting"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "EnumInStructure.Objects.Painting.color@EnumInStructure.Objects.Painting",
+      "property": "EnumInStructure.Objects.Painting.color",
+      "path": "p:EnumInStructure.Objects.Painting.color",
+      "table": "EnumInStructure.Objects.Painting",
+      "column": "EnumInStructure.Objects.Painting.color",
+      "scalarKind": "enumeration"
+    },
+    {
+      "kind": "scalar",
+      "id": "EnumInStructure.Objects.Painting.year@EnumInStructure.Objects.Painting",
+      "property": "EnumInStructure.Objects.Painting.year",
+      "path": "p:EnumInStructure.Objects.Painting.year",
+      "table": "EnumInStructure.Objects.Painting",
+      "column": "EnumInStructure.Objects.Painting.ayear",
+      "scalarKind": "integer"
+    },
+    {
+      "kind": "structure",
+      "id": "EnumInStructure.Objects.Gallery.painting@EnumInStructure.Objects.Painting",
+      "property": "EnumInStructure.Objects.Gallery.painting",
+      "structureClass": "EnumInStructure.Objects.Painting",
+      "table": "EnumInStructure.Objects.Painting",
+      "parentTable": "EnumInStructure.Objects.Gallery",
+      "ownerProperty": "EnumInStructure.Objects.Gallery.painting",
+      "parentIdColumn": "EnumInStructure.Objects.Painting.gallery_painting",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "EnumInStructure.Objects.Painting.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "EnumInStructure.Objects.Gallery",
+        "sqlName": "gallery"
+      },
+      {
+        "iliName": "EnumInStructure.Objects.Painting",
+        "sqlName": "painting"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "EnumInStructure.Objects.Painting.color",
+        "ownerSqlTable": "painting",
+        "sqlName": "color"
+      },
+      {
+        "iliName": "EnumInStructure.Objects.Painting.year",
+        "ownerSqlTable": "painting",
+        "sqlName": "ayear"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "EnumInStructure.Objects.Gallery",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "EnumInStructure.Objects.Gallery"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

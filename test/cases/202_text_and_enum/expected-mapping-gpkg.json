@@ -77,8 +77,8 @@
           "geometry": null
         },
         {
-          "id": "TextAndEnum.Objects.Sample.longtext",
-          "sqlName": "longtext",
+          "id": "TextAndEnum.Objects.Sample.alongtext",
+          "sqlName": "alongtext",
           "logicalKind": "string",
           "source": {
             "property": {
@@ -134,7 +134,7 @@
       "mainTable": "TextAndEnum.Objects.Sample",
       "inheritance": {
         "classId": "TextAndEnum.Objects.Sample",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "TextAndEnum.Objects.Sample"
@@ -143,11 +143,11 @@
       },
       "oid": null,
       "properties": [
-        "TextAndEnum.Objects.Sample.singleChar",
-        "TextAndEnum.Objects.Sample.shortText",
-        "TextAndEnum.Objects.Sample.longText",
-        "TextAndEnum.Objects.Sample.hugeText",
-        "TextAndEnum.Objects.Sample.weekday"
+        "TextAndEnum.Objects.Sample.singleChar@TextAndEnum.Objects.Sample",
+        "TextAndEnum.Objects.Sample.shortText@TextAndEnum.Objects.Sample",
+        "TextAndEnum.Objects.Sample.longText@TextAndEnum.Objects.Sample",
+        "TextAndEnum.Objects.Sample.hugeText@TextAndEnum.Objects.Sample",
+        "TextAndEnum.Objects.Sample.weekday@TextAndEnum.Objects.Sample"
       ],
       "topLevelTransferable": true
     }
@@ -155,7 +155,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "TextAndEnum.Objects.Sample.singleChar",
+      "id": "TextAndEnum.Objects.Sample.singleChar@TextAndEnum.Objects.Sample",
       "property": "TextAndEnum.Objects.Sample.singleChar",
       "path": "p:TextAndEnum.Objects.Sample.singleChar",
       "table": "TextAndEnum.Objects.Sample",
@@ -164,7 +164,7 @@
     },
     {
       "kind": "scalar",
-      "id": "TextAndEnum.Objects.Sample.shortText",
+      "id": "TextAndEnum.Objects.Sample.shortText@TextAndEnum.Objects.Sample",
       "property": "TextAndEnum.Objects.Sample.shortText",
       "path": "p:TextAndEnum.Objects.Sample.shortText",
       "table": "TextAndEnum.Objects.Sample",
@@ -173,16 +173,16 @@
     },
     {
       "kind": "scalar",
-      "id": "TextAndEnum.Objects.Sample.longText",
+      "id": "TextAndEnum.Objects.Sample.longText@TextAndEnum.Objects.Sample",
       "property": "TextAndEnum.Objects.Sample.longText",
       "path": "p:TextAndEnum.Objects.Sample.longText",
       "table": "TextAndEnum.Objects.Sample",
-      "column": "TextAndEnum.Objects.Sample.longtext",
+      "column": "TextAndEnum.Objects.Sample.alongtext",
       "scalarKind": "text"
     },
     {
       "kind": "scalar",
-      "id": "TextAndEnum.Objects.Sample.hugeText",
+      "id": "TextAndEnum.Objects.Sample.hugeText@TextAndEnum.Objects.Sample",
       "property": "TextAndEnum.Objects.Sample.hugeText",
       "path": "p:TextAndEnum.Objects.Sample.hugeText",
       "table": "TextAndEnum.Objects.Sample",
@@ -191,7 +191,7 @@
     },
     {
       "kind": "scalar",
-      "id": "TextAndEnum.Objects.Sample.weekday",
+      "id": "TextAndEnum.Objects.Sample.weekday@TextAndEnum.Objects.Sample",
       "property": "TextAndEnum.Objects.Sample.weekday",
       "path": "p:TextAndEnum.Objects.Sample.weekday",
       "table": "TextAndEnum.Objects.Sample",
@@ -230,6 +230,50 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "TextAndEnum.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "TextAndEnum.Objects.Sample.hugeText",
+        "ownerSqlTable": "sample",
+        "sqlName": "hugetext"
+      },
+      {
+        "iliName": "TextAndEnum.Objects.Sample.longText",
+        "ownerSqlTable": "sample",
+        "sqlName": "alongtext"
+      },
+      {
+        "iliName": "TextAndEnum.Objects.Sample.shortText",
+        "ownerSqlTable": "sample",
+        "sqlName": "shorttext"
+      },
+      {
+        "iliName": "TextAndEnum.Objects.Sample.singleChar",
+        "ownerSqlTable": "sample",
+        "sqlName": "singlechar"
+      },
+      {
+        "iliName": "TextAndEnum.Objects.Sample.weekday",
+        "ownerSqlTable": "sample",
+        "sqlName": "weekday"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "TextAndEnum.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "TextAndEnum.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

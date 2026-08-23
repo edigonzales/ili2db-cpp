@@ -146,7 +146,7 @@ int main() {
         // mandatory text -> nullable false, maxLength 10
         const auto idMapping =
             std::get_if<ScalarMapping>(&relational.propertyMapping(
-                PropertyMappingId("FlatModel.Objects.Sample.id")));
+                PropertyMappingId("FlatModel.Objects.Sample.id@FlatModel.Objects.Sample")));
         TEST_CHECK(context, idMapping != nullptr);
         if (idMapping != nullptr) {
             const ColumnMapping& column =
@@ -166,7 +166,7 @@ int main() {
         // int32 vs int64 selection
         const auto count =
             std::get_if<ScalarMapping>(&relational.propertyMapping(
-                PropertyMappingId("FlatModel.Objects.Sample.count")));
+                PropertyMappingId("FlatModel.Objects.Sample.count@FlatModel.Objects.Sample")));
         TEST_CHECK(context, count != nullptr);
         if (count != nullptr) {
             TEST_CHECK(context,
@@ -175,7 +175,7 @@ int main() {
         }
         const auto big =
             std::get_if<ScalarMapping>(&relational.propertyMapping(
-                PropertyMappingId("FlatModel.Objects.Sample.big")));
+                PropertyMappingId("FlatModel.Objects.Sample.big@FlatModel.Objects.Sample")));
         TEST_CHECK(context, big != nullptr);
         if (big != nullptr) {
             TEST_CHECK(context,
@@ -186,7 +186,7 @@ int main() {
         // decimal with precision/scale
         const auto ratio =
             std::get_if<ScalarMapping>(&relational.propertyMapping(
-                PropertyMappingId("FlatModel.Objects.Sample.ratio")));
+                PropertyMappingId("FlatModel.Objects.Sample.ratio@FlatModel.Objects.Sample")));
         TEST_CHECK(context, ratio != nullptr);
         if (ratio != nullptr) {
             const ColumnMapping& column = table.column(ratio->column);
@@ -202,7 +202,7 @@ int main() {
         // enum as text
         const auto color =
             std::get_if<ScalarMapping>(&relational.propertyMapping(
-                PropertyMappingId("FlatModel.Objects.Sample.color")));
+                PropertyMappingId("FlatModel.Objects.Sample.color@FlatModel.Objects.Sample")));
         TEST_CHECK(context, color != nullptr);
         if (color != nullptr) {
             TEST_CHECK(context,
@@ -216,7 +216,7 @@ int main() {
         // boolean
         const auto flag =
             std::get_if<ScalarMapping>(&relational.propertyMapping(
-                PropertyMappingId("FlatModel.Objects.Sample.flag")));
+                PropertyMappingId("FlatModel.Objects.Sample.flag@FlatModel.Objects.Sample")));
         TEST_CHECK(context, flag != nullptr);
         if (flag != nullptr) {
             TEST_CHECK(context,
@@ -310,7 +310,8 @@ int main() {
         const auto kindOf = [&](const char* property) {
             const auto mapping = std::get_if<ScalarMapping>(
                 &relational.propertyMapping(PropertyMappingId(
-                    std::string("DateModel.Objects.Sample.") + property)));
+                    std::string("DateModel.Objects.Sample.") + property +
+                    "@DateModel.Objects.Sample")));
             return table.column(mapping->column).logicalKind;
         };
         TEST_CHECK(context, kindOf("aDate") == LogicalColumnKind::Date);

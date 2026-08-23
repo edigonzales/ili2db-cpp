@@ -1,0 +1,24 @@
+INTERLIS 2.4;
+
+MODEL ReferencePolymorphic (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Node (ABSTRACT) =
+      name : TEXT*20;
+    END Node;
+
+    CLASS Alpha EXTENDS Node =
+      aAttr : TEXT*10;
+    END Alpha;
+
+    CLASS Beta EXTENDS Node =
+      bAttr : TEXT*10;
+    END Beta;
+
+    CLASS Holder =
+      refToNode : REFERENCE TO Node;
+    END Holder;
+  END Objects;
+
+END ReferencePolymorphic.

@@ -1,0 +1,26 @@
+INTERLIS 2.3;
+
+MODEL AssociationStrongness (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Group =
+      name : MANDATORY TEXT*20;
+    END Group;
+
+    CLASS Member =
+      memberName : TEXT*20;
+    END Member;
+
+    ASSOCIATION GroupMembers =
+      group -<> {0..1} Group;
+      members -- {0..*} Member;
+    END GroupMembers;
+
+    ASSOCIATION Ownership =
+      owner -- {0..1} Group;
+      owned -<#> {0..1} Member;
+    END Ownership;
+  END Objects;
+
+END AssociationStrongness.

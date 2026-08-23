@@ -1,0 +1,21 @@
+# Gepinnte PostgreSQL/PostGIS-Entwicklungs- und Testinstanz
+# (12-local-cli-and-docker-development.md §3).
+#
+# Nur die Datenbank läuft im Container; ili2pg/ili2gpkg und die Tests laufen
+# nativ auf dem Host und verbinden sich über den veröffentlichten Port.
+# Die Credentials sind ausschliesslich lokale Testwerte.
+
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ili2db_test
+      POSTGRES_USER: ili2db
+      POSTGRES_PASSWORD: ili2db
+    ports:
+      - "${ILI2DB_PG_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ili2db -d ili2db_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

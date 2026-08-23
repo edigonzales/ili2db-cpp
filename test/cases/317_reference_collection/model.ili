@@ -1,0 +1,16 @@
+INTERLIS 2.4;
+
+MODEL ReferenceCollection (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Target =
+      name : MANDATORY TEXT*10;
+    END Target;
+
+    CLASS RefHolder =
+      refs : LIST {0..*} OF REFERENCE TO Target;
+    END RefHolder;
+  END Objects;
+
+END ReferenceCollection.

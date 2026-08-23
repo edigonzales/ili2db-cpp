@@ -176,3 +176,24 @@ set_tests_properties(ili2db_module_dependency_rules PROPERTIES
 # Installed-package consumer test (registered by ili2db_configure_packaging
 # when ILI2DB_ENABLE_INSTALL is ON): a separate test project finds the
 # installed ili2db package and links against it.
+
+# Java-oracle differential tests (07 §8): skip themselves when the
+# prerequisites (JDK <= 17, Java ili2db bindist, Docker PostGIS) are
+# missing.
+if(ILI2DB_BUILD_CLI)
+    set(ILI2DB_ORACLE_DIST "" CACHE PATH
+        "Java ili2db bindist directory for the oracle differential tests")
+    if(NOT ILI2DB_ORACLE_DIST STREQUAL "")
+        add_test(
+            NAME ili2db_oracle_compare
+            COMMAND "${PROJECT_SOURCE_DIR}/test/oracle/run-oracle-tests.sh"
+                "${ILI2DB_ORACLE_DIST}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/cases"
+                "$<TARGET_FILE:ili2pg>"
+        )
+        set_tests_properties(ili2db_oracle_compare PROPERTIES
+            LABELS "oracle"
+            SKIP_RETURN_CODE 77
+        )
+    endif()
+endif()

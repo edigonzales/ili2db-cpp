@@ -91,9 +91,42 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-23, **Phasen 0–2 abgeschlossen** (Repository, Build,
-Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für flache
-Klassen). Phasenplan: `06-implementation-phases.md`.
+Stand: 2026-08-23, **Phasen 0–3 abgeschlossen** (Repository, Build,
+Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für
+flache Klassen, vollständiger Mapping-Kern des smart2-v1-Profils).
+Phasenplan: `06-implementation-phases.md`.
+
+### Phase 3 – Vollständiger Mapping-Kern des smart2-v1-Profils
+
+Umgesetzt (Profile-Entscheide: `docs/decisions/ADR-0001-smart2-v1-profile.md`):
+
+- **Vererbung (3A)**: `InheritancePlanningPass` (in `ModelIndexPass`
+  integriert) mit smart2-Klassifikation — konkrete Klassen
+  `NewAndSubclass` (eigene Tabelle), abstrakte `Subclass` (Attribute in
+  alle Nachfahren kopiert, alle Vorfahren, eigene zuerst), lightweight
+  Assoziationen embedded; `InheritanceMapping`/Table-Chains/`T_Type`-
+  Mechanik (im Standardprofil inaktiv) und polymorphe Klassenauflösung.
+- **Structures (3B)**: eine Tabelle pro konkreter Structure-Klasse,
+  Parent-Spalten pro (Owner-Tabelle, Attribut), `T_Seq`, verschachtelte
+  Structures, Structure-Vererbung (abstrakte Basen kopiert); polymorphe
+  und rekursive Structures fail closed.
+- **Primitive Collections (3C)**: Secondary-Collection-Tabellen mit
+  Parent-FK, Wert-Spalte und `T_Seq`; 2.4-Multi-Values.
+- **Referenzen und Assoziationen (3D)**: `ReferenceMapping` (intern
+  FK / extern varchar / polymorph pro Zielspalte), Assoziationstabellen
+  (Rollen NOT NULL, eigene Attribute), lightweight embedded role
+  (genau eine Rolle, Java-Regel), ordered roles (`<rolle>_T_Seq`),
+  Strongness im IR, 2.4-Referenzen inkl. Collections.
+- **Metadata-Plan (3E)**: Class-/Attr-Name-Records, Inheritance-Entries,
+  Profile/Settings.
+- **Java-Oracle**: `test/oracle/`-Harness (JDK-11-Build des gepinnten
+  Java-ili2db, Docker-PostGIS, Normalisierung, Vergleich) — **24/24
+  Differentialfälle grün**, eine dokumentierte Profil-Abweichung
+  (externe Referenzen gemäss 03 §11.2). SQL-Reserved-Word-Naming
+  (Java-Keyword-Union) übernommen.
+- Testkorpus: 47 Mappingfälle (2xx + 3xx, ≥ 35 gefordert) mit reviewed
+  Goldens je Backend; Validator-Negativtests für jede Invariante;
+  `docker/compose.yml` (gepinnte PostGIS-Instanz, Healthcheck).
 
 ### Phase 2 – RelationalModel für einfache Klassen und primitive Attribute
 

@@ -1,0 +1,360 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "AssociationStrongness.Objects.Group",
+      "sqlName": "agroup",
+      "kind": "object",
+      "mappedClass": "AssociationStrongness.Objects.Group",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationStrongness.Objects.Group.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationStrongness.Objects.Group.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationStrongness.Objects.Group.aname",
+          "sqlName": "aname",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationStrongness.Objects.Group.name"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "AssociationStrongness.Objects.Member",
+      "sqlName": "amember",
+      "kind": "object",
+      "mappedClass": "AssociationStrongness.Objects.Member",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationStrongness.Objects.Member.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationStrongness.Objects.Member.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationStrongness.Objects.Member.membername",
+          "sqlName": "membername",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationStrongness.Objects.Member.memberName"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationStrongness.Objects.Member.agroup",
+          "sqlName": "agroup",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationStrongness.Objects.Member.aowner",
+          "sqlName": "aowner",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "amember_AssociationStrongness.Objects.Member.agroup",
+          "targetTable": "AssociationStrongness.Objects.Group",
+          "sourceColumns": [
+            "AssociationStrongness.Objects.Member.agroup"
+          ],
+          "targetColumns": [
+            "AssociationStrongness.Objects.Group.T_Id"
+          ]
+        },
+        {
+          "stableName": "amember_AssociationStrongness.Objects.Member.aowner",
+          "targetTable": "AssociationStrongness.Objects.Group",
+          "sourceColumns": [
+            "AssociationStrongness.Objects.Member.aowner"
+          ],
+          "targetColumns": [
+            "AssociationStrongness.Objects.Group.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "amember_AssociationStrongness.Objects.Member.agroup_idx",
+          "columns": [
+            "AssociationStrongness.Objects.Member.agroup"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "amember_AssociationStrongness.Objects.Member.aowner_idx",
+          "columns": [
+            "AssociationStrongness.Objects.Member.aowner"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "AssociationStrongness.Objects.Group",
+      "mainTable": "AssociationStrongness.Objects.Group",
+      "inheritance": {
+        "classId": "AssociationStrongness.Objects.Group",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationStrongness.Objects.Group"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationStrongness.Objects.Group.name@AssociationStrongness.Objects.Group"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationStrongness.Objects.Member",
+      "mainTable": "AssociationStrongness.Objects.Member",
+      "inheritance": {
+        "classId": "AssociationStrongness.Objects.Member",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationStrongness.Objects.Member"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationStrongness.Objects.Member.memberName@AssociationStrongness.Objects.Member",
+        "AssociationStrongness.Objects.GroupMembers.group@AssociationStrongness.Objects.Member",
+        "AssociationStrongness.Objects.Ownership.owner@AssociationStrongness.Objects.Member"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "AssociationStrongness.Objects.Group.name@AssociationStrongness.Objects.Group",
+      "property": "AssociationStrongness.Objects.Group.name",
+      "path": "p:AssociationStrongness.Objects.Group.name",
+      "table": "AssociationStrongness.Objects.Group",
+      "column": "AssociationStrongness.Objects.Group.aname",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationStrongness.Objects.Member.memberName@AssociationStrongness.Objects.Member",
+      "property": "AssociationStrongness.Objects.Member.memberName",
+      "path": "p:AssociationStrongness.Objects.Member.memberName",
+      "table": "AssociationStrongness.Objects.Member",
+      "column": "AssociationStrongness.Objects.Member.membername",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationStrongness.Objects.GroupMembers.group@AssociationStrongness.Objects.Member",
+      "property": "AssociationStrongness.Objects.GroupMembers.group",
+      "sourceTable": "AssociationStrongness.Objects.Member",
+      "valueColumn": "AssociationStrongness.Objects.Member.agroup",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationStrongness.Objects.Group",
+          "table": "AssociationStrongness.Objects.Group"
+        }
+      ],
+      "external": false,
+      "strongness": "aggregation",
+      "orderColumn": null
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationStrongness.Objects.Ownership.owner@AssociationStrongness.Objects.Member",
+      "property": "AssociationStrongness.Objects.Ownership.owner",
+      "sourceTable": "AssociationStrongness.Objects.Member",
+      "valueColumn": "AssociationStrongness.Objects.Member.aowner",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationStrongness.Objects.Group",
+          "table": "AssociationStrongness.Objects.Group"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "AssociationStrongness.Objects.Group",
+        "sqlName": "agroup"
+      },
+      {
+        "iliName": "AssociationStrongness.Objects.Member",
+        "sqlName": "amember"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "AssociationStrongness.Objects.Group.name",
+        "ownerSqlTable": "agroup",
+        "sqlName": "aname"
+      },
+      {
+        "iliName": "AssociationStrongness.Objects.Member.memberName",
+        "ownerSqlTable": "amember",
+        "sqlName": "membername"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "AssociationStrongness.Objects.Group",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationStrongness.Objects.Group"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationStrongness.Objects.Member",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationStrongness.Objects.Member"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

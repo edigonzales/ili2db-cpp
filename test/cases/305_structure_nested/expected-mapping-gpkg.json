@@ -1,0 +1,423 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "StructureNested.Objects.Site",
+      "sqlName": "site",
+      "kind": "object",
+      "mappedClass": "StructureNested.Objects.Site",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureNested.Objects.Site.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Site.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "StructureNested.Objects.Place",
+      "sqlName": "place",
+      "kind": "structure",
+      "mappedClass": "StructureNested.Objects.Place",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureNested.Objects.Place.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Place.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Place.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Place.aname",
+          "sqlName": "aname",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:StructureNested.Objects.Place.name"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Place.site_mainplace",
+          "sqlName": "site_mainplace",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "place_StructureNested.Objects.Place.site_mainplace",
+          "targetTable": "StructureNested.Objects.Site",
+          "sourceColumns": [
+            "StructureNested.Objects.Place.site_mainplace"
+          ],
+          "targetColumns": [
+            "StructureNested.Objects.Site.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "place_StructureNested.Objects.Place.site_mainplace_idx",
+          "columns": [
+            "StructureNested.Objects.Place.site_mainplace"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "StructureNested.Objects.Geo",
+      "sqlName": "geo",
+      "kind": "structure",
+      "mappedClass": "StructureNested.Objects.Geo",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureNested.Objects.Geo.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Geo.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Geo.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Geo.x",
+          "sqlName": "x",
+          "logicalKind": "int32",
+          "source": {
+            "property": {
+              "path": "p:StructureNested.Objects.Geo.x"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Geo.y",
+          "sqlName": "y",
+          "logicalKind": "int32",
+          "source": {
+            "property": {
+              "path": "p:StructureNested.Objects.Geo.y"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureNested.Objects.Geo.place_position",
+          "sqlName": "place_position",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_StructureNested.Objects.Geo.place_position",
+          "targetTable": "StructureNested.Objects.Place",
+          "sourceColumns": [
+            "StructureNested.Objects.Geo.place_position"
+          ],
+          "targetColumns": [
+            "StructureNested.Objects.Place.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "geo_StructureNested.Objects.Geo.place_position_idx",
+          "columns": [
+            "StructureNested.Objects.Geo.place_position"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "StructureNested.Objects.Site",
+      "mainTable": "StructureNested.Objects.Site",
+      "inheritance": {
+        "classId": "StructureNested.Objects.Site",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureNested.Objects.Site"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "StructureNested.Objects.Place.name@StructureNested.Objects.Place",
+        "StructureNested.Objects.Geo.x@StructureNested.Objects.Geo",
+        "StructureNested.Objects.Geo.y@StructureNested.Objects.Geo",
+        "StructureNested.Objects.Place.position@StructureNested.Objects.Geo",
+        "StructureNested.Objects.Site.mainPlace@StructureNested.Objects.Place"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "StructureNested.Objects.Place.name@StructureNested.Objects.Place",
+      "property": "StructureNested.Objects.Place.name",
+      "path": "p:StructureNested.Objects.Place.name",
+      "table": "StructureNested.Objects.Place",
+      "column": "StructureNested.Objects.Place.aname",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "StructureNested.Objects.Geo.x@StructureNested.Objects.Geo",
+      "property": "StructureNested.Objects.Geo.x",
+      "path": "p:StructureNested.Objects.Geo.x",
+      "table": "StructureNested.Objects.Geo",
+      "column": "StructureNested.Objects.Geo.x",
+      "scalarKind": "integer"
+    },
+    {
+      "kind": "scalar",
+      "id": "StructureNested.Objects.Geo.y@StructureNested.Objects.Geo",
+      "property": "StructureNested.Objects.Geo.y",
+      "path": "p:StructureNested.Objects.Geo.y",
+      "table": "StructureNested.Objects.Geo",
+      "column": "StructureNested.Objects.Geo.y",
+      "scalarKind": "integer"
+    },
+    {
+      "kind": "structure",
+      "id": "StructureNested.Objects.Place.position@StructureNested.Objects.Geo",
+      "property": "StructureNested.Objects.Place.position",
+      "structureClass": "StructureNested.Objects.Geo",
+      "table": "StructureNested.Objects.Geo",
+      "parentTable": "StructureNested.Objects.Place",
+      "ownerProperty": "StructureNested.Objects.Place.position",
+      "parentIdColumn": "StructureNested.Objects.Geo.place_position",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureNested.Objects.Geo.T_Seq",
+      "ordered": false
+    },
+    {
+      "kind": "structure",
+      "id": "StructureNested.Objects.Site.mainPlace@StructureNested.Objects.Place",
+      "property": "StructureNested.Objects.Site.mainPlace",
+      "structureClass": "StructureNested.Objects.Place",
+      "table": "StructureNested.Objects.Place",
+      "parentTable": "StructureNested.Objects.Site",
+      "ownerProperty": "StructureNested.Objects.Site.mainPlace",
+      "parentIdColumn": "StructureNested.Objects.Place.site_mainplace",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureNested.Objects.Place.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "StructureNested.Objects.Site",
+        "sqlName": "site"
+      },
+      {
+        "iliName": "StructureNested.Objects.Place",
+        "sqlName": "place"
+      },
+      {
+        "iliName": "StructureNested.Objects.Geo",
+        "sqlName": "geo"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "StructureNested.Objects.Geo.x",
+        "ownerSqlTable": "geo",
+        "sqlName": "x"
+      },
+      {
+        "iliName": "StructureNested.Objects.Geo.y",
+        "ownerSqlTable": "geo",
+        "sqlName": "y"
+      },
+      {
+        "iliName": "StructureNested.Objects.Place.name",
+        "ownerSqlTable": "place",
+        "sqlName": "aname"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "StructureNested.Objects.Site",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureNested.Objects.Site"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

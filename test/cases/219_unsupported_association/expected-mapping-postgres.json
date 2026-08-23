@@ -1,0 +1,309 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "UnsupportedAssociation.Objects.A",
+      "sqlName": "a",
+      "kind": "object",
+      "mappedClass": "UnsupportedAssociation.Objects.A",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedAssociation.Objects.A.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedAssociation.Objects.A.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedAssociation.Objects.A.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:UnsupportedAssociation.Objects.A.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "UnsupportedAssociation.Objects.B",
+      "sqlName": "b",
+      "kind": "object",
+      "mappedClass": "UnsupportedAssociation.Objects.B",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedAssociation.Objects.B.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedAssociation.Objects.B.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedAssociation.Objects.B.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:UnsupportedAssociation.Objects.B.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedAssociation.Objects.B.rolea",
+          "sqlName": "rolea",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "b_UnsupportedAssociation.Objects.B.rolea",
+          "targetTable": "UnsupportedAssociation.Objects.A",
+          "sourceColumns": [
+            "UnsupportedAssociation.Objects.B.rolea"
+          ],
+          "targetColumns": [
+            "UnsupportedAssociation.Objects.A.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "b_UnsupportedAssociation.Objects.B.rolea_idx",
+          "columns": [
+            "UnsupportedAssociation.Objects.B.rolea"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "UnsupportedAssociation.Objects.A",
+      "mainTable": "UnsupportedAssociation.Objects.A",
+      "inheritance": {
+        "classId": "UnsupportedAssociation.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedAssociation.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "UnsupportedAssociation.Objects.A.aAttr@UnsupportedAssociation.Objects.A"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "UnsupportedAssociation.Objects.B",
+      "mainTable": "UnsupportedAssociation.Objects.B",
+      "inheritance": {
+        "classId": "UnsupportedAssociation.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedAssociation.Objects.B"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "UnsupportedAssociation.Objects.B.bAttr@UnsupportedAssociation.Objects.B",
+        "UnsupportedAssociation.Objects.A_B.roleA@UnsupportedAssociation.Objects.B"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "UnsupportedAssociation.Objects.A.aAttr@UnsupportedAssociation.Objects.A",
+      "property": "UnsupportedAssociation.Objects.A.aAttr",
+      "path": "p:UnsupportedAssociation.Objects.A.aAttr",
+      "table": "UnsupportedAssociation.Objects.A",
+      "column": "UnsupportedAssociation.Objects.A.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "UnsupportedAssociation.Objects.B.bAttr@UnsupportedAssociation.Objects.B",
+      "property": "UnsupportedAssociation.Objects.B.bAttr",
+      "path": "p:UnsupportedAssociation.Objects.B.bAttr",
+      "table": "UnsupportedAssociation.Objects.B",
+      "column": "UnsupportedAssociation.Objects.B.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "UnsupportedAssociation.Objects.A_B.roleA@UnsupportedAssociation.Objects.B",
+      "property": "UnsupportedAssociation.Objects.A_B.roleA",
+      "sourceTable": "UnsupportedAssociation.Objects.B",
+      "valueColumn": "UnsupportedAssociation.Objects.B.rolea",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "UnsupportedAssociation.Objects.A",
+          "table": "UnsupportedAssociation.Objects.A"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "UnsupportedAssociation.Objects.A",
+        "sqlName": "a"
+      },
+      {
+        "iliName": "UnsupportedAssociation.Objects.B",
+        "sqlName": "b"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "UnsupportedAssociation.Objects.A.aAttr",
+        "ownerSqlTable": "a",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "UnsupportedAssociation.Objects.B.bAttr",
+        "ownerSqlTable": "b",
+        "sqlName": "battr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "UnsupportedAssociation.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedAssociation.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "UnsupportedAssociation.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedAssociation.Objects.B"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

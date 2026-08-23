@@ -176,7 +176,7 @@ void MappingValidator::validate(const RelationalModel& model) const {
         } else if (const auto* collection =
                        std::get_if<CollectionMapping>(&mapping)) {
             tableId = &collection->table;
-            model.table(*tableId);
+            const TableMapping& table = model.table(*tableId);
             // 10. Every LIST collection carries a sequence mapping; BAG may
             // carry one for deterministic export but it must never be
             // interpreted as fachliche order.
@@ -184,6 +184,20 @@ void MappingValidator::validate(const RelationalModel& model) const {
                 !collection->sequenceColumn.has_value()) {
                 fail("ordered collection mapping '" + collection->id.value +
                          "' has no sequence column");
+            }
+            for (const ColumnId* column :
+                 {&collection->rowIdColumn, &collection->parentIdColumn,
+                  &collection->valueColumn}) {
+                bool found = false;
+                for (const ColumnMapping& candidate : table.columns) {
+                    found = found || candidate.id == *column;
+                }
+                if (!found) {
+                    fail("collection mapping '" + collection->id.value +
+                             "' references unknown column '" + column->value +
+                             "'",
+                         table.sqlName);
+                }
             }
         } else if (const auto* structure =
                        std::get_if<StructureMapping>(&mapping)) {
@@ -195,15 +209,42 @@ void MappingValidator::validate(const RelationalModel& model) const {
                 fail("structure mapping '" + structure->id.value +
                          "' has no parent link");
             }
+            model.table(structure->parent.parentTable);
         } else if (const auto* reference =
                        std::get_if<ReferenceMapping>(&mapping)) {
             tableId = &reference->sourceTable;
-            model.table(*tableId);
-            // 12. Every internal reference has a resolvable target set.
+            const TableMapping& source = model.table(*tableId);
+            // 12. Every internal reference has a resolvable target set;
+            // the value column must exist in the source table.
+            bool columnFound = false;
+            for (const ColumnMapping& column : source.columns) {
+                columnFound = columnFound || column.id == reference->valueColumn;
+            }
+            if (!columnFound) {
+                fail("reference mapping '" + reference->id.value +
+                         "' references unknown column '" +
+                         reference->valueColumn.value + "'",
+                     source.sqlName);
+            }
             if (reference->storage == ReferenceStorage::InternalSqlId &&
                 reference->targets.empty()) {
                 fail("internal reference mapping '" + reference->id.value +
                          "' has no targets");
+            }
+            for (const ReferenceTarget& target : reference->targets) {
+                model.table(target.table);
+            }
+            if (reference->orderColumn.has_value()) {
+                bool orderFound = false;
+                for (const ColumnMapping& column : source.columns) {
+                    orderFound =
+                        orderFound || column.id == *reference->orderColumn;
+                }
+                if (!orderFound) {
+                    fail("reference mapping '" + reference->id.value +
+                             "' has an unknown order column",
+                         source.sqlName);
+                }
             }
         } else if (const auto* geometry =
                        std::get_if<GeometryMapping>(&mapping)) {
@@ -236,8 +277,11 @@ void MappingValidator::validate(const RelationalModel& model) const {
             }
         }
         if (klass.inheritance.tableChain.empty()) {
-            fail("class '" + klass.classId.value +
-                     "' has an empty table chain");
+            if (klass.topLevelTransferable) {
+                fail("class '" + klass.classId.value +
+                         "' has an empty table chain");
+            }
+            continue;  // abstract class: storage lives in descendant tables
         }
         if (klass.inheritance.tableChain.front() != klass.mainTable) {
             fail("class '" + klass.classId.value +
@@ -270,15 +314,21 @@ void MappingValidator::validate(const RelationalModel& model) const {
         }
     }
 
-    // Class mapping ids are unique.
+    // Class mapping ids are unique; main tables must exist for top-level
+    // transferable classes. Abstract classes (Subclass strategy) have no own
+    // table: their mainTable id is empty and their chain is empty.
     std::set<std::string> classIds;
     for (const ClassMapping& klass : model.classes()) {
         if (!classIds.insert(klass.classId.value).second) {
             fail("duplicate class mapping for '" + klass.classId.value +
                  "'");
         }
-        // The main table must exist.
-        model.table(klass.mainTable);
+        if (!klass.mainTable.value.empty()) {
+            model.table(klass.mainTable);
+        } else if (klass.topLevelTransferable) {
+            fail("transferable class '" + klass.classId.value +
+                     "' has no main table");
+        }
     }
 
     // 14. All mapping ids are non-empty, stable strings.

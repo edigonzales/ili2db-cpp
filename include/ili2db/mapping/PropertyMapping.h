@@ -68,6 +68,9 @@ struct ReferenceMapping final {
     std::vector<ReferenceTarget> targets;
     bool external = false;
     std::optional<ColumnId> orderColumn;
+    /// Role strongness is preserved in the IR (03 §12.3); association
+    /// strength for attribute references.
+    model::RoleStrongness strongness = model::RoleStrongness::Association;
 };
 
 struct GeometryMapping final {

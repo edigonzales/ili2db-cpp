@@ -1,0 +1,20 @@
+INTERLIS 2.3;
+
+MODEL InheritanceThreeLevels (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Level1 (ABSTRACT) =
+      l1 : TEXT*10;
+    END Level1;
+
+    CLASS Level2 (ABSTRACT) EXTENDS Level1 =
+      l2 : TEXT*10;
+    END Level2;
+
+    CLASS Level3 EXTENDS Level2 =
+      l3 : TEXT*10;
+    END Level3;
+  END Objects;
+
+END InheritanceThreeLevels.

@@ -1,0 +1,294 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "StructureInheritance.Objects.Site",
+      "sqlName": "site",
+      "kind": "object",
+      "mappedClass": "StructureInheritance.Objects.Site",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureInheritance.Objects.Site.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureInheritance.Objects.Site.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "StructureInheritance.Objects.Building",
+      "sqlName": "building",
+      "kind": "structure",
+      "mappedClass": "StructureInheritance.Objects.Building",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureInheritance.Objects.Building.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureInheritance.Objects.Building.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureInheritance.Objects.Building.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureInheritance.Objects.Building.height",
+          "sqlName": "height",
+          "logicalKind": "decimal",
+          "source": {
+            "property": {
+              "path": "p:StructureInheritance.Objects.Building.height"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": {
+            "precision": 4,
+            "scale": 1
+          },
+          "geometry": null
+        },
+        {
+          "id": "StructureInheritance.Objects.Building.aname",
+          "sqlName": "aname",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:StructureInheritance.Objects.Named.name"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureInheritance.Objects.Building.site_building",
+          "sqlName": "site_building",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "building_StructureInheritance.Objects.Building.site_building",
+          "targetTable": "StructureInheritance.Objects.Site",
+          "sourceColumns": [
+            "StructureInheritance.Objects.Building.site_building"
+          ],
+          "targetColumns": [
+            "StructureInheritance.Objects.Site.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "building_StructureInheritance.Objects.Building.site_building_idx",
+          "columns": [
+            "StructureInheritance.Objects.Building.site_building"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "StructureInheritance.Objects.Site",
+      "mainTable": "StructureInheritance.Objects.Site",
+      "inheritance": {
+        "classId": "StructureInheritance.Objects.Site",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureInheritance.Objects.Site"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "StructureInheritance.Objects.Building.height@StructureInheritance.Objects.Building",
+        "StructureInheritance.Objects.Named.name@StructureInheritance.Objects.Building",
+        "StructureInheritance.Objects.Site.building@StructureInheritance.Objects.Building"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "StructureInheritance.Objects.Building.height@StructureInheritance.Objects.Building",
+      "property": "StructureInheritance.Objects.Building.height",
+      "path": "p:StructureInheritance.Objects.Building.height",
+      "table": "StructureInheritance.Objects.Building",
+      "column": "StructureInheritance.Objects.Building.height",
+      "scalarKind": "decimal"
+    },
+    {
+      "kind": "scalar",
+      "id": "StructureInheritance.Objects.Named.name@StructureInheritance.Objects.Building",
+      "property": "StructureInheritance.Objects.Named.name",
+      "path": "p:StructureInheritance.Objects.Named.name",
+      "table": "StructureInheritance.Objects.Building",
+      "column": "StructureInheritance.Objects.Building.aname",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "structure",
+      "id": "StructureInheritance.Objects.Site.building@StructureInheritance.Objects.Building",
+      "property": "StructureInheritance.Objects.Site.building",
+      "structureClass": "StructureInheritance.Objects.Building",
+      "table": "StructureInheritance.Objects.Building",
+      "parentTable": "StructureInheritance.Objects.Site",
+      "ownerProperty": "StructureInheritance.Objects.Site.building",
+      "parentIdColumn": "StructureInheritance.Objects.Building.site_building",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureInheritance.Objects.Building.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "StructureInheritance.Objects.Site",
+        "sqlName": "site"
+      },
+      {
+        "iliName": "StructureInheritance.Objects.Building",
+        "sqlName": "building"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "StructureInheritance.Objects.Building.height",
+        "ownerSqlTable": "building",
+        "sqlName": "height"
+      },
+      {
+        "iliName": "StructureInheritance.Objects.Named.name",
+        "ownerSqlTable": "building",
+        "sqlName": "aname"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "StructureInheritance.Objects.Site",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureInheritance.Objects.Site"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

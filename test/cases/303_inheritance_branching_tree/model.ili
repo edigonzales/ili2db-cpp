@@ -1,0 +1,28 @@
+INTERLIS 2.3;
+
+MODEL InheritanceTree (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Root (ABSTRACT) =
+      rootAttr : TEXT*10;
+    END Root;
+
+    CLASS BranchA (ABSTRACT) EXTENDS Root =
+      aAttr : TEXT*10;
+    END BranchA;
+
+    CLASS BranchB EXTENDS Root =
+      bAttr : TEXT*10;
+    END BranchB;
+
+    CLASS LeafA1 EXTENDS BranchA =
+      a1Attr : TEXT*10;
+    END LeafA1;
+
+    CLASS LeafA2 EXTENDS BranchA =
+      a2Attr : TEXT*10;
+    END LeafA2;
+  END Objects;
+
+END InheritanceTree.

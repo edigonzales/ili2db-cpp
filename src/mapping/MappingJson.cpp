@@ -180,6 +180,18 @@ const char* storageGeometryKindName(StorageGeometryKind kind) {
     return "point";
 }
 
+const char* strongnessName(model::RoleStrongness strongness) {
+    switch (strongness) {
+    case model::RoleStrongness::Aggregation:
+        return "aggregation";
+    case model::RoleStrongness::Composition:
+        return "composition";
+    case model::RoleStrongness::Association:
+    default:
+        return "association";
+    }
+}
+
 void writeColumnSource(JsonWriter& writer, const ColumnSource& source) {
     JsonObjectScope object(writer);
     object.next();
@@ -331,17 +343,21 @@ void writeTable(JsonWriter& writer, const TableMapping& table) {
             writer.string(foreignKey.targetTable.value);
             fk.next();
             writer.raw("\"sourceColumns\": ");
-            JsonArrayScope sourceColumns(writer);
-            for (const ColumnId& column : foreignKey.sourceColumns) {
-                sourceColumns.next();
-                writer.string(column.value);
+            {
+                JsonArrayScope sourceColumns(writer);
+                for (const ColumnId& column : foreignKey.sourceColumns) {
+                    sourceColumns.next();
+                    writer.string(column.value);
+                }
             }
             fk.next();
             writer.raw("\"targetColumns\": ");
-            JsonArrayScope targetColumns(writer);
-            for (const ColumnId& column : foreignKey.targetColumns) {
-                targetColumns.next();
-                writer.string(column.value);
+            {
+                JsonArrayScope targetColumns(writer);
+                for (const ColumnId& column : foreignKey.targetColumns) {
+                    targetColumns.next();
+                    writer.string(column.value);
+                }
             }
         }
     }
@@ -357,10 +373,12 @@ void writeTable(JsonWriter& writer, const TableMapping& table) {
             writer.string(index.stableName);
             indexObject.next();
             writer.raw("\"columns\": ");
-            JsonArrayScope columns(writer);
-            for (const ColumnId& column : index.columns) {
-                columns.next();
-                writer.string(column.value);
+            {
+                JsonArrayScope columns(writer);
+                for (const ColumnId& column : index.columns) {
+                    columns.next();
+                    writer.string(column.value);
+                }
             }
             indexObject.next();
             writer.raw("\"unique\": ");
@@ -601,6 +619,9 @@ void writeProperty(JsonWriter& writer, const PropertyMapping& property) {
         writer.raw("\"external\": ");
         writer.boolean(reference->external);
         object.next();
+        writer.raw("\"strongness\": ");
+        writer.string(strongnessName(reference->strongness));
+        object.next();
         writer.raw("\"orderColumn\": ");
         if (reference->orderColumn.has_value()) {
             writer.string(reference->orderColumn->value);
@@ -748,14 +769,92 @@ std::string toCanonicalJson(const RelationalModel& model) {
             writer.string(model.metadataPlan().profile);
             metadata.next();
             writer.raw("\"settings\": ");
-            JsonArrayScope settings(writer);
-            for (const auto& setting : model.metadataPlan().settings) {
-                settings.next();
-                JsonArrayScope pair(writer);
-                pair.next();
-                writer.string(setting.first);
-                pair.next();
-                writer.string(setting.second);
+            {
+                JsonArrayScope settings(writer);
+                for (const auto& setting :
+                     model.metadataPlan().settings) {
+                    settings.next();
+                    JsonArrayScope pair(writer);
+                    pair.next();
+                    writer.string(setting.first);
+                    pair.next();
+                    writer.string(setting.second);
+                }
+            }
+            metadata.next();
+            writer.raw("\"classNames\": ");
+            {
+                JsonArrayScope entries(writer);
+                for (const auto& entry :
+                     model.metadataPlan().classNames) {
+                    entries.next();
+                    JsonObjectScope object(writer);
+                    object.next();
+                    writer.raw("\"iliName\": ");
+                    writer.string(entry.iliName);
+                    object.next();
+                    writer.raw("\"sqlName\": ");
+                    writer.string(entry.sqlName);
+                }
+            }
+            metadata.next();
+            writer.raw("\"attributeNames\": ");
+            {
+                JsonArrayScope entries(writer);
+                for (const auto& entry :
+                     model.metadataPlan().attributeNames) {
+                    entries.next();
+                    JsonObjectScope object(writer);
+                    object.next();
+                    writer.raw("\"iliName\": ");
+                    writer.string(entry.iliName);
+                    object.next();
+                    writer.raw("\"ownerSqlTable\": ");
+                    writer.string(entry.ownerSqlTable);
+                    object.next();
+                    writer.raw("\"sqlName\": ");
+                    writer.string(entry.sqlName);
+                }
+            }
+            metadata.next();
+            writer.raw("\"inheritance\": ");
+            {
+                JsonArrayScope entries(writer);
+                for (const auto& entry :
+                     model.metadataPlan().inheritance) {
+                    entries.next();
+                    JsonObjectScope object(writer);
+                    object.next();
+                    writer.raw("\"classIliName\": ");
+                    writer.string(entry.classIliName);
+                    object.next();
+                    writer.raw("\"strategy\": ");
+                    writer.string(entry.strategy);
+                    object.next();
+                    writer.raw("\"baseClass\": ");
+                    if (entry.baseClass.has_value()) {
+                        writer.string(*entry.baseClass);
+                    } else {
+                        writer.null();
+                    }
+                    object.next();
+                    writer.raw("\"tableChain\": ");
+                    {
+                        JsonArrayScope chain(writer);
+                        for (const std::string& table :
+                             entry.tableChain) {
+                            chain.next();
+                            writer.string(table);
+                        }
+                    }
+                    object.next();
+                    writer.raw("\"discriminatorValue\": ");
+                    if (entry.discriminatorValue.has_value()) {
+                        writer.string(*entry.discriminatorValue);
+                    } else {
+                        writer.null();
+                    }
+                }
             }
         }
     }

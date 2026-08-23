@@ -1,0 +1,261 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "UnsupportedStructure.Objects.Person",
+      "sqlName": "person",
+      "kind": "object",
+      "mappedClass": "UnsupportedStructure.Objects.Person",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedStructure.Objects.Person.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedStructure.Objects.Person.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "UnsupportedStructure.Objects.Address",
+      "sqlName": "address",
+      "kind": "structure",
+      "mappedClass": "UnsupportedStructure.Objects.Address",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedStructure.Objects.Address.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedStructure.Objects.Address.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedStructure.Objects.Address.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedStructure.Objects.Address.street",
+          "sqlName": "street",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:UnsupportedStructure.Objects.Address.street"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedStructure.Objects.Address.person_address",
+          "sqlName": "person_address",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "address_UnsupportedStructure.Objects.Address.person_address",
+          "targetTable": "UnsupportedStructure.Objects.Person",
+          "sourceColumns": [
+            "UnsupportedStructure.Objects.Address.person_address"
+          ],
+          "targetColumns": [
+            "UnsupportedStructure.Objects.Person.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "address_UnsupportedStructure.Objects.Address.person_address_idx",
+          "columns": [
+            "UnsupportedStructure.Objects.Address.person_address"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "UnsupportedStructure.Objects.Person",
+      "mainTable": "UnsupportedStructure.Objects.Person",
+      "inheritance": {
+        "classId": "UnsupportedStructure.Objects.Person",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedStructure.Objects.Person"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "UnsupportedStructure.Objects.Address.street@UnsupportedStructure.Objects.Address",
+        "UnsupportedStructure.Objects.Person.address@UnsupportedStructure.Objects.Address"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "UnsupportedStructure.Objects.Address.street@UnsupportedStructure.Objects.Address",
+      "property": "UnsupportedStructure.Objects.Address.street",
+      "path": "p:UnsupportedStructure.Objects.Address.street",
+      "table": "UnsupportedStructure.Objects.Address",
+      "column": "UnsupportedStructure.Objects.Address.street",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "structure",
+      "id": "UnsupportedStructure.Objects.Person.address@UnsupportedStructure.Objects.Address",
+      "property": "UnsupportedStructure.Objects.Person.address",
+      "structureClass": "UnsupportedStructure.Objects.Address",
+      "table": "UnsupportedStructure.Objects.Address",
+      "parentTable": "UnsupportedStructure.Objects.Person",
+      "ownerProperty": "UnsupportedStructure.Objects.Person.address",
+      "parentIdColumn": "UnsupportedStructure.Objects.Address.person_address",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "UnsupportedStructure.Objects.Address.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "UnsupportedStructure.Objects.Person",
+        "sqlName": "person"
+      },
+      {
+        "iliName": "UnsupportedStructure.Objects.Address",
+        "sqlName": "address"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "UnsupportedStructure.Objects.Address.street",
+        "ownerSqlTable": "address",
+        "sqlName": "street"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "UnsupportedStructure.Objects.Person",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedStructure.Objects.Person"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

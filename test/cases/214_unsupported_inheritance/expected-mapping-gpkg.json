@@ -1,0 +1,288 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "UnsupportedInheritance.Objects.Base",
+      "sqlName": "base",
+      "kind": "object",
+      "mappedClass": "UnsupportedInheritance.Objects.Base",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedInheritance.Objects.Base.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedInheritance.Objects.Base.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedInheritance.Objects.Base.baseattr",
+          "sqlName": "baseattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:UnsupportedInheritance.Objects.Base.baseAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "UnsupportedInheritance.Objects.Sub",
+      "sqlName": "sub",
+      "kind": "object",
+      "mappedClass": "UnsupportedInheritance.Objects.Sub",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedInheritance.Objects.Sub.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedInheritance.Objects.Sub.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedInheritance.Objects.Sub.subattr",
+          "sqlName": "subattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:UnsupportedInheritance.Objects.Sub.subAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedInheritance.Objects.Sub.baseattr",
+          "sqlName": "baseattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:UnsupportedInheritance.Objects.Base.baseAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "UnsupportedInheritance.Objects.Base",
+      "mainTable": "UnsupportedInheritance.Objects.Base",
+      "inheritance": {
+        "classId": "UnsupportedInheritance.Objects.Base",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedInheritance.Objects.Base"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "UnsupportedInheritance.Objects.Base.baseAttr@UnsupportedInheritance.Objects.Base"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "UnsupportedInheritance.Objects.Sub",
+      "mainTable": "UnsupportedInheritance.Objects.Sub",
+      "inheritance": {
+        "classId": "UnsupportedInheritance.Objects.Sub",
+        "strategy": "newAndSubclass",
+        "baseClass": "UnsupportedInheritance.Objects.Base",
+        "tableChain": [
+          "UnsupportedInheritance.Objects.Sub"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "UnsupportedInheritance.Objects.Sub.subAttr@UnsupportedInheritance.Objects.Sub",
+        "UnsupportedInheritance.Objects.Base.baseAttr@UnsupportedInheritance.Objects.Sub"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "UnsupportedInheritance.Objects.Base.baseAttr@UnsupportedInheritance.Objects.Base",
+      "property": "UnsupportedInheritance.Objects.Base.baseAttr",
+      "path": "p:UnsupportedInheritance.Objects.Base.baseAttr",
+      "table": "UnsupportedInheritance.Objects.Base",
+      "column": "UnsupportedInheritance.Objects.Base.baseattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "UnsupportedInheritance.Objects.Sub.subAttr@UnsupportedInheritance.Objects.Sub",
+      "property": "UnsupportedInheritance.Objects.Sub.subAttr",
+      "path": "p:UnsupportedInheritance.Objects.Sub.subAttr",
+      "table": "UnsupportedInheritance.Objects.Sub",
+      "column": "UnsupportedInheritance.Objects.Sub.subattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "UnsupportedInheritance.Objects.Base.baseAttr@UnsupportedInheritance.Objects.Sub",
+      "property": "UnsupportedInheritance.Objects.Base.baseAttr",
+      "path": "p:UnsupportedInheritance.Objects.Base.baseAttr",
+      "table": "UnsupportedInheritance.Objects.Sub",
+      "column": "UnsupportedInheritance.Objects.Sub.baseattr",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "UnsupportedInheritance.Objects.Base",
+        "sqlName": "base"
+      },
+      {
+        "iliName": "UnsupportedInheritance.Objects.Sub",
+        "sqlName": "sub"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "UnsupportedInheritance.Objects.Base.baseAttr",
+        "ownerSqlTable": "base",
+        "sqlName": "baseattr"
+      },
+      {
+        "iliName": "UnsupportedInheritance.Objects.Base.baseAttr",
+        "ownerSqlTable": "sub",
+        "sqlName": "baseattr"
+      },
+      {
+        "iliName": "UnsupportedInheritance.Objects.Sub.subAttr",
+        "ownerSqlTable": "sub",
+        "sqlName": "subattr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "UnsupportedInheritance.Objects.Base",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedInheritance.Objects.Base"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "UnsupportedInheritance.Objects.Sub",
+        "strategy": "newAndSubclass",
+        "baseClass": "UnsupportedInheritance.Objects.Base",
+        "tableChain": [
+          "UnsupportedInheritance.Objects.Sub"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

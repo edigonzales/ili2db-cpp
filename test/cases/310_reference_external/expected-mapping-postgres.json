@@ -1,0 +1,257 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "ReferenceExternal.Objects.Holder",
+      "sqlName": "holder",
+      "kind": "object",
+      "mappedClass": "ReferenceExternal.Objects.Holder",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferenceExternal.Objects.Holder.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceExternal.Objects.Holder.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceExternal.Objects.Holder.extref",
+          "sqlName": "extref",
+          "logicalKind": "string",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 255,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "ReferenceExternal.Objects.Target",
+      "sqlName": "target",
+      "kind": "object",
+      "mappedClass": "ReferenceExternal.Objects.Target",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferenceExternal.Objects.Target.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceExternal.Objects.Target.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceExternal.Objects.Target.id",
+          "sqlName": "id",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:ReferenceExternal.Objects.Target.id"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "ReferenceExternal.Objects.Holder",
+      "mainTable": "ReferenceExternal.Objects.Holder",
+      "inheritance": {
+        "classId": "ReferenceExternal.Objects.Holder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceExternal.Objects.Holder"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferenceExternal.Objects.Holder.extRef@ReferenceExternal.Objects.Holder"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "ReferenceExternal.Objects.Target",
+      "mainTable": "ReferenceExternal.Objects.Target",
+      "inheritance": {
+        "classId": "ReferenceExternal.Objects.Target",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceExternal.Objects.Target"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferenceExternal.Objects.Target.id@ReferenceExternal.Objects.Target"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "reference",
+      "id": "ReferenceExternal.Objects.Holder.extRef@ReferenceExternal.Objects.Holder",
+      "property": "ReferenceExternal.Objects.Holder.extRef",
+      "sourceTable": "ReferenceExternal.Objects.Holder",
+      "valueColumn": "ReferenceExternal.Objects.Holder.extref",
+      "storage": "externalIliTid",
+      "targets": [
+      ],
+      "external": true,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "scalar",
+      "id": "ReferenceExternal.Objects.Target.id@ReferenceExternal.Objects.Target",
+      "property": "ReferenceExternal.Objects.Target.id",
+      "path": "p:ReferenceExternal.Objects.Target.id",
+      "table": "ReferenceExternal.Objects.Target",
+      "column": "ReferenceExternal.Objects.Target.id",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "ReferenceExternal.Objects.Holder",
+        "sqlName": "holder"
+      },
+      {
+        "iliName": "ReferenceExternal.Objects.Target",
+        "sqlName": "target"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "ReferenceExternal.Objects.Target.id",
+        "ownerSqlTable": "target",
+        "sqlName": "id"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "ReferenceExternal.Objects.Holder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceExternal.Objects.Holder"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "ReferenceExternal.Objects.Target",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceExternal.Objects.Target"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

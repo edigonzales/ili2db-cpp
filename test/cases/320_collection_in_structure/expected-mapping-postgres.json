@@ -1,0 +1,376 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "CollectionInStructure.Objects.Item",
+      "sqlName": "item",
+      "kind": "object",
+      "mappedClass": "CollectionInStructure.Objects.Item",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CollectionInStructure.Objects.Item.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Item.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "CollectionInStructure.Objects.Note",
+      "sqlName": "note",
+      "kind": "structure",
+      "mappedClass": "CollectionInStructure.Objects.Note",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CollectionInStructure.Objects.Note.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.atext",
+          "sqlName": "atext",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:CollectionInStructure.Objects.Note.text"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.item_note",
+          "sqlName": "item_note",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "note_CollectionInStructure.Objects.Note.item_note",
+          "targetTable": "CollectionInStructure.Objects.Item",
+          "sourceColumns": [
+            "CollectionInStructure.Objects.Note.item_note"
+          ],
+          "targetColumns": [
+            "CollectionInStructure.Objects.Item.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "note_CollectionInStructure.Objects.Note.item_note_idx",
+          "columns": [
+            "CollectionInStructure.Objects.Note.item_note"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "CollectionInStructure.Objects.Note.tags",
+      "sqlName": "note_tags",
+      "kind": "primitiveCollection",
+      "mappedClass": null,
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CollectionInStructure.Objects.Note.tags.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.tags.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.tags.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.tags.note_tags",
+          "sqlName": "note_tags",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionInStructure.Objects.Note.tags.tags",
+          "sqlName": "tags",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:CollectionInStructure.Objects.Note.tags"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "note_tags_CollectionInStructure.Objects.Note.tags.note_tags",
+          "targetTable": "CollectionInStructure.Objects.Note",
+          "sourceColumns": [
+            "CollectionInStructure.Objects.Note.tags.note_tags"
+          ],
+          "targetColumns": [
+            "CollectionInStructure.Objects.Note.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "note_tags_CollectionInStructure.Objects.Note.tags.note_tags_idx",
+          "columns": [
+            "CollectionInStructure.Objects.Note.tags.note_tags"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "CollectionInStructure.Objects.Item",
+      "mainTable": "CollectionInStructure.Objects.Item",
+      "inheritance": {
+        "classId": "CollectionInStructure.Objects.Item",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "CollectionInStructure.Objects.Item"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "CollectionInStructure.Objects.Note.text@CollectionInStructure.Objects.Note",
+        "CollectionInStructure.Objects.Note.tags@CollectionInStructure.Objects.Note.tags",
+        "CollectionInStructure.Objects.Item.note@CollectionInStructure.Objects.Note"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "CollectionInStructure.Objects.Note.text@CollectionInStructure.Objects.Note",
+      "property": "CollectionInStructure.Objects.Note.text",
+      "path": "p:CollectionInStructure.Objects.Note.text",
+      "table": "CollectionInStructure.Objects.Note",
+      "column": "CollectionInStructure.Objects.Note.atext",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "collection",
+      "id": "CollectionInStructure.Objects.Note.tags@CollectionInStructure.Objects.Note.tags",
+      "property": "CollectionInStructure.Objects.Note.tags",
+      "table": "CollectionInStructure.Objects.Note.tags",
+      "rowIdColumn": "CollectionInStructure.Objects.Note.tags.T_Id",
+      "parentIdColumn": "CollectionInStructure.Objects.Note.tags.note_tags",
+      "valueColumn": "CollectionInStructure.Objects.Note.tags.tags",
+      "sequenceColumn": "CollectionInStructure.Objects.Note.tags.T_Seq",
+      "ordered": true
+    },
+    {
+      "kind": "structure",
+      "id": "CollectionInStructure.Objects.Item.note@CollectionInStructure.Objects.Note",
+      "property": "CollectionInStructure.Objects.Item.note",
+      "structureClass": "CollectionInStructure.Objects.Note",
+      "table": "CollectionInStructure.Objects.Note",
+      "parentTable": "CollectionInStructure.Objects.Item",
+      "ownerProperty": "CollectionInStructure.Objects.Item.note",
+      "parentIdColumn": "CollectionInStructure.Objects.Note.item_note",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "CollectionInStructure.Objects.Note.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "CollectionInStructure.Objects.Item",
+        "sqlName": "item"
+      },
+      {
+        "iliName": "CollectionInStructure.Objects.Note",
+        "sqlName": "note"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "CollectionInStructure.Objects.Note.tags",
+        "ownerSqlTable": "note_tags",
+        "sqlName": "tags"
+      },
+      {
+        "iliName": "CollectionInStructure.Objects.Note.text",
+        "ownerSqlTable": "note",
+        "sqlName": "atext"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "CollectionInStructure.Objects.Item",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "CollectionInStructure.Objects.Item"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

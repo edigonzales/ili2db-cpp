@@ -101,8 +101,8 @@
           "geometry": null
         },
         {
-          "id": "CaseCollision.Objects.Foo.value",
-          "sqlName": "value",
+          "id": "CaseCollision.Objects.Foo.avalue",
+          "sqlName": "avalue",
           "logicalKind": "string",
           "source": {
             "property": {
@@ -128,7 +128,7 @@
       "mainTable": "CaseCollision.Objects.FOO",
       "inheritance": {
         "classId": "CaseCollision.Objects.FOO",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "CaseCollision.Objects.FOO"
@@ -137,7 +137,7 @@
       },
       "oid": null,
       "properties": [
-        "CaseCollision.Objects.FOO.other"
+        "CaseCollision.Objects.FOO.other@CaseCollision.Objects.FOO"
       ],
       "topLevelTransferable": true
     },
@@ -146,7 +146,7 @@
       "mainTable": "CaseCollision.Objects.Foo",
       "inheritance": {
         "classId": "CaseCollision.Objects.Foo",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "CaseCollision.Objects.Foo"
@@ -155,7 +155,7 @@
       },
       "oid": null,
       "properties": [
-        "CaseCollision.Objects.Foo.value"
+        "CaseCollision.Objects.Foo.value@CaseCollision.Objects.Foo"
       ],
       "topLevelTransferable": true
     }
@@ -163,7 +163,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "CaseCollision.Objects.FOO.other",
+      "id": "CaseCollision.Objects.FOO.other@CaseCollision.Objects.FOO",
       "property": "CaseCollision.Objects.FOO.other",
       "path": "p:CaseCollision.Objects.FOO.other",
       "table": "CaseCollision.Objects.FOO",
@@ -172,11 +172,11 @@
     },
     {
       "kind": "scalar",
-      "id": "CaseCollision.Objects.Foo.value",
+      "id": "CaseCollision.Objects.Foo.value@CaseCollision.Objects.Foo",
       "property": "CaseCollision.Objects.Foo.value",
       "path": "p:CaseCollision.Objects.Foo.value",
       "table": "CaseCollision.Objects.Foo",
-      "column": "CaseCollision.Objects.Foo.value",
+      "column": "CaseCollision.Objects.Foo.avalue",
       "scalarKind": "text"
     }
   ],
@@ -211,6 +211,48 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "CaseCollision.Objects.FOO",
+        "sqlName": "foo"
+      },
+      {
+        "iliName": "CaseCollision.Objects.Foo",
+        "sqlName": "objects_foo"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "CaseCollision.Objects.FOO.other",
+        "ownerSqlTable": "foo",
+        "sqlName": "other"
+      },
+      {
+        "iliName": "CaseCollision.Objects.Foo.value",
+        "ownerSqlTable": "objects_foo",
+        "sqlName": "avalue"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "CaseCollision.Objects.FOO",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "CaseCollision.Objects.FOO"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "CaseCollision.Objects.Foo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "CaseCollision.Objects.Foo"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

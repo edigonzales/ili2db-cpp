@@ -47,8 +47,8 @@
           "geometry": null
         },
         {
-          "id": "NoOidModel.Objects.Sample.name",
-          "sqlName": "name",
+          "id": "NoOidModel.Objects.Sample.aname",
+          "sqlName": "aname",
           "logicalKind": "string",
           "source": {
             "property": {
@@ -74,7 +74,7 @@
       "mainTable": "NoOidModel.Objects.Sample",
       "inheritance": {
         "classId": "NoOidModel.Objects.Sample",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "NoOidModel.Objects.Sample"
@@ -83,7 +83,7 @@
       },
       "oid": null,
       "properties": [
-        "NoOidModel.Objects.Sample.name"
+        "NoOidModel.Objects.Sample.name@NoOidModel.Objects.Sample"
       ],
       "topLevelTransferable": true
     }
@@ -91,11 +91,11 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "NoOidModel.Objects.Sample.name",
+      "id": "NoOidModel.Objects.Sample.name@NoOidModel.Objects.Sample",
       "property": "NoOidModel.Objects.Sample.name",
       "path": "p:NoOidModel.Objects.Sample.name",
       "table": "NoOidModel.Objects.Sample",
-      "column": "NoOidModel.Objects.Sample.name",
+      "column": "NoOidModel.Objects.Sample.aname",
       "scalarKind": "text"
     }
   ],
@@ -130,6 +130,30 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "NoOidModel.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "NoOidModel.Objects.Sample.name",
+        "ownerSqlTable": "sample",
+        "sqlName": "aname"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "NoOidModel.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "NoOidModel.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

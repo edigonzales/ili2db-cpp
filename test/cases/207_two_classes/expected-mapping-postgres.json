@@ -15,7 +15,7 @@
   "tables": [
     {
       "id": "TwoClasses.Objects.First",
-      "sqlName": "first",
+      "sqlName": "afirst",
       "kind": "object",
       "mappedClass": "TwoClasses.Objects.First",
       "mainTable": null,
@@ -69,7 +69,7 @@
     },
     {
       "id": "TwoClasses.Objects.Second",
-      "sqlName": "second",
+      "sqlName": "asecond",
       "kind": "object",
       "mappedClass": "TwoClasses.Objects.Second",
       "mainTable": null,
@@ -128,7 +128,7 @@
       "mainTable": "TwoClasses.Objects.First",
       "inheritance": {
         "classId": "TwoClasses.Objects.First",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "TwoClasses.Objects.First"
@@ -137,7 +137,7 @@
       },
       "oid": null,
       "properties": [
-        "TwoClasses.Objects.First.alpha"
+        "TwoClasses.Objects.First.alpha@TwoClasses.Objects.First"
       ],
       "topLevelTransferable": true
     },
@@ -146,7 +146,7 @@
       "mainTable": "TwoClasses.Objects.Second",
       "inheritance": {
         "classId": "TwoClasses.Objects.Second",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "TwoClasses.Objects.Second"
@@ -155,7 +155,7 @@
       },
       "oid": null,
       "properties": [
-        "TwoClasses.Objects.Second.beta"
+        "TwoClasses.Objects.Second.beta@TwoClasses.Objects.Second"
       ],
       "topLevelTransferable": true
     }
@@ -163,7 +163,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "TwoClasses.Objects.First.alpha",
+      "id": "TwoClasses.Objects.First.alpha@TwoClasses.Objects.First",
       "property": "TwoClasses.Objects.First.alpha",
       "path": "p:TwoClasses.Objects.First.alpha",
       "table": "TwoClasses.Objects.First",
@@ -172,7 +172,7 @@
     },
     {
       "kind": "scalar",
-      "id": "TwoClasses.Objects.Second.beta",
+      "id": "TwoClasses.Objects.Second.beta@TwoClasses.Objects.Second",
       "property": "TwoClasses.Objects.Second.beta",
       "path": "p:TwoClasses.Objects.Second.beta",
       "table": "TwoClasses.Objects.Second",
@@ -211,6 +211,48 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "TwoClasses.Objects.First",
+        "sqlName": "afirst"
+      },
+      {
+        "iliName": "TwoClasses.Objects.Second",
+        "sqlName": "asecond"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "TwoClasses.Objects.First.alpha",
+        "ownerSqlTable": "afirst",
+        "sqlName": "alpha"
+      },
+      {
+        "iliName": "TwoClasses.Objects.Second.beta",
+        "ownerSqlTable": "asecond",
+        "sqlName": "beta"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "TwoClasses.Objects.First",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "TwoClasses.Objects.First"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "TwoClasses.Objects.Second",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "TwoClasses.Objects.Second"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

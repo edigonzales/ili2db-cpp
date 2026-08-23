@@ -1,0 +1,459 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "AssociationWithAttr.Objects.A",
+      "sqlName": "a",
+      "kind": "object",
+      "mappedClass": "AssociationWithAttr.Objects.A",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationWithAttr.Objects.A.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.A.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.A.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationWithAttr.Objects.A.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "AssociationWithAttr.Objects.A_B_Attr",
+      "sqlName": "a_b_attr",
+      "kind": "association",
+      "mappedClass": "AssociationWithAttr.Objects.A_B_Attr",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationWithAttr.Objects.A_B_Attr.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.A_B_Attr.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.A_B_Attr.remark",
+          "sqlName": "remark",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationWithAttr.Objects.A_B_Attr.remark"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.A_B_Attr.aleft",
+          "sqlName": "aleft",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.A_B_Attr.aright",
+          "sqlName": "aright",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "a_b_attr_AssociationWithAttr.Objects.A_B_Attr.aleft",
+          "targetTable": "AssociationWithAttr.Objects.A",
+          "sourceColumns": [
+            "AssociationWithAttr.Objects.A_B_Attr.aleft"
+          ],
+          "targetColumns": [
+            "AssociationWithAttr.Objects.A.T_Id"
+          ]
+        },
+        {
+          "stableName": "a_b_attr_AssociationWithAttr.Objects.A_B_Attr.aright",
+          "targetTable": "AssociationWithAttr.Objects.B",
+          "sourceColumns": [
+            "AssociationWithAttr.Objects.A_B_Attr.aright"
+          ],
+          "targetColumns": [
+            "AssociationWithAttr.Objects.B.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "a_b_attr_AssociationWithAttr.Objects.A_B_Attr.aleft_idx",
+          "columns": [
+            "AssociationWithAttr.Objects.A_B_Attr.aleft"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "a_b_attr_AssociationWithAttr.Objects.A_B_Attr.aright_idx",
+          "columns": [
+            "AssociationWithAttr.Objects.A_B_Attr.aright"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "AssociationWithAttr.Objects.B",
+      "sqlName": "b",
+      "kind": "object",
+      "mappedClass": "AssociationWithAttr.Objects.B",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationWithAttr.Objects.B.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.B.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationWithAttr.Objects.B.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationWithAttr.Objects.B.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "AssociationWithAttr.Objects.A",
+      "mainTable": "AssociationWithAttr.Objects.A",
+      "inheritance": {
+        "classId": "AssociationWithAttr.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationWithAttr.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationWithAttr.Objects.A.aAttr@AssociationWithAttr.Objects.A"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationWithAttr.Objects.A_B_Attr",
+      "mainTable": "AssociationWithAttr.Objects.A_B_Attr",
+      "inheritance": {
+        "classId": "AssociationWithAttr.Objects.A_B_Attr",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationWithAttr.Objects.A_B_Attr"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationWithAttr.Objects.A_B_Attr.remark@AssociationWithAttr.Objects.A_B_Attr",
+        "AssociationWithAttr.Objects.A_B_Attr.left@AssociationWithAttr.Objects.A_B_Attr",
+        "AssociationWithAttr.Objects.A_B_Attr.right@AssociationWithAttr.Objects.A_B_Attr"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationWithAttr.Objects.B",
+      "mainTable": "AssociationWithAttr.Objects.B",
+      "inheritance": {
+        "classId": "AssociationWithAttr.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationWithAttr.Objects.B"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationWithAttr.Objects.B.bAttr@AssociationWithAttr.Objects.B"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "AssociationWithAttr.Objects.A.aAttr@AssociationWithAttr.Objects.A",
+      "property": "AssociationWithAttr.Objects.A.aAttr",
+      "path": "p:AssociationWithAttr.Objects.A.aAttr",
+      "table": "AssociationWithAttr.Objects.A",
+      "column": "AssociationWithAttr.Objects.A.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationWithAttr.Objects.A_B_Attr.remark@AssociationWithAttr.Objects.A_B_Attr",
+      "property": "AssociationWithAttr.Objects.A_B_Attr.remark",
+      "path": "p:AssociationWithAttr.Objects.A_B_Attr.remark",
+      "table": "AssociationWithAttr.Objects.A_B_Attr",
+      "column": "AssociationWithAttr.Objects.A_B_Attr.remark",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationWithAttr.Objects.A_B_Attr.left@AssociationWithAttr.Objects.A_B_Attr",
+      "property": "AssociationWithAttr.Objects.A_B_Attr.left",
+      "sourceTable": "AssociationWithAttr.Objects.A_B_Attr",
+      "valueColumn": "AssociationWithAttr.Objects.A_B_Attr.aleft",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationWithAttr.Objects.A",
+          "table": "AssociationWithAttr.Objects.A"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationWithAttr.Objects.A_B_Attr.right@AssociationWithAttr.Objects.A_B_Attr",
+      "property": "AssociationWithAttr.Objects.A_B_Attr.right",
+      "sourceTable": "AssociationWithAttr.Objects.A_B_Attr",
+      "valueColumn": "AssociationWithAttr.Objects.A_B_Attr.aright",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationWithAttr.Objects.B",
+          "table": "AssociationWithAttr.Objects.B"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationWithAttr.Objects.B.bAttr@AssociationWithAttr.Objects.B",
+      "property": "AssociationWithAttr.Objects.B.bAttr",
+      "path": "p:AssociationWithAttr.Objects.B.bAttr",
+      "table": "AssociationWithAttr.Objects.B",
+      "column": "AssociationWithAttr.Objects.B.battr",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "AssociationWithAttr.Objects.A",
+        "sqlName": "a"
+      },
+      {
+        "iliName": "AssociationWithAttr.Objects.A_B_Attr",
+        "sqlName": "a_b_attr"
+      },
+      {
+        "iliName": "AssociationWithAttr.Objects.B",
+        "sqlName": "b"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "AssociationWithAttr.Objects.A.aAttr",
+        "ownerSqlTable": "a",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "AssociationWithAttr.Objects.A_B_Attr.remark",
+        "ownerSqlTable": "a_b_attr",
+        "sqlName": "remark"
+      },
+      {
+        "iliName": "AssociationWithAttr.Objects.B.bAttr",
+        "ownerSqlTable": "b",
+        "sqlName": "battr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "AssociationWithAttr.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationWithAttr.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationWithAttr.Objects.A_B_Attr",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationWithAttr.Objects.A_B_Attr"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationWithAttr.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationWithAttr.Objects.B"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

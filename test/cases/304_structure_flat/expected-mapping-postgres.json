@@ -1,0 +1,429 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "StructureFlat.Objects.Person",
+      "sqlName": "person",
+      "kind": "object",
+      "mappedClass": "StructureFlat.Objects.Person",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureFlat.Objects.Person.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Person.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "StructureFlat.Objects.Address",
+      "sqlName": "address",
+      "kind": "structure",
+      "mappedClass": "StructureFlat.Objects.Address",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureFlat.Objects.Address.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.street",
+          "sqlName": "street",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:StructureFlat.Objects.Address.street"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.zip",
+          "sqlName": "zip",
+          "logicalKind": "int32",
+          "source": {
+            "property": {
+              "path": "p:StructureFlat.Objects.Address.zip"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.person_address",
+          "sqlName": "person_address",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.person_mandatoryaddress",
+          "sqlName": "person_mandatoryaddress",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.person_pastaddresses",
+          "sqlName": "person_pastaddresses",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureFlat.Objects.Address.person_addressbag",
+          "sqlName": "person_addressbag",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_address",
+          "targetTable": "StructureFlat.Objects.Person",
+          "sourceColumns": [
+            "StructureFlat.Objects.Address.person_address"
+          ],
+          "targetColumns": [
+            "StructureFlat.Objects.Person.T_Id"
+          ]
+        },
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_mandatoryaddress",
+          "targetTable": "StructureFlat.Objects.Person",
+          "sourceColumns": [
+            "StructureFlat.Objects.Address.person_mandatoryaddress"
+          ],
+          "targetColumns": [
+            "StructureFlat.Objects.Person.T_Id"
+          ]
+        },
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_pastaddresses",
+          "targetTable": "StructureFlat.Objects.Person",
+          "sourceColumns": [
+            "StructureFlat.Objects.Address.person_pastaddresses"
+          ],
+          "targetColumns": [
+            "StructureFlat.Objects.Person.T_Id"
+          ]
+        },
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_addressbag",
+          "targetTable": "StructureFlat.Objects.Person",
+          "sourceColumns": [
+            "StructureFlat.Objects.Address.person_addressbag"
+          ],
+          "targetColumns": [
+            "StructureFlat.Objects.Person.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_address_idx",
+          "columns": [
+            "StructureFlat.Objects.Address.person_address"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_mandatoryaddress_idx",
+          "columns": [
+            "StructureFlat.Objects.Address.person_mandatoryaddress"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_pastaddresses_idx",
+          "columns": [
+            "StructureFlat.Objects.Address.person_pastaddresses"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "address_StructureFlat.Objects.Address.person_addressbag_idx",
+          "columns": [
+            "StructureFlat.Objects.Address.person_addressbag"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "StructureFlat.Objects.Person",
+      "mainTable": "StructureFlat.Objects.Person",
+      "inheritance": {
+        "classId": "StructureFlat.Objects.Person",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureFlat.Objects.Person"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "StructureFlat.Objects.Address.street@StructureFlat.Objects.Address",
+        "StructureFlat.Objects.Address.zip@StructureFlat.Objects.Address",
+        "StructureFlat.Objects.Person.address@StructureFlat.Objects.Address",
+        "StructureFlat.Objects.Person.mandatoryAddress@StructureFlat.Objects.Address",
+        "StructureFlat.Objects.Person.pastAddresses@StructureFlat.Objects.Address",
+        "StructureFlat.Objects.Person.addressBag@StructureFlat.Objects.Address"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "StructureFlat.Objects.Address.street@StructureFlat.Objects.Address",
+      "property": "StructureFlat.Objects.Address.street",
+      "path": "p:StructureFlat.Objects.Address.street",
+      "table": "StructureFlat.Objects.Address",
+      "column": "StructureFlat.Objects.Address.street",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "StructureFlat.Objects.Address.zip@StructureFlat.Objects.Address",
+      "property": "StructureFlat.Objects.Address.zip",
+      "path": "p:StructureFlat.Objects.Address.zip",
+      "table": "StructureFlat.Objects.Address",
+      "column": "StructureFlat.Objects.Address.zip",
+      "scalarKind": "integer"
+    },
+    {
+      "kind": "structure",
+      "id": "StructureFlat.Objects.Person.address@StructureFlat.Objects.Address",
+      "property": "StructureFlat.Objects.Person.address",
+      "structureClass": "StructureFlat.Objects.Address",
+      "table": "StructureFlat.Objects.Address",
+      "parentTable": "StructureFlat.Objects.Person",
+      "ownerProperty": "StructureFlat.Objects.Person.address",
+      "parentIdColumn": "StructureFlat.Objects.Address.person_address",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "ordered": false
+    },
+    {
+      "kind": "structure",
+      "id": "StructureFlat.Objects.Person.mandatoryAddress@StructureFlat.Objects.Address",
+      "property": "StructureFlat.Objects.Person.mandatoryAddress",
+      "structureClass": "StructureFlat.Objects.Address",
+      "table": "StructureFlat.Objects.Address",
+      "parentTable": "StructureFlat.Objects.Person",
+      "ownerProperty": "StructureFlat.Objects.Person.mandatoryAddress",
+      "parentIdColumn": "StructureFlat.Objects.Address.person_mandatoryaddress",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "ordered": false
+    },
+    {
+      "kind": "structure",
+      "id": "StructureFlat.Objects.Person.pastAddresses@StructureFlat.Objects.Address",
+      "property": "StructureFlat.Objects.Person.pastAddresses",
+      "structureClass": "StructureFlat.Objects.Address",
+      "table": "StructureFlat.Objects.Address",
+      "parentTable": "StructureFlat.Objects.Person",
+      "ownerProperty": "StructureFlat.Objects.Person.pastAddresses",
+      "parentIdColumn": "StructureFlat.Objects.Address.person_pastaddresses",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "ordered": true
+    },
+    {
+      "kind": "structure",
+      "id": "StructureFlat.Objects.Person.addressBag@StructureFlat.Objects.Address",
+      "property": "StructureFlat.Objects.Person.addressBag",
+      "structureClass": "StructureFlat.Objects.Address",
+      "table": "StructureFlat.Objects.Address",
+      "parentTable": "StructureFlat.Objects.Person",
+      "ownerProperty": "StructureFlat.Objects.Person.addressBag",
+      "parentIdColumn": "StructureFlat.Objects.Address.person_addressbag",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "StructureFlat.Objects.Person",
+        "sqlName": "person"
+      },
+      {
+        "iliName": "StructureFlat.Objects.Address",
+        "sqlName": "address"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "StructureFlat.Objects.Address.street",
+        "ownerSqlTable": "address",
+        "sqlName": "street"
+      },
+      {
+        "iliName": "StructureFlat.Objects.Address.zip",
+        "ownerSqlTable": "address",
+        "sqlName": "zip"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "StructureFlat.Objects.Person",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureFlat.Objects.Person"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "InheritanceTree.Objects.BranchB",
+      "sqlName": "branchb",
+      "kind": "object",
+      "mappedClass": "InheritanceTree.Objects.BranchB",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "InheritanceTree.Objects.BranchB.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.BranchB.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.BranchB.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.BranchB.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.BranchB.rootattr",
+          "sqlName": "rootattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.Root.rootAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "InheritanceTree.Objects.LeafA1",
+      "sqlName": "leafa1",
+      "kind": "object",
+      "mappedClass": "InheritanceTree.Objects.LeafA1",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "InheritanceTree.Objects.LeafA1.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA1.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA1.a1attr",
+          "sqlName": "a1attr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.LeafA1.a1Attr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA1.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.BranchA.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA1.rootattr",
+          "sqlName": "rootattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.Root.rootAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "InheritanceTree.Objects.LeafA2",
+      "sqlName": "leafa2",
+      "kind": "object",
+      "mappedClass": "InheritanceTree.Objects.LeafA2",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "InheritanceTree.Objects.LeafA2.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA2.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA2.a2attr",
+          "sqlName": "a2attr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.LeafA2.a2Attr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA2.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.BranchA.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceTree.Objects.LeafA2.rootattr",
+          "sqlName": "rootattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceTree.Objects.Root.rootAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "InheritanceTree.Objects.BranchA",
+      "mainTable": "",
+      "inheritance": {
+        "classId": "InheritanceTree.Objects.BranchA",
+        "strategy": "subclass",
+        "baseClass": "InheritanceTree.Objects.Root",
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": false
+    },
+    {
+      "classId": "InheritanceTree.Objects.BranchB",
+      "mainTable": "InheritanceTree.Objects.BranchB",
+      "inheritance": {
+        "classId": "InheritanceTree.Objects.BranchB",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceTree.Objects.Root",
+        "tableChain": [
+          "InheritanceTree.Objects.BranchB"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "InheritanceTree.Objects.BranchB.bAttr@InheritanceTree.Objects.BranchB",
+        "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.BranchB"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "InheritanceTree.Objects.LeafA1",
+      "mainTable": "InheritanceTree.Objects.LeafA1",
+      "inheritance": {
+        "classId": "InheritanceTree.Objects.LeafA1",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceTree.Objects.BranchA",
+        "tableChain": [
+          "InheritanceTree.Objects.LeafA1"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "InheritanceTree.Objects.LeafA1.a1Attr@InheritanceTree.Objects.LeafA1",
+        "InheritanceTree.Objects.BranchA.aAttr@InheritanceTree.Objects.LeafA1",
+        "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.LeafA1"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "InheritanceTree.Objects.LeafA2",
+      "mainTable": "InheritanceTree.Objects.LeafA2",
+      "inheritance": {
+        "classId": "InheritanceTree.Objects.LeafA2",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceTree.Objects.BranchA",
+        "tableChain": [
+          "InheritanceTree.Objects.LeafA2"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "InheritanceTree.Objects.LeafA2.a2Attr@InheritanceTree.Objects.LeafA2",
+        "InheritanceTree.Objects.BranchA.aAttr@InheritanceTree.Objects.LeafA2",
+        "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.LeafA2"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "InheritanceTree.Objects.Root",
+      "mainTable": "",
+      "inheritance": {
+        "classId": "InheritanceTree.Objects.Root",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": false
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.BranchB.bAttr@InheritanceTree.Objects.BranchB",
+      "property": "InheritanceTree.Objects.BranchB.bAttr",
+      "path": "p:InheritanceTree.Objects.BranchB.bAttr",
+      "table": "InheritanceTree.Objects.BranchB",
+      "column": "InheritanceTree.Objects.BranchB.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.BranchB",
+      "property": "InheritanceTree.Objects.Root.rootAttr",
+      "path": "p:InheritanceTree.Objects.Root.rootAttr",
+      "table": "InheritanceTree.Objects.BranchB",
+      "column": "InheritanceTree.Objects.BranchB.rootattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.LeafA1.a1Attr@InheritanceTree.Objects.LeafA1",
+      "property": "InheritanceTree.Objects.LeafA1.a1Attr",
+      "path": "p:InheritanceTree.Objects.LeafA1.a1Attr",
+      "table": "InheritanceTree.Objects.LeafA1",
+      "column": "InheritanceTree.Objects.LeafA1.a1attr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.BranchA.aAttr@InheritanceTree.Objects.LeafA1",
+      "property": "InheritanceTree.Objects.BranchA.aAttr",
+      "path": "p:InheritanceTree.Objects.BranchA.aAttr",
+      "table": "InheritanceTree.Objects.LeafA1",
+      "column": "InheritanceTree.Objects.LeafA1.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.LeafA1",
+      "property": "InheritanceTree.Objects.Root.rootAttr",
+      "path": "p:InheritanceTree.Objects.Root.rootAttr",
+      "table": "InheritanceTree.Objects.LeafA1",
+      "column": "InheritanceTree.Objects.LeafA1.rootattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.LeafA2.a2Attr@InheritanceTree.Objects.LeafA2",
+      "property": "InheritanceTree.Objects.LeafA2.a2Attr",
+      "path": "p:InheritanceTree.Objects.LeafA2.a2Attr",
+      "table": "InheritanceTree.Objects.LeafA2",
+      "column": "InheritanceTree.Objects.LeafA2.a2attr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.BranchA.aAttr@InheritanceTree.Objects.LeafA2",
+      "property": "InheritanceTree.Objects.BranchA.aAttr",
+      "path": "p:InheritanceTree.Objects.BranchA.aAttr",
+      "table": "InheritanceTree.Objects.LeafA2",
+      "column": "InheritanceTree.Objects.LeafA2.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.LeafA2",
+      "property": "InheritanceTree.Objects.Root.rootAttr",
+      "path": "p:InheritanceTree.Objects.Root.rootAttr",
+      "table": "InheritanceTree.Objects.LeafA2",
+      "column": "InheritanceTree.Objects.LeafA2.rootattr",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "InheritanceTree.Objects.BranchB",
+        "sqlName": "branchb"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.LeafA1",
+        "sqlName": "leafa1"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.LeafA2",
+        "sqlName": "leafa2"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "InheritanceTree.Objects.BranchA.aAttr",
+        "ownerSqlTable": "leafa1",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.BranchA.aAttr",
+        "ownerSqlTable": "leafa2",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.BranchB.bAttr",
+        "ownerSqlTable": "branchb",
+        "sqlName": "battr"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.LeafA1.a1Attr",
+        "ownerSqlTable": "leafa1",
+        "sqlName": "a1attr"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.LeafA2.a2Attr",
+        "ownerSqlTable": "leafa2",
+        "sqlName": "a2attr"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.Root.rootAttr",
+        "ownerSqlTable": "branchb",
+        "sqlName": "rootattr"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.Root.rootAttr",
+        "ownerSqlTable": "leafa1",
+        "sqlName": "rootattr"
+      },
+      {
+        "iliName": "InheritanceTree.Objects.Root.rootAttr",
+        "ownerSqlTable": "leafa2",
+        "sqlName": "rootattr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "InheritanceTree.Objects.BranchA",
+        "strategy": "subclass",
+        "baseClass": "InheritanceTree.Objects.Root",
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceTree.Objects.BranchB",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceTree.Objects.Root",
+        "tableChain": [
+          "InheritanceTree.Objects.BranchB"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceTree.Objects.LeafA1",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceTree.Objects.BranchA",
+        "tableChain": [
+          "InheritanceTree.Objects.LeafA1"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceTree.Objects.LeafA2",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceTree.Objects.BranchA",
+        "tableChain": [
+          "InheritanceTree.Objects.LeafA2"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceTree.Objects.Root",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

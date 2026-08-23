@@ -1,0 +1,267 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "InheritanceThreeLevels.Objects.Level3",
+      "sqlName": "level3",
+      "kind": "object",
+      "mappedClass": "InheritanceThreeLevels.Objects.Level3",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "InheritanceThreeLevels.Objects.Level3.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceThreeLevels.Objects.Level3.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceThreeLevels.Objects.Level3.l3",
+          "sqlName": "l3",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceThreeLevels.Objects.Level3.l3"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceThreeLevels.Objects.Level3.l2",
+          "sqlName": "l2",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceThreeLevels.Objects.Level2.l2"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceThreeLevels.Objects.Level3.l1",
+          "sqlName": "l1",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceThreeLevels.Objects.Level1.l1"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "InheritanceThreeLevels.Objects.Level1",
+      "mainTable": "",
+      "inheritance": {
+        "classId": "InheritanceThreeLevels.Objects.Level1",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": false
+    },
+    {
+      "classId": "InheritanceThreeLevels.Objects.Level2",
+      "mainTable": "",
+      "inheritance": {
+        "classId": "InheritanceThreeLevels.Objects.Level2",
+        "strategy": "subclass",
+        "baseClass": "InheritanceThreeLevels.Objects.Level1",
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": false
+    },
+    {
+      "classId": "InheritanceThreeLevels.Objects.Level3",
+      "mainTable": "InheritanceThreeLevels.Objects.Level3",
+      "inheritance": {
+        "classId": "InheritanceThreeLevels.Objects.Level3",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceThreeLevels.Objects.Level2",
+        "tableChain": [
+          "InheritanceThreeLevels.Objects.Level3"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "InheritanceThreeLevels.Objects.Level3.l3@InheritanceThreeLevels.Objects.Level3",
+        "InheritanceThreeLevels.Objects.Level2.l2@InheritanceThreeLevels.Objects.Level3",
+        "InheritanceThreeLevels.Objects.Level1.l1@InheritanceThreeLevels.Objects.Level3"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "InheritanceThreeLevels.Objects.Level3.l3@InheritanceThreeLevels.Objects.Level3",
+      "property": "InheritanceThreeLevels.Objects.Level3.l3",
+      "path": "p:InheritanceThreeLevels.Objects.Level3.l3",
+      "table": "InheritanceThreeLevels.Objects.Level3",
+      "column": "InheritanceThreeLevels.Objects.Level3.l3",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceThreeLevels.Objects.Level2.l2@InheritanceThreeLevels.Objects.Level3",
+      "property": "InheritanceThreeLevels.Objects.Level2.l2",
+      "path": "p:InheritanceThreeLevels.Objects.Level2.l2",
+      "table": "InheritanceThreeLevels.Objects.Level3",
+      "column": "InheritanceThreeLevels.Objects.Level3.l2",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceThreeLevels.Objects.Level1.l1@InheritanceThreeLevels.Objects.Level3",
+      "property": "InheritanceThreeLevels.Objects.Level1.l1",
+      "path": "p:InheritanceThreeLevels.Objects.Level1.l1",
+      "table": "InheritanceThreeLevels.Objects.Level3",
+      "column": "InheritanceThreeLevels.Objects.Level3.l1",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "InheritanceThreeLevels.Objects.Level3",
+        "sqlName": "level3"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "InheritanceThreeLevels.Objects.Level1.l1",
+        "ownerSqlTable": "level3",
+        "sqlName": "l1"
+      },
+      {
+        "iliName": "InheritanceThreeLevels.Objects.Level2.l2",
+        "ownerSqlTable": "level3",
+        "sqlName": "l2"
+      },
+      {
+        "iliName": "InheritanceThreeLevels.Objects.Level3.l3",
+        "ownerSqlTable": "level3",
+        "sqlName": "l3"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "InheritanceThreeLevels.Objects.Level1",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceThreeLevels.Objects.Level2",
+        "strategy": "subclass",
+        "baseClass": "InheritanceThreeLevels.Objects.Level1",
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceThreeLevels.Objects.Level3",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceThreeLevels.Objects.Level2",
+        "tableChain": [
+          "InheritanceThreeLevels.Objects.Level3"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

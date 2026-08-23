@@ -1,0 +1,342 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "InheritanceAbstract.Objects.SubA",
+      "sqlName": "suba",
+      "kind": "object",
+      "mappedClass": "InheritanceAbstract.Objects.SubA",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "InheritanceAbstract.Objects.SubA.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceAbstract.Objects.SubA.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceAbstract.Objects.SubA.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceAbstract.Objects.SubA.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceAbstract.Objects.SubA.baseattr",
+          "sqlName": "baseattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceAbstract.Objects.Base.baseAttr"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "InheritanceAbstract.Objects.SubB",
+      "sqlName": "subb",
+      "kind": "object",
+      "mappedClass": "InheritanceAbstract.Objects.SubB",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "InheritanceAbstract.Objects.SubB.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceAbstract.Objects.SubB.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceAbstract.Objects.SubB.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceAbstract.Objects.SubB.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "InheritanceAbstract.Objects.SubB.baseattr",
+          "sqlName": "baseattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:InheritanceAbstract.Objects.Base.baseAttr"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "InheritanceAbstract.Objects.Base",
+      "mainTable": "",
+      "inheritance": {
+        "classId": "InheritanceAbstract.Objects.Base",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": false
+    },
+    {
+      "classId": "InheritanceAbstract.Objects.SubA",
+      "mainTable": "InheritanceAbstract.Objects.SubA",
+      "inheritance": {
+        "classId": "InheritanceAbstract.Objects.SubA",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceAbstract.Objects.Base",
+        "tableChain": [
+          "InheritanceAbstract.Objects.SubA"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "InheritanceAbstract.Objects.SubA.aAttr@InheritanceAbstract.Objects.SubA",
+        "InheritanceAbstract.Objects.Base.baseAttr@InheritanceAbstract.Objects.SubA"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "InheritanceAbstract.Objects.SubB",
+      "mainTable": "InheritanceAbstract.Objects.SubB",
+      "inheritance": {
+        "classId": "InheritanceAbstract.Objects.SubB",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceAbstract.Objects.Base",
+        "tableChain": [
+          "InheritanceAbstract.Objects.SubB"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "InheritanceAbstract.Objects.SubB.bAttr@InheritanceAbstract.Objects.SubB",
+        "InheritanceAbstract.Objects.Base.baseAttr@InheritanceAbstract.Objects.SubB"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "InheritanceAbstract.Objects.SubA.aAttr@InheritanceAbstract.Objects.SubA",
+      "property": "InheritanceAbstract.Objects.SubA.aAttr",
+      "path": "p:InheritanceAbstract.Objects.SubA.aAttr",
+      "table": "InheritanceAbstract.Objects.SubA",
+      "column": "InheritanceAbstract.Objects.SubA.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceAbstract.Objects.Base.baseAttr@InheritanceAbstract.Objects.SubA",
+      "property": "InheritanceAbstract.Objects.Base.baseAttr",
+      "path": "p:InheritanceAbstract.Objects.Base.baseAttr",
+      "table": "InheritanceAbstract.Objects.SubA",
+      "column": "InheritanceAbstract.Objects.SubA.baseattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceAbstract.Objects.SubB.bAttr@InheritanceAbstract.Objects.SubB",
+      "property": "InheritanceAbstract.Objects.SubB.bAttr",
+      "path": "p:InheritanceAbstract.Objects.SubB.bAttr",
+      "table": "InheritanceAbstract.Objects.SubB",
+      "column": "InheritanceAbstract.Objects.SubB.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "InheritanceAbstract.Objects.Base.baseAttr@InheritanceAbstract.Objects.SubB",
+      "property": "InheritanceAbstract.Objects.Base.baseAttr",
+      "path": "p:InheritanceAbstract.Objects.Base.baseAttr",
+      "table": "InheritanceAbstract.Objects.SubB",
+      "column": "InheritanceAbstract.Objects.SubB.baseattr",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "InheritanceAbstract.Objects.SubA",
+        "sqlName": "suba"
+      },
+      {
+        "iliName": "InheritanceAbstract.Objects.SubB",
+        "sqlName": "subb"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "InheritanceAbstract.Objects.Base.baseAttr",
+        "ownerSqlTable": "suba",
+        "sqlName": "baseattr"
+      },
+      {
+        "iliName": "InheritanceAbstract.Objects.Base.baseAttr",
+        "ownerSqlTable": "subb",
+        "sqlName": "baseattr"
+      },
+      {
+        "iliName": "InheritanceAbstract.Objects.SubA.aAttr",
+        "ownerSqlTable": "suba",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "InheritanceAbstract.Objects.SubB.bAttr",
+        "ownerSqlTable": "subb",
+        "sqlName": "battr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "InheritanceAbstract.Objects.Base",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceAbstract.Objects.SubA",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceAbstract.Objects.Base",
+        "tableChain": [
+          "InheritanceAbstract.Objects.SubA"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "InheritanceAbstract.Objects.SubB",
+        "strategy": "newAndSubclass",
+        "baseClass": "InheritanceAbstract.Objects.Base",
+        "tableChain": [
+          "InheritanceAbstract.Objects.SubB"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

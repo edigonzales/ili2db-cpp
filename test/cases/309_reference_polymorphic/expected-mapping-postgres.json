@@ -1,0 +1,513 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "ReferencePolymorphic.Objects.Alpha",
+      "sqlName": "alpha",
+      "kind": "object",
+      "mappedClass": "ReferencePolymorphic.Objects.Alpha",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferencePolymorphic.Objects.Alpha.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Alpha.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Alpha.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:ReferencePolymorphic.Objects.Alpha.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Alpha.aname",
+          "sqlName": "aname",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:ReferencePolymorphic.Objects.Node.name"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "ReferencePolymorphic.Objects.Beta",
+      "sqlName": "beta",
+      "kind": "object",
+      "mappedClass": "ReferencePolymorphic.Objects.Beta",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferencePolymorphic.Objects.Beta.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Beta.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Beta.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:ReferencePolymorphic.Objects.Beta.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Beta.aname",
+          "sqlName": "aname",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:ReferencePolymorphic.Objects.Node.name"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "ReferencePolymorphic.Objects.Holder",
+      "sqlName": "holder",
+      "kind": "object",
+      "mappedClass": "ReferencePolymorphic.Objects.Holder",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferencePolymorphic.Objects.Holder.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Holder.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Holder.reftonode_alpha",
+          "sqlName": "reftonode_alpha",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferencePolymorphic.Objects.Holder.reftonode_beta",
+          "sqlName": "reftonode_beta",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "holder_ReferencePolymorphic.Objects.Holder.reftonode_alpha",
+          "targetTable": "ReferencePolymorphic.Objects.Alpha",
+          "sourceColumns": [
+            "ReferencePolymorphic.Objects.Holder.reftonode_alpha"
+          ],
+          "targetColumns": [
+            "ReferencePolymorphic.Objects.Alpha.T_Id"
+          ]
+        },
+        {
+          "stableName": "holder_ReferencePolymorphic.Objects.Holder.reftonode_beta",
+          "targetTable": "ReferencePolymorphic.Objects.Beta",
+          "sourceColumns": [
+            "ReferencePolymorphic.Objects.Holder.reftonode_beta"
+          ],
+          "targetColumns": [
+            "ReferencePolymorphic.Objects.Beta.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "holder_ReferencePolymorphic.Objects.Holder.reftonode_alpha_idx",
+          "columns": [
+            "ReferencePolymorphic.Objects.Holder.reftonode_alpha"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "holder_ReferencePolymorphic.Objects.Holder.reftonode_beta_idx",
+          "columns": [
+            "ReferencePolymorphic.Objects.Holder.reftonode_beta"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "ReferencePolymorphic.Objects.Alpha",
+      "mainTable": "ReferencePolymorphic.Objects.Alpha",
+      "inheritance": {
+        "classId": "ReferencePolymorphic.Objects.Alpha",
+        "strategy": "newAndSubclass",
+        "baseClass": "ReferencePolymorphic.Objects.Node",
+        "tableChain": [
+          "ReferencePolymorphic.Objects.Alpha"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferencePolymorphic.Objects.Alpha.aAttr@ReferencePolymorphic.Objects.Alpha",
+        "ReferencePolymorphic.Objects.Node.name@ReferencePolymorphic.Objects.Alpha"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "ReferencePolymorphic.Objects.Beta",
+      "mainTable": "ReferencePolymorphic.Objects.Beta",
+      "inheritance": {
+        "classId": "ReferencePolymorphic.Objects.Beta",
+        "strategy": "newAndSubclass",
+        "baseClass": "ReferencePolymorphic.Objects.Node",
+        "tableChain": [
+          "ReferencePolymorphic.Objects.Beta"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferencePolymorphic.Objects.Beta.bAttr@ReferencePolymorphic.Objects.Beta",
+        "ReferencePolymorphic.Objects.Node.name@ReferencePolymorphic.Objects.Beta"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "ReferencePolymorphic.Objects.Holder",
+      "mainTable": "ReferencePolymorphic.Objects.Holder",
+      "inheritance": {
+        "classId": "ReferencePolymorphic.Objects.Holder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferencePolymorphic.Objects.Holder"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferencePolymorphic.Objects.Holder.refToNode@ReferencePolymorphic.Objects.Holder+ReferencePolymorphic.Objects.Alpha",
+        "ReferencePolymorphic.Objects.Holder.refToNode@ReferencePolymorphic.Objects.Holder+ReferencePolymorphic.Objects.Beta"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "ReferencePolymorphic.Objects.Node",
+      "mainTable": "",
+      "inheritance": {
+        "classId": "ReferencePolymorphic.Objects.Node",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": false
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "ReferencePolymorphic.Objects.Alpha.aAttr@ReferencePolymorphic.Objects.Alpha",
+      "property": "ReferencePolymorphic.Objects.Alpha.aAttr",
+      "path": "p:ReferencePolymorphic.Objects.Alpha.aAttr",
+      "table": "ReferencePolymorphic.Objects.Alpha",
+      "column": "ReferencePolymorphic.Objects.Alpha.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "ReferencePolymorphic.Objects.Node.name@ReferencePolymorphic.Objects.Alpha",
+      "property": "ReferencePolymorphic.Objects.Node.name",
+      "path": "p:ReferencePolymorphic.Objects.Node.name",
+      "table": "ReferencePolymorphic.Objects.Alpha",
+      "column": "ReferencePolymorphic.Objects.Alpha.aname",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "ReferencePolymorphic.Objects.Beta.bAttr@ReferencePolymorphic.Objects.Beta",
+      "property": "ReferencePolymorphic.Objects.Beta.bAttr",
+      "path": "p:ReferencePolymorphic.Objects.Beta.bAttr",
+      "table": "ReferencePolymorphic.Objects.Beta",
+      "column": "ReferencePolymorphic.Objects.Beta.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "ReferencePolymorphic.Objects.Node.name@ReferencePolymorphic.Objects.Beta",
+      "property": "ReferencePolymorphic.Objects.Node.name",
+      "path": "p:ReferencePolymorphic.Objects.Node.name",
+      "table": "ReferencePolymorphic.Objects.Beta",
+      "column": "ReferencePolymorphic.Objects.Beta.aname",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "ReferencePolymorphic.Objects.Holder.refToNode@ReferencePolymorphic.Objects.Holder+ReferencePolymorphic.Objects.Alpha",
+      "property": "ReferencePolymorphic.Objects.Holder.refToNode",
+      "sourceTable": "ReferencePolymorphic.Objects.Holder",
+      "valueColumn": "ReferencePolymorphic.Objects.Holder.reftonode_alpha",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "ReferencePolymorphic.Objects.Alpha",
+          "table": "ReferencePolymorphic.Objects.Alpha"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "reference",
+      "id": "ReferencePolymorphic.Objects.Holder.refToNode@ReferencePolymorphic.Objects.Holder+ReferencePolymorphic.Objects.Beta",
+      "property": "ReferencePolymorphic.Objects.Holder.refToNode",
+      "sourceTable": "ReferencePolymorphic.Objects.Holder",
+      "valueColumn": "ReferencePolymorphic.Objects.Holder.reftonode_beta",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "ReferencePolymorphic.Objects.Beta",
+          "table": "ReferencePolymorphic.Objects.Beta"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "ReferencePolymorphic.Objects.Alpha",
+        "sqlName": "alpha"
+      },
+      {
+        "iliName": "ReferencePolymorphic.Objects.Beta",
+        "sqlName": "beta"
+      },
+      {
+        "iliName": "ReferencePolymorphic.Objects.Holder",
+        "sqlName": "holder"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "ReferencePolymorphic.Objects.Alpha.aAttr",
+        "ownerSqlTable": "alpha",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "ReferencePolymorphic.Objects.Beta.bAttr",
+        "ownerSqlTable": "beta",
+        "sqlName": "battr"
+      },
+      {
+        "iliName": "ReferencePolymorphic.Objects.Node.name",
+        "ownerSqlTable": "alpha",
+        "sqlName": "aname"
+      },
+      {
+        "iliName": "ReferencePolymorphic.Objects.Node.name",
+        "ownerSqlTable": "beta",
+        "sqlName": "aname"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "ReferencePolymorphic.Objects.Alpha",
+        "strategy": "newAndSubclass",
+        "baseClass": "ReferencePolymorphic.Objects.Node",
+        "tableChain": [
+          "ReferencePolymorphic.Objects.Alpha"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "ReferencePolymorphic.Objects.Beta",
+        "strategy": "newAndSubclass",
+        "baseClass": "ReferencePolymorphic.Objects.Node",
+        "tableChain": [
+          "ReferencePolymorphic.Objects.Beta"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "ReferencePolymorphic.Objects.Holder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferencePolymorphic.Objects.Holder"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "ReferencePolymorphic.Objects.Node",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

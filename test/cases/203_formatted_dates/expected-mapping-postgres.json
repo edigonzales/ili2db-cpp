@@ -119,7 +119,7 @@
       "mainTable": "FormattedDates.Objects.Sample",
       "inheritance": {
         "classId": "FormattedDates.Objects.Sample",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "FormattedDates.Objects.Sample"
@@ -128,10 +128,10 @@
       },
       "oid": null,
       "properties": [
-        "FormattedDates.Objects.Sample.aDate",
-        "FormattedDates.Objects.Sample.aTime",
-        "FormattedDates.Objects.Sample.aDateTime",
-        "FormattedDates.Objects.Sample.customCode"
+        "FormattedDates.Objects.Sample.aDate@FormattedDates.Objects.Sample",
+        "FormattedDates.Objects.Sample.aTime@FormattedDates.Objects.Sample",
+        "FormattedDates.Objects.Sample.aDateTime@FormattedDates.Objects.Sample",
+        "FormattedDates.Objects.Sample.customCode@FormattedDates.Objects.Sample"
       ],
       "topLevelTransferable": true
     }
@@ -139,7 +139,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "FormattedDates.Objects.Sample.aDate",
+      "id": "FormattedDates.Objects.Sample.aDate@FormattedDates.Objects.Sample",
       "property": "FormattedDates.Objects.Sample.aDate",
       "path": "p:FormattedDates.Objects.Sample.aDate",
       "table": "FormattedDates.Objects.Sample",
@@ -148,7 +148,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FormattedDates.Objects.Sample.aTime",
+      "id": "FormattedDates.Objects.Sample.aTime@FormattedDates.Objects.Sample",
       "property": "FormattedDates.Objects.Sample.aTime",
       "path": "p:FormattedDates.Objects.Sample.aTime",
       "table": "FormattedDates.Objects.Sample",
@@ -157,7 +157,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FormattedDates.Objects.Sample.aDateTime",
+      "id": "FormattedDates.Objects.Sample.aDateTime@FormattedDates.Objects.Sample",
       "property": "FormattedDates.Objects.Sample.aDateTime",
       "path": "p:FormattedDates.Objects.Sample.aDateTime",
       "table": "FormattedDates.Objects.Sample",
@@ -166,7 +166,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FormattedDates.Objects.Sample.customCode",
+      "id": "FormattedDates.Objects.Sample.customCode@FormattedDates.Objects.Sample",
       "property": "FormattedDates.Objects.Sample.customCode",
       "path": "p:FormattedDates.Objects.Sample.customCode",
       "table": "FormattedDates.Objects.Sample",
@@ -205,6 +205,45 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "FormattedDates.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "FormattedDates.Objects.Sample.aDate",
+        "ownerSqlTable": "sample",
+        "sqlName": "adate"
+      },
+      {
+        "iliName": "FormattedDates.Objects.Sample.aDateTime",
+        "ownerSqlTable": "sample",
+        "sqlName": "adatetime"
+      },
+      {
+        "iliName": "FormattedDates.Objects.Sample.aTime",
+        "ownerSqlTable": "sample",
+        "sqlName": "atime"
+      },
+      {
+        "iliName": "FormattedDates.Objects.Sample.customCode",
+        "ownerSqlTable": "sample",
+        "sqlName": "customcode"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "FormattedDates.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "FormattedDates.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

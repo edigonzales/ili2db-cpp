@@ -74,7 +74,7 @@
       "mainTable": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
       "inheritance": {
         "classId": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend"
@@ -83,7 +83,7 @@
       },
       "oid": null,
       "properties": [
-        "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit"
+        "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit@LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend"
       ],
       "topLevelTransferable": true
     }
@@ -91,7 +91,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit",
+      "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit@LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
       "property": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit",
       "path": "p:LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit",
       "table": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
@@ -130,6 +130,30 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+        "sqlName": "aclasswithanextremelylongnamethatexceedstheidentifierlimitofthe"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit",
+        "ownerSqlTable": "aclasswithanextremelylongnamethatexceedstheidentifierlimitofthe",
+        "sqlName": "anattributewithanextremelylongnamethatalsoexceedstheidentifierl"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

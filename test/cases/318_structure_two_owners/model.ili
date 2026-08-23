@@ -1,0 +1,20 @@
+INTERLIS 2.3;
+
+MODEL StructureTwoOwners (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    STRUCTURE Address =
+      street : TEXT*40;
+    END Address;
+
+    CLASS Person =
+      home : Address;
+    END Person;
+
+    CLASS Company =
+      headOffice : Address;
+    END Company;
+  END Objects;
+
+END StructureTwoOwners.

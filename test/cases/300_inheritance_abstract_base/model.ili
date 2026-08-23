@@ -1,0 +1,21 @@
+INTERLIS 2.3;
+
+MODEL InheritanceAbstract (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Base (ABSTRACT) =
+      baseAttr : MANDATORY TEXT*20;
+      derived (TRANSIENT) : TEXT*40 := baseAttr;
+    END Base;
+
+    CLASS SubA EXTENDS Base =
+      aAttr : TEXT*10;
+    END SubA;
+
+    CLASS SubB EXTENDS Base =
+      bAttr : TEXT*10;
+    END SubB;
+  END Objects;
+
+END InheritanceAbstract.

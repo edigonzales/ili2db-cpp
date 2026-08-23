@@ -1,0 +1,4 @@
+# Bewusste Profil-Abweichung (03 §11.2): externe Referenzen speichern die
+# INTERLIS-OID lexikalisch (kein FK); Java-Default createExtRef=false
+# speichert stattdessen interne SQL-IDs.
+holder.extref type differs: C++ string vs Java int64

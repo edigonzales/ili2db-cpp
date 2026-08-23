@@ -48,7 +48,8 @@ int main(int argc, char** argv) {
     for (const auto& entry :
          std::filesystem::directory_iterator(casesDir)) {
         const std::string name = entry.path().filename().string();
-        if (name.empty() || name[0] != '2') {
+        // Mapping cases: the 2xx (flat) and 3xx (complex) series.
+        if (name.empty() || (name[0] != '2' && name[0] != '3')) {
             continue;
         }
         const std::filesystem::path model = entry.path() / "model.ili";
@@ -57,7 +58,7 @@ int main(int argc, char** argv) {
         }
     }
     std::sort(cases.begin(), cases.end());
-    TEST_CHECK(context, cases.size() >= 15u);
+    TEST_CHECK(context, cases.size() >= 35u);
 
     std::size_t positiveCases = 0;
     for (const std::filesystem::path& caseDir : cases) {

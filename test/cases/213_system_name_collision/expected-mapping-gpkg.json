@@ -104,7 +104,7 @@
       "mainTable": "SystemNameCollision.Objects.Sample",
       "inheritance": {
         "classId": "SystemNameCollision.Objects.Sample",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "SystemNameCollision.Objects.Sample"
@@ -113,9 +113,9 @@
       },
       "oid": null,
       "properties": [
-        "SystemNameCollision.Objects.Sample.T_Id",
-        "SystemNameCollision.Objects.Sample.t_basket",
-        "SystemNameCollision.Objects.Sample.normal"
+        "SystemNameCollision.Objects.Sample.T_Id@SystemNameCollision.Objects.Sample",
+        "SystemNameCollision.Objects.Sample.t_basket@SystemNameCollision.Objects.Sample",
+        "SystemNameCollision.Objects.Sample.normal@SystemNameCollision.Objects.Sample"
       ],
       "topLevelTransferable": true
     }
@@ -123,7 +123,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "SystemNameCollision.Objects.Sample.T_Id",
+      "id": "SystemNameCollision.Objects.Sample.T_Id@SystemNameCollision.Objects.Sample",
       "property": "SystemNameCollision.Objects.Sample.T_Id",
       "path": "p:SystemNameCollision.Objects.Sample.T_Id",
       "table": "SystemNameCollision.Objects.Sample",
@@ -132,7 +132,7 @@
     },
     {
       "kind": "scalar",
-      "id": "SystemNameCollision.Objects.Sample.t_basket",
+      "id": "SystemNameCollision.Objects.Sample.t_basket@SystemNameCollision.Objects.Sample",
       "property": "SystemNameCollision.Objects.Sample.t_basket",
       "path": "p:SystemNameCollision.Objects.Sample.t_basket",
       "table": "SystemNameCollision.Objects.Sample",
@@ -141,7 +141,7 @@
     },
     {
       "kind": "scalar",
-      "id": "SystemNameCollision.Objects.Sample.normal",
+      "id": "SystemNameCollision.Objects.Sample.normal@SystemNameCollision.Objects.Sample",
       "property": "SystemNameCollision.Objects.Sample.normal",
       "path": "p:SystemNameCollision.Objects.Sample.normal",
       "table": "SystemNameCollision.Objects.Sample",
@@ -180,6 +180,40 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "SystemNameCollision.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "SystemNameCollision.Objects.Sample.T_Id",
+        "ownerSqlTable": "sample",
+        "sqlName": "t_id_1"
+      },
+      {
+        "iliName": "SystemNameCollision.Objects.Sample.normal",
+        "ownerSqlTable": "sample",
+        "sqlName": "normal"
+      },
+      {
+        "iliName": "SystemNameCollision.Objects.Sample.t_basket",
+        "ownerSqlTable": "sample",
+        "sqlName": "t_basket_1"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "SystemNameCollision.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "SystemNameCollision.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

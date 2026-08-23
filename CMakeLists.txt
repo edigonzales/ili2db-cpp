@@ -155,12 +155,22 @@ ili2db_set_warnings(ili2db-model)
 # ---------------------------------------------------------------------------
 add_library(ili2db-mapping STATIC
     src/mapping/BackendCapabilities.cpp
+    src/mapping/ClassTablePlanningPass.cpp
+    src/mapping/CollectionPlanningPass.cpp
     src/mapping/MappingJson.cpp
     src/mapping/MappingPlanner.cpp
+    src/mapping/MappingValidationPass.cpp
     src/mapping/MappingValidator.cpp
+    src/mapping/MetadataPlanningPass.cpp
+    src/mapping/ModelIndexPass.cpp
     src/mapping/Naming.cpp
+    src/mapping/PassHelpers.cpp
+    src/mapping/PlannerSupport.cpp
     src/mapping/PropertyPath.cpp
+    src/mapping/PropertyPlanningPass.cpp
+    src/mapping/ReferencePlanningPass.cpp
     src/mapping/RelationalModel.cpp
+    src/mapping/StructurePlanningPass.cpp
     src/mapping/Table.cpp
 )
 add_library(ili2db::mapping ALIAS ili2db-mapping)
@@ -169,6 +179,8 @@ target_include_directories(ili2db-mapping PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
+target_include_directories(ili2db-mapping PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/mapping")
 target_link_libraries(ili2db-mapping PUBLIC ili2db::model)
 ili2db_set_warnings(ili2db-mapping)
 

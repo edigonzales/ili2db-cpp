@@ -1,0 +1,26 @@
+INTERLIS 2.3;
+
+MODEL DeepStructureChain (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    STRUCTURE LevelC =
+      cValue : TEXT*10;
+    END LevelC;
+
+    STRUCTURE LevelB =
+      bValue : TEXT*10;
+      levelC : LevelC;
+    END LevelB;
+
+    STRUCTURE LevelA =
+      aValue : TEXT*10;
+      levelB : LevelB;
+    END LevelA;
+
+    CLASS Root =
+      levelA : LevelA;
+    END Root;
+  END Objects;
+
+END DeepStructureChain.

@@ -21,6 +21,8 @@ std::string toLower(std::string name) {
 
 } // namespace
 
+#include "SqlKeywords.inc"
+
 // ---------------------------------------------------------------------------
 // NamingPolicy
 // ---------------------------------------------------------------------------
@@ -32,7 +34,15 @@ NamingPolicy::NamingPolicy(NamingOptions options,
                      : capabilities.maxIdentifierLength) {}
 
 std::string NamingPolicy::normalize(std::string name) const {
-    return options_.lowerCase ? toLower(std::move(name)) : std::move(name);
+    if (options_.lowerCase) {
+        name = toLower(std::move(name));
+    }
+    // Java-compatible reserved-word handling: SQL keywords (union of the
+    // pinned ili2db baseline lists) get a leading "a", repeatedly.
+    while (isSqlReservedWord(name)) {
+        name = "a" + name;
+    }
+    return name;
 }
 
 std::string NamingPolicy::preferredTableName(

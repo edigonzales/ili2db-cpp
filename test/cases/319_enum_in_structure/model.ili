@@ -1,0 +1,20 @@
+INTERLIS 2.3;
+
+MODEL EnumInStructure (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    Color = (red, green, blue);
+
+  TOPIC Objects =
+    STRUCTURE Painting =
+      color : Color;
+      year : 0 .. 9999;
+    END Painting;
+
+    CLASS Gallery =
+      painting : Painting;
+    END Gallery;
+  END Objects;
+
+END EnumInStructure.

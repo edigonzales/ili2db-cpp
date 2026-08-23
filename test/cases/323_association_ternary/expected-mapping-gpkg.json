@@ -1,0 +1,579 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "AssociationTernary.Objects.A",
+      "sqlName": "a",
+      "kind": "object",
+      "mappedClass": "AssociationTernary.Objects.A",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationTernary.Objects.A.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.A.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.A.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationTernary.Objects.A.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "AssociationTernary.Objects.A_B_C",
+      "sqlName": "a_b_c",
+      "kind": "association",
+      "mappedClass": "AssociationTernary.Objects.A_B_C",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationTernary.Objects.A_B_C.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.A_B_C.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.A_B_C.rolea",
+          "sqlName": "rolea",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.A_B_C.roleb",
+          "sqlName": "roleb",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.A_B_C.rolec",
+          "sqlName": "rolec",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "a_b_c_AssociationTernary.Objects.A_B_C.rolea",
+          "targetTable": "AssociationTernary.Objects.A",
+          "sourceColumns": [
+            "AssociationTernary.Objects.A_B_C.rolea"
+          ],
+          "targetColumns": [
+            "AssociationTernary.Objects.A.T_Id"
+          ]
+        },
+        {
+          "stableName": "a_b_c_AssociationTernary.Objects.A_B_C.roleb",
+          "targetTable": "AssociationTernary.Objects.B",
+          "sourceColumns": [
+            "AssociationTernary.Objects.A_B_C.roleb"
+          ],
+          "targetColumns": [
+            "AssociationTernary.Objects.B.T_Id"
+          ]
+        },
+        {
+          "stableName": "a_b_c_AssociationTernary.Objects.A_B_C.rolec",
+          "targetTable": "AssociationTernary.Objects.C",
+          "sourceColumns": [
+            "AssociationTernary.Objects.A_B_C.rolec"
+          ],
+          "targetColumns": [
+            "AssociationTernary.Objects.C.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "a_b_c_AssociationTernary.Objects.A_B_C.rolea_idx",
+          "columns": [
+            "AssociationTernary.Objects.A_B_C.rolea"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "a_b_c_AssociationTernary.Objects.A_B_C.roleb_idx",
+          "columns": [
+            "AssociationTernary.Objects.A_B_C.roleb"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "a_b_c_AssociationTernary.Objects.A_B_C.rolec_idx",
+          "columns": [
+            "AssociationTernary.Objects.A_B_C.rolec"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "AssociationTernary.Objects.B",
+      "sqlName": "b",
+      "kind": "object",
+      "mappedClass": "AssociationTernary.Objects.B",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationTernary.Objects.B.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.B.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.B.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationTernary.Objects.B.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "AssociationTernary.Objects.C",
+      "sqlName": "ac",
+      "kind": "object",
+      "mappedClass": "AssociationTernary.Objects.C",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationTernary.Objects.C.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.C.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationTernary.Objects.C.cattr",
+          "sqlName": "cattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationTernary.Objects.C.cAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "AssociationTernary.Objects.A",
+      "mainTable": "AssociationTernary.Objects.A",
+      "inheritance": {
+        "classId": "AssociationTernary.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationTernary.Objects.A.aAttr@AssociationTernary.Objects.A"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationTernary.Objects.A_B_C",
+      "mainTable": "AssociationTernary.Objects.A_B_C",
+      "inheritance": {
+        "classId": "AssociationTernary.Objects.A_B_C",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.A_B_C"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationTernary.Objects.A_B_C.roleA@AssociationTernary.Objects.A_B_C",
+        "AssociationTernary.Objects.A_B_C.roleB@AssociationTernary.Objects.A_B_C",
+        "AssociationTernary.Objects.A_B_C.roleC@AssociationTernary.Objects.A_B_C"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationTernary.Objects.B",
+      "mainTable": "AssociationTernary.Objects.B",
+      "inheritance": {
+        "classId": "AssociationTernary.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.B"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationTernary.Objects.B.bAttr@AssociationTernary.Objects.B"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationTernary.Objects.C",
+      "mainTable": "AssociationTernary.Objects.C",
+      "inheritance": {
+        "classId": "AssociationTernary.Objects.C",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.C"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationTernary.Objects.C.cAttr@AssociationTernary.Objects.C"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "AssociationTernary.Objects.A.aAttr@AssociationTernary.Objects.A",
+      "property": "AssociationTernary.Objects.A.aAttr",
+      "path": "p:AssociationTernary.Objects.A.aAttr",
+      "table": "AssociationTernary.Objects.A",
+      "column": "AssociationTernary.Objects.A.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationTernary.Objects.A_B_C.roleA@AssociationTernary.Objects.A_B_C",
+      "property": "AssociationTernary.Objects.A_B_C.roleA",
+      "sourceTable": "AssociationTernary.Objects.A_B_C",
+      "valueColumn": "AssociationTernary.Objects.A_B_C.rolea",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationTernary.Objects.A",
+          "table": "AssociationTernary.Objects.A"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationTernary.Objects.A_B_C.roleB@AssociationTernary.Objects.A_B_C",
+      "property": "AssociationTernary.Objects.A_B_C.roleB",
+      "sourceTable": "AssociationTernary.Objects.A_B_C",
+      "valueColumn": "AssociationTernary.Objects.A_B_C.roleb",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationTernary.Objects.B",
+          "table": "AssociationTernary.Objects.B"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationTernary.Objects.A_B_C.roleC@AssociationTernary.Objects.A_B_C",
+      "property": "AssociationTernary.Objects.A_B_C.roleC",
+      "sourceTable": "AssociationTernary.Objects.A_B_C",
+      "valueColumn": "AssociationTernary.Objects.A_B_C.rolec",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationTernary.Objects.C",
+          "table": "AssociationTernary.Objects.C"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationTernary.Objects.B.bAttr@AssociationTernary.Objects.B",
+      "property": "AssociationTernary.Objects.B.bAttr",
+      "path": "p:AssociationTernary.Objects.B.bAttr",
+      "table": "AssociationTernary.Objects.B",
+      "column": "AssociationTernary.Objects.B.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationTernary.Objects.C.cAttr@AssociationTernary.Objects.C",
+      "property": "AssociationTernary.Objects.C.cAttr",
+      "path": "p:AssociationTernary.Objects.C.cAttr",
+      "table": "AssociationTernary.Objects.C",
+      "column": "AssociationTernary.Objects.C.cattr",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "AssociationTernary.Objects.A",
+        "sqlName": "a"
+      },
+      {
+        "iliName": "AssociationTernary.Objects.A_B_C",
+        "sqlName": "a_b_c"
+      },
+      {
+        "iliName": "AssociationTernary.Objects.B",
+        "sqlName": "b"
+      },
+      {
+        "iliName": "AssociationTernary.Objects.C",
+        "sqlName": "ac"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "AssociationTernary.Objects.A.aAttr",
+        "ownerSqlTable": "a",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "AssociationTernary.Objects.B.bAttr",
+        "ownerSqlTable": "b",
+        "sqlName": "battr"
+      },
+      {
+        "iliName": "AssociationTernary.Objects.C.cAttr",
+        "ownerSqlTable": "ac",
+        "sqlName": "cattr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "AssociationTernary.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationTernary.Objects.A_B_C",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.A_B_C"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationTernary.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.B"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationTernary.Objects.C",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationTernary.Objects.C"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

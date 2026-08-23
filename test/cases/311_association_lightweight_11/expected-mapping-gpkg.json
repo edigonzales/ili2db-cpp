@@ -1,0 +1,309 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "AssociationLightweight11.Objects.A",
+      "sqlName": "a",
+      "kind": "object",
+      "mappedClass": "AssociationLightweight11.Objects.A",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationLightweight11.Objects.A.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationLightweight11.Objects.A.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationLightweight11.Objects.A.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationLightweight11.Objects.A.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "AssociationLightweight11.Objects.B",
+      "sqlName": "b",
+      "kind": "object",
+      "mappedClass": "AssociationLightweight11.Objects.B",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationLightweight11.Objects.B.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationLightweight11.Objects.B.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationLightweight11.Objects.B.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationLightweight11.Objects.B.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationLightweight11.Objects.B.rolea",
+          "sqlName": "rolea",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "b_AssociationLightweight11.Objects.B.rolea",
+          "targetTable": "AssociationLightweight11.Objects.A",
+          "sourceColumns": [
+            "AssociationLightweight11.Objects.B.rolea"
+          ],
+          "targetColumns": [
+            "AssociationLightweight11.Objects.A.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "b_AssociationLightweight11.Objects.B.rolea_idx",
+          "columns": [
+            "AssociationLightweight11.Objects.B.rolea"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "AssociationLightweight11.Objects.A",
+      "mainTable": "AssociationLightweight11.Objects.A",
+      "inheritance": {
+        "classId": "AssociationLightweight11.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationLightweight11.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationLightweight11.Objects.A.aAttr@AssociationLightweight11.Objects.A"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationLightweight11.Objects.B",
+      "mainTable": "AssociationLightweight11.Objects.B",
+      "inheritance": {
+        "classId": "AssociationLightweight11.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationLightweight11.Objects.B"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationLightweight11.Objects.B.bAttr@AssociationLightweight11.Objects.B",
+        "AssociationLightweight11.Objects.A_B.roleA@AssociationLightweight11.Objects.B"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "AssociationLightweight11.Objects.A.aAttr@AssociationLightweight11.Objects.A",
+      "property": "AssociationLightweight11.Objects.A.aAttr",
+      "path": "p:AssociationLightweight11.Objects.A.aAttr",
+      "table": "AssociationLightweight11.Objects.A",
+      "column": "AssociationLightweight11.Objects.A.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationLightweight11.Objects.B.bAttr@AssociationLightweight11.Objects.B",
+      "property": "AssociationLightweight11.Objects.B.bAttr",
+      "path": "p:AssociationLightweight11.Objects.B.bAttr",
+      "table": "AssociationLightweight11.Objects.B",
+      "column": "AssociationLightweight11.Objects.B.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationLightweight11.Objects.A_B.roleA@AssociationLightweight11.Objects.B",
+      "property": "AssociationLightweight11.Objects.A_B.roleA",
+      "sourceTable": "AssociationLightweight11.Objects.B",
+      "valueColumn": "AssociationLightweight11.Objects.B.rolea",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationLightweight11.Objects.A",
+          "table": "AssociationLightweight11.Objects.A"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "AssociationLightweight11.Objects.A",
+        "sqlName": "a"
+      },
+      {
+        "iliName": "AssociationLightweight11.Objects.B",
+        "sqlName": "b"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "AssociationLightweight11.Objects.A.aAttr",
+        "ownerSqlTable": "a",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "AssociationLightweight11.Objects.B.bAttr",
+        "ownerSqlTable": "b",
+        "sqlName": "battr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "AssociationLightweight11.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationLightweight11.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationLightweight11.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationLightweight11.Objects.B"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

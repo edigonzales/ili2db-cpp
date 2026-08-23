@@ -1,0 +1,244 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "UnsupportedCollection.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "UnsupportedCollection.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedCollection.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedCollection.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "UnsupportedCollection.Objects.Sample.tags",
+      "sqlName": "sample_tags",
+      "kind": "primitiveCollection",
+      "mappedClass": null,
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "UnsupportedCollection.Objects.Sample.tags.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedCollection.Objects.Sample.tags.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedCollection.Objects.Sample.tags.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedCollection.Objects.Sample.tags.sample_tags",
+          "sqlName": "sample_tags",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "UnsupportedCollection.Objects.Sample.tags.tags",
+          "sqlName": "tags",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:UnsupportedCollection.Objects.Sample.tags"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 30,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "sample_tags_UnsupportedCollection.Objects.Sample.tags.sample_tags",
+          "targetTable": "UnsupportedCollection.Objects.Sample",
+          "sourceColumns": [
+            "UnsupportedCollection.Objects.Sample.tags.sample_tags"
+          ],
+          "targetColumns": [
+            "UnsupportedCollection.Objects.Sample.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "sample_tags_UnsupportedCollection.Objects.Sample.tags.sample_tags_idx",
+          "columns": [
+            "UnsupportedCollection.Objects.Sample.tags.sample_tags"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "UnsupportedCollection.Objects.Sample",
+      "mainTable": "UnsupportedCollection.Objects.Sample",
+      "inheritance": {
+        "classId": "UnsupportedCollection.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedCollection.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "UnsupportedCollection.Objects.Sample.tags@UnsupportedCollection.Objects.Sample.tags"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "collection",
+      "id": "UnsupportedCollection.Objects.Sample.tags@UnsupportedCollection.Objects.Sample.tags",
+      "property": "UnsupportedCollection.Objects.Sample.tags",
+      "table": "UnsupportedCollection.Objects.Sample.tags",
+      "rowIdColumn": "UnsupportedCollection.Objects.Sample.tags.T_Id",
+      "parentIdColumn": "UnsupportedCollection.Objects.Sample.tags.sample_tags",
+      "valueColumn": "UnsupportedCollection.Objects.Sample.tags.tags",
+      "sequenceColumn": "UnsupportedCollection.Objects.Sample.tags.T_Seq",
+      "ordered": true
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "UnsupportedCollection.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "UnsupportedCollection.Objects.Sample.tags",
+        "ownerSqlTable": "sample_tags",
+        "sqlName": "tags"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "UnsupportedCollection.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "UnsupportedCollection.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

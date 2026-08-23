@@ -1,0 +1,525 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "DeepStructureChain.Objects.Root",
+      "sqlName": "root",
+      "kind": "object",
+      "mappedClass": "DeepStructureChain.Objects.Root",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "DeepStructureChain.Objects.Root.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.Root.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "DeepStructureChain.Objects.LevelA",
+      "sqlName": "levela",
+      "kind": "structure",
+      "mappedClass": "DeepStructureChain.Objects.LevelA",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "DeepStructureChain.Objects.LevelA.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelA.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelA.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelA.avalue",
+          "sqlName": "avalue",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:DeepStructureChain.Objects.LevelA.aValue"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelA.root_levela",
+          "sqlName": "root_levela",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "levela_DeepStructureChain.Objects.LevelA.root_levela",
+          "targetTable": "DeepStructureChain.Objects.Root",
+          "sourceColumns": [
+            "DeepStructureChain.Objects.LevelA.root_levela"
+          ],
+          "targetColumns": [
+            "DeepStructureChain.Objects.Root.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "levela_DeepStructureChain.Objects.LevelA.root_levela_idx",
+          "columns": [
+            "DeepStructureChain.Objects.LevelA.root_levela"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "DeepStructureChain.Objects.LevelB",
+      "sqlName": "levelb",
+      "kind": "structure",
+      "mappedClass": "DeepStructureChain.Objects.LevelB",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "DeepStructureChain.Objects.LevelB.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelB.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelB.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelB.bvalue",
+          "sqlName": "bvalue",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:DeepStructureChain.Objects.LevelB.bValue"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelB.levela_levelb",
+          "sqlName": "levela_levelb",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "levelb_DeepStructureChain.Objects.LevelB.levela_levelb",
+          "targetTable": "DeepStructureChain.Objects.LevelA",
+          "sourceColumns": [
+            "DeepStructureChain.Objects.LevelB.levela_levelb"
+          ],
+          "targetColumns": [
+            "DeepStructureChain.Objects.LevelA.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "levelb_DeepStructureChain.Objects.LevelB.levela_levelb_idx",
+          "columns": [
+            "DeepStructureChain.Objects.LevelB.levela_levelb"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "DeepStructureChain.Objects.LevelC",
+      "sqlName": "levelc",
+      "kind": "structure",
+      "mappedClass": "DeepStructureChain.Objects.LevelC",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "DeepStructureChain.Objects.LevelC.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelC.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelC.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelC.cvalue",
+          "sqlName": "cvalue",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:DeepStructureChain.Objects.LevelC.cValue"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "DeepStructureChain.Objects.LevelC.levelb_levelc",
+          "sqlName": "levelb_levelc",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "levelc_DeepStructureChain.Objects.LevelC.levelb_levelc",
+          "targetTable": "DeepStructureChain.Objects.LevelB",
+          "sourceColumns": [
+            "DeepStructureChain.Objects.LevelC.levelb_levelc"
+          ],
+          "targetColumns": [
+            "DeepStructureChain.Objects.LevelB.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "levelc_DeepStructureChain.Objects.LevelC.levelb_levelc_idx",
+          "columns": [
+            "DeepStructureChain.Objects.LevelC.levelb_levelc"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "DeepStructureChain.Objects.Root",
+      "mainTable": "DeepStructureChain.Objects.Root",
+      "inheritance": {
+        "classId": "DeepStructureChain.Objects.Root",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "DeepStructureChain.Objects.Root"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "DeepStructureChain.Objects.LevelA.aValue@DeepStructureChain.Objects.LevelA",
+        "DeepStructureChain.Objects.LevelB.bValue@DeepStructureChain.Objects.LevelB",
+        "DeepStructureChain.Objects.LevelC.cValue@DeepStructureChain.Objects.LevelC",
+        "DeepStructureChain.Objects.LevelB.levelC@DeepStructureChain.Objects.LevelC",
+        "DeepStructureChain.Objects.LevelA.levelB@DeepStructureChain.Objects.LevelB",
+        "DeepStructureChain.Objects.Root.levelA@DeepStructureChain.Objects.LevelA"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "DeepStructureChain.Objects.LevelA.aValue@DeepStructureChain.Objects.LevelA",
+      "property": "DeepStructureChain.Objects.LevelA.aValue",
+      "path": "p:DeepStructureChain.Objects.LevelA.aValue",
+      "table": "DeepStructureChain.Objects.LevelA",
+      "column": "DeepStructureChain.Objects.LevelA.avalue",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "DeepStructureChain.Objects.LevelB.bValue@DeepStructureChain.Objects.LevelB",
+      "property": "DeepStructureChain.Objects.LevelB.bValue",
+      "path": "p:DeepStructureChain.Objects.LevelB.bValue",
+      "table": "DeepStructureChain.Objects.LevelB",
+      "column": "DeepStructureChain.Objects.LevelB.bvalue",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "DeepStructureChain.Objects.LevelC.cValue@DeepStructureChain.Objects.LevelC",
+      "property": "DeepStructureChain.Objects.LevelC.cValue",
+      "path": "p:DeepStructureChain.Objects.LevelC.cValue",
+      "table": "DeepStructureChain.Objects.LevelC",
+      "column": "DeepStructureChain.Objects.LevelC.cvalue",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "structure",
+      "id": "DeepStructureChain.Objects.LevelB.levelC@DeepStructureChain.Objects.LevelC",
+      "property": "DeepStructureChain.Objects.LevelB.levelC",
+      "structureClass": "DeepStructureChain.Objects.LevelC",
+      "table": "DeepStructureChain.Objects.LevelC",
+      "parentTable": "DeepStructureChain.Objects.LevelB",
+      "ownerProperty": "DeepStructureChain.Objects.LevelB.levelC",
+      "parentIdColumn": "DeepStructureChain.Objects.LevelC.levelb_levelc",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "DeepStructureChain.Objects.LevelC.T_Seq",
+      "ordered": false
+    },
+    {
+      "kind": "structure",
+      "id": "DeepStructureChain.Objects.LevelA.levelB@DeepStructureChain.Objects.LevelB",
+      "property": "DeepStructureChain.Objects.LevelA.levelB",
+      "structureClass": "DeepStructureChain.Objects.LevelB",
+      "table": "DeepStructureChain.Objects.LevelB",
+      "parentTable": "DeepStructureChain.Objects.LevelA",
+      "ownerProperty": "DeepStructureChain.Objects.LevelA.levelB",
+      "parentIdColumn": "DeepStructureChain.Objects.LevelB.levela_levelb",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "DeepStructureChain.Objects.LevelB.T_Seq",
+      "ordered": false
+    },
+    {
+      "kind": "structure",
+      "id": "DeepStructureChain.Objects.Root.levelA@DeepStructureChain.Objects.LevelA",
+      "property": "DeepStructureChain.Objects.Root.levelA",
+      "structureClass": "DeepStructureChain.Objects.LevelA",
+      "table": "DeepStructureChain.Objects.LevelA",
+      "parentTable": "DeepStructureChain.Objects.Root",
+      "ownerProperty": "DeepStructureChain.Objects.Root.levelA",
+      "parentIdColumn": "DeepStructureChain.Objects.LevelA.root_levela",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "DeepStructureChain.Objects.LevelA.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "DeepStructureChain.Objects.Root",
+        "sqlName": "root"
+      },
+      {
+        "iliName": "DeepStructureChain.Objects.LevelA",
+        "sqlName": "levela"
+      },
+      {
+        "iliName": "DeepStructureChain.Objects.LevelB",
+        "sqlName": "levelb"
+      },
+      {
+        "iliName": "DeepStructureChain.Objects.LevelC",
+        "sqlName": "levelc"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "DeepStructureChain.Objects.LevelA.aValue",
+        "ownerSqlTable": "levela",
+        "sqlName": "avalue"
+      },
+      {
+        "iliName": "DeepStructureChain.Objects.LevelB.bValue",
+        "ownerSqlTable": "levelb",
+        "sqlName": "bvalue"
+      },
+      {
+        "iliName": "DeepStructureChain.Objects.LevelC.cValue",
+        "ownerSqlTable": "levelc",
+        "sqlName": "cvalue"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "DeepStructureChain.Objects.Root",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "DeepStructureChain.Objects.Root"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

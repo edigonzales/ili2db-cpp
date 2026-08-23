@@ -1,0 +1,353 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "ReferenceCollection.Objects.RefHolder",
+      "sqlName": "refholder",
+      "kind": "object",
+      "mappedClass": "ReferenceCollection.Objects.RefHolder",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferenceCollection.Objects.RefHolder.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceCollection.Objects.RefHolder.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "ReferenceCollection.Objects.Target",
+      "sqlName": "target",
+      "kind": "object",
+      "mappedClass": "ReferenceCollection.Objects.Target",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferenceCollection.Objects.Target.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceCollection.Objects.Target.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceCollection.Objects.Target.aname",
+          "sqlName": "aname",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:ReferenceCollection.Objects.Target.name"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "ReferenceCollection.Objects.RefHolder.refs",
+      "sqlName": "refholder_refs",
+      "kind": "primitiveCollection",
+      "mappedClass": null,
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferenceCollection.Objects.RefHolder.refs.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceCollection.Objects.RefHolder.refs.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceCollection.Objects.RefHolder.refs.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceCollection.Objects.RefHolder.refs.refholder_refs",
+          "sqlName": "refholder_refs",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceCollection.Objects.RefHolder.refs.refs",
+          "sqlName": "refs",
+          "logicalKind": "int64",
+          "source": {
+            "property": {
+              "path": "p:ReferenceCollection.Objects.RefHolder.refs"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "refholder_refs_ReferenceCollection.Objects.RefHolder.refs.refholder_refs",
+          "targetTable": "ReferenceCollection.Objects.RefHolder",
+          "sourceColumns": [
+            "ReferenceCollection.Objects.RefHolder.refs.refholder_refs"
+          ],
+          "targetColumns": [
+            "ReferenceCollection.Objects.RefHolder.T_Id"
+          ]
+        },
+        {
+          "stableName": "refholder_refs_refs",
+          "targetTable": "ReferenceCollection.Objects.Target",
+          "sourceColumns": [
+            "ReferenceCollection.Objects.RefHolder.refs.refs"
+          ],
+          "targetColumns": [
+            "ReferenceCollection.Objects.Target.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "refholder_refs_ReferenceCollection.Objects.RefHolder.refs.refholder_refs_idx",
+          "columns": [
+            "ReferenceCollection.Objects.RefHolder.refs.refholder_refs"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "ReferenceCollection.Objects.RefHolder",
+      "mainTable": "ReferenceCollection.Objects.RefHolder",
+      "inheritance": {
+        "classId": "ReferenceCollection.Objects.RefHolder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceCollection.Objects.RefHolder"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferenceCollection.Objects.RefHolder.refs@ReferenceCollection.Objects.RefHolder.refs"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "ReferenceCollection.Objects.Target",
+      "mainTable": "ReferenceCollection.Objects.Target",
+      "inheritance": {
+        "classId": "ReferenceCollection.Objects.Target",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceCollection.Objects.Target"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferenceCollection.Objects.Target.name@ReferenceCollection.Objects.Target"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "collection",
+      "id": "ReferenceCollection.Objects.RefHolder.refs@ReferenceCollection.Objects.RefHolder.refs",
+      "property": "ReferenceCollection.Objects.RefHolder.refs",
+      "table": "ReferenceCollection.Objects.RefHolder.refs",
+      "rowIdColumn": "ReferenceCollection.Objects.RefHolder.refs.T_Id",
+      "parentIdColumn": "ReferenceCollection.Objects.RefHolder.refs.refholder_refs",
+      "valueColumn": "ReferenceCollection.Objects.RefHolder.refs.refs",
+      "sequenceColumn": "ReferenceCollection.Objects.RefHolder.refs.T_Seq",
+      "ordered": true
+    },
+    {
+      "kind": "scalar",
+      "id": "ReferenceCollection.Objects.Target.name@ReferenceCollection.Objects.Target",
+      "property": "ReferenceCollection.Objects.Target.name",
+      "path": "p:ReferenceCollection.Objects.Target.name",
+      "table": "ReferenceCollection.Objects.Target",
+      "column": "ReferenceCollection.Objects.Target.aname",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "ReferenceCollection.Objects.RefHolder",
+        "sqlName": "refholder"
+      },
+      {
+        "iliName": "ReferenceCollection.Objects.Target",
+        "sqlName": "target"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "ReferenceCollection.Objects.RefHolder.refs",
+        "ownerSqlTable": "refholder_refs",
+        "sqlName": "refs"
+      },
+      {
+        "iliName": "ReferenceCollection.Objects.Target.name",
+        "ownerSqlTable": "target",
+        "sqlName": "aname"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "ReferenceCollection.Objects.RefHolder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceCollection.Objects.RefHolder"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "ReferenceCollection.Objects.Target",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceCollection.Objects.Target"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

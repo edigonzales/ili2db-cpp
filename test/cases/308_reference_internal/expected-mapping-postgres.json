@@ -1,0 +1,330 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "ReferenceInternal.Objects.Holder",
+      "sqlName": "holder",
+      "kind": "object",
+      "mappedClass": "ReferenceInternal.Objects.Holder",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferenceInternal.Objects.Holder.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceInternal.Objects.Holder.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceInternal.Objects.Holder.reftotarget",
+          "sqlName": "reftotarget",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceInternal.Objects.Holder.mandatoryref",
+          "sqlName": "mandatoryref",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "holder_ReferenceInternal.Objects.Holder.reftotarget",
+          "targetTable": "ReferenceInternal.Objects.Target",
+          "sourceColumns": [
+            "ReferenceInternal.Objects.Holder.reftotarget"
+          ],
+          "targetColumns": [
+            "ReferenceInternal.Objects.Target.T_Id"
+          ]
+        },
+        {
+          "stableName": "holder_ReferenceInternal.Objects.Holder.mandatoryref",
+          "targetTable": "ReferenceInternal.Objects.Target",
+          "sourceColumns": [
+            "ReferenceInternal.Objects.Holder.mandatoryref"
+          ],
+          "targetColumns": [
+            "ReferenceInternal.Objects.Target.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "holder_ReferenceInternal.Objects.Holder.reftotarget_idx",
+          "columns": [
+            "ReferenceInternal.Objects.Holder.reftotarget"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "holder_ReferenceInternal.Objects.Holder.mandatoryref_idx",
+          "columns": [
+            "ReferenceInternal.Objects.Holder.mandatoryref"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "ReferenceInternal.Objects.Target",
+      "sqlName": "target",
+      "kind": "object",
+      "mappedClass": "ReferenceInternal.Objects.Target",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "ReferenceInternal.Objects.Target.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceInternal.Objects.Target.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "ReferenceInternal.Objects.Target.id",
+          "sqlName": "id",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:ReferenceInternal.Objects.Target.id"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "ReferenceInternal.Objects.Holder",
+      "mainTable": "ReferenceInternal.Objects.Holder",
+      "inheritance": {
+        "classId": "ReferenceInternal.Objects.Holder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceInternal.Objects.Holder"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferenceInternal.Objects.Holder.refToTarget@ReferenceInternal.Objects.Holder",
+        "ReferenceInternal.Objects.Holder.mandatoryRef@ReferenceInternal.Objects.Holder"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "ReferenceInternal.Objects.Target",
+      "mainTable": "ReferenceInternal.Objects.Target",
+      "inheritance": {
+        "classId": "ReferenceInternal.Objects.Target",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceInternal.Objects.Target"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "ReferenceInternal.Objects.Target.id@ReferenceInternal.Objects.Target"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "reference",
+      "id": "ReferenceInternal.Objects.Holder.refToTarget@ReferenceInternal.Objects.Holder",
+      "property": "ReferenceInternal.Objects.Holder.refToTarget",
+      "sourceTable": "ReferenceInternal.Objects.Holder",
+      "valueColumn": "ReferenceInternal.Objects.Holder.reftotarget",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "ReferenceInternal.Objects.Target",
+          "table": "ReferenceInternal.Objects.Target"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "reference",
+      "id": "ReferenceInternal.Objects.Holder.mandatoryRef@ReferenceInternal.Objects.Holder",
+      "property": "ReferenceInternal.Objects.Holder.mandatoryRef",
+      "sourceTable": "ReferenceInternal.Objects.Holder",
+      "valueColumn": "ReferenceInternal.Objects.Holder.mandatoryref",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "ReferenceInternal.Objects.Target",
+          "table": "ReferenceInternal.Objects.Target"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "scalar",
+      "id": "ReferenceInternal.Objects.Target.id@ReferenceInternal.Objects.Target",
+      "property": "ReferenceInternal.Objects.Target.id",
+      "path": "p:ReferenceInternal.Objects.Target.id",
+      "table": "ReferenceInternal.Objects.Target",
+      "column": "ReferenceInternal.Objects.Target.id",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "ReferenceInternal.Objects.Holder",
+        "sqlName": "holder"
+      },
+      {
+        "iliName": "ReferenceInternal.Objects.Target",
+        "sqlName": "target"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "ReferenceInternal.Objects.Target.id",
+        "ownerSqlTable": "target",
+        "sqlName": "id"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "ReferenceInternal.Objects.Holder",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceInternal.Objects.Holder"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "ReferenceInternal.Objects.Target",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "ReferenceInternal.Objects.Target"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

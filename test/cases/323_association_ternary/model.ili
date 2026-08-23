@@ -1,0 +1,26 @@
+INTERLIS 2.3;
+
+MODEL AssociationTernary (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS A =
+      aAttr : TEXT*10;
+    END A;
+
+    CLASS B =
+      bAttr : TEXT*10;
+    END B;
+
+    CLASS C =
+      cAttr : TEXT*10;
+    END C;
+
+    ASSOCIATION A_B_C =
+      roleA -- {0..*} A;
+      roleB -- {0..*} B;
+      roleC -- {0..*} C;
+    END A_B_C;
+  END Objects;
+
+END AssociationTernary.

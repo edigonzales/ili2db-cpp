@@ -1,0 +1,22 @@
+INTERLIS 2.3;
+
+MODEL AssociationWithAttr (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS A =
+      aAttr : TEXT*10;
+    END A;
+
+    CLASS B =
+      bAttr : TEXT*10;
+    END B;
+
+    ASSOCIATION A_B_Attr =
+      left -- {0..1} A;
+      right -- {0..1} B;
+      remark : TEXT*40;
+    END A_B_Attr;
+  END Objects;
+
+END AssociationWithAttr.

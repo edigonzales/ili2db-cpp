@@ -1,0 +1,376 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "StructureTwoOwners.Objects.Company",
+      "sqlName": "company",
+      "kind": "object",
+      "mappedClass": "StructureTwoOwners.Objects.Company",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureTwoOwners.Objects.Company.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureTwoOwners.Objects.Company.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "StructureTwoOwners.Objects.Person",
+      "sqlName": "person",
+      "kind": "object",
+      "mappedClass": "StructureTwoOwners.Objects.Person",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureTwoOwners.Objects.Person.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureTwoOwners.Objects.Person.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "StructureTwoOwners.Objects.Address",
+      "sqlName": "address",
+      "kind": "structure",
+      "mappedClass": "StructureTwoOwners.Objects.Address",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "StructureTwoOwners.Objects.Address.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureTwoOwners.Objects.Address.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureTwoOwners.Objects.Address.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureTwoOwners.Objects.Address.street",
+          "sqlName": "street",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:StructureTwoOwners.Objects.Address.street"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureTwoOwners.Objects.Address.company_headoffice",
+          "sqlName": "company_headoffice",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "StructureTwoOwners.Objects.Address.person_home",
+          "sqlName": "person_home",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "address_StructureTwoOwners.Objects.Address.company_headoffice",
+          "targetTable": "StructureTwoOwners.Objects.Company",
+          "sourceColumns": [
+            "StructureTwoOwners.Objects.Address.company_headoffice"
+          ],
+          "targetColumns": [
+            "StructureTwoOwners.Objects.Company.T_Id"
+          ]
+        },
+        {
+          "stableName": "address_StructureTwoOwners.Objects.Address.person_home",
+          "targetTable": "StructureTwoOwners.Objects.Person",
+          "sourceColumns": [
+            "StructureTwoOwners.Objects.Address.person_home"
+          ],
+          "targetColumns": [
+            "StructureTwoOwners.Objects.Person.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "address_StructureTwoOwners.Objects.Address.company_headoffice_idx",
+          "columns": [
+            "StructureTwoOwners.Objects.Address.company_headoffice"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "address_StructureTwoOwners.Objects.Address.person_home_idx",
+          "columns": [
+            "StructureTwoOwners.Objects.Address.person_home"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "StructureTwoOwners.Objects.Company",
+      "mainTable": "StructureTwoOwners.Objects.Company",
+      "inheritance": {
+        "classId": "StructureTwoOwners.Objects.Company",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureTwoOwners.Objects.Company"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "StructureTwoOwners.Objects.Address.street@StructureTwoOwners.Objects.Address",
+        "StructureTwoOwners.Objects.Company.headOffice@StructureTwoOwners.Objects.Address"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "StructureTwoOwners.Objects.Person",
+      "mainTable": "StructureTwoOwners.Objects.Person",
+      "inheritance": {
+        "classId": "StructureTwoOwners.Objects.Person",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureTwoOwners.Objects.Person"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "StructureTwoOwners.Objects.Person.home@StructureTwoOwners.Objects.Address"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "StructureTwoOwners.Objects.Address.street@StructureTwoOwners.Objects.Address",
+      "property": "StructureTwoOwners.Objects.Address.street",
+      "path": "p:StructureTwoOwners.Objects.Address.street",
+      "table": "StructureTwoOwners.Objects.Address",
+      "column": "StructureTwoOwners.Objects.Address.street",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "structure",
+      "id": "StructureTwoOwners.Objects.Company.headOffice@StructureTwoOwners.Objects.Address",
+      "property": "StructureTwoOwners.Objects.Company.headOffice",
+      "structureClass": "StructureTwoOwners.Objects.Address",
+      "table": "StructureTwoOwners.Objects.Address",
+      "parentTable": "StructureTwoOwners.Objects.Company",
+      "ownerProperty": "StructureTwoOwners.Objects.Company.headOffice",
+      "parentIdColumn": "StructureTwoOwners.Objects.Address.company_headoffice",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureTwoOwners.Objects.Address.T_Seq",
+      "ordered": false
+    },
+    {
+      "kind": "structure",
+      "id": "StructureTwoOwners.Objects.Person.home@StructureTwoOwners.Objects.Address",
+      "property": "StructureTwoOwners.Objects.Person.home",
+      "structureClass": "StructureTwoOwners.Objects.Address",
+      "table": "StructureTwoOwners.Objects.Address",
+      "parentTable": "StructureTwoOwners.Objects.Person",
+      "ownerProperty": "StructureTwoOwners.Objects.Person.home",
+      "parentIdColumn": "StructureTwoOwners.Objects.Address.person_home",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "StructureTwoOwners.Objects.Address.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "StructureTwoOwners.Objects.Company",
+        "sqlName": "company"
+      },
+      {
+        "iliName": "StructureTwoOwners.Objects.Person",
+        "sqlName": "person"
+      },
+      {
+        "iliName": "StructureTwoOwners.Objects.Address",
+        "sqlName": "address"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "StructureTwoOwners.Objects.Address.street",
+        "ownerSqlTable": "address",
+        "sqlName": "street"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "StructureTwoOwners.Objects.Company",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureTwoOwners.Objects.Company"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "StructureTwoOwners.Objects.Person",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "StructureTwoOwners.Objects.Person"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

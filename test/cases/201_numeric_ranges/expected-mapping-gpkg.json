@@ -155,7 +155,7 @@
       "mainTable": "NumericRanges.Objects.Sample",
       "inheritance": {
         "classId": "NumericRanges.Objects.Sample",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "NumericRanges.Objects.Sample"
@@ -164,12 +164,12 @@
       },
       "oid": null,
       "properties": [
-        "NumericRanges.Objects.Sample.int32Attr",
-        "NumericRanges.Objects.Sample.int32EdgeAttr",
-        "NumericRanges.Objects.Sample.int64Attr",
-        "NumericRanges.Objects.Sample.smallDecimal",
-        "NumericRanges.Objects.Sample.largeDecimal",
-        "NumericRanges.Objects.Sample.unboundedAttr"
+        "NumericRanges.Objects.Sample.int32Attr@NumericRanges.Objects.Sample",
+        "NumericRanges.Objects.Sample.int32EdgeAttr@NumericRanges.Objects.Sample",
+        "NumericRanges.Objects.Sample.int64Attr@NumericRanges.Objects.Sample",
+        "NumericRanges.Objects.Sample.smallDecimal@NumericRanges.Objects.Sample",
+        "NumericRanges.Objects.Sample.largeDecimal@NumericRanges.Objects.Sample",
+        "NumericRanges.Objects.Sample.unboundedAttr@NumericRanges.Objects.Sample"
       ],
       "topLevelTransferable": true
     }
@@ -177,7 +177,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "NumericRanges.Objects.Sample.int32Attr",
+      "id": "NumericRanges.Objects.Sample.int32Attr@NumericRanges.Objects.Sample",
       "property": "NumericRanges.Objects.Sample.int32Attr",
       "path": "p:NumericRanges.Objects.Sample.int32Attr",
       "table": "NumericRanges.Objects.Sample",
@@ -186,7 +186,7 @@
     },
     {
       "kind": "scalar",
-      "id": "NumericRanges.Objects.Sample.int32EdgeAttr",
+      "id": "NumericRanges.Objects.Sample.int32EdgeAttr@NumericRanges.Objects.Sample",
       "property": "NumericRanges.Objects.Sample.int32EdgeAttr",
       "path": "p:NumericRanges.Objects.Sample.int32EdgeAttr",
       "table": "NumericRanges.Objects.Sample",
@@ -195,7 +195,7 @@
     },
     {
       "kind": "scalar",
-      "id": "NumericRanges.Objects.Sample.int64Attr",
+      "id": "NumericRanges.Objects.Sample.int64Attr@NumericRanges.Objects.Sample",
       "property": "NumericRanges.Objects.Sample.int64Attr",
       "path": "p:NumericRanges.Objects.Sample.int64Attr",
       "table": "NumericRanges.Objects.Sample",
@@ -204,7 +204,7 @@
     },
     {
       "kind": "scalar",
-      "id": "NumericRanges.Objects.Sample.smallDecimal",
+      "id": "NumericRanges.Objects.Sample.smallDecimal@NumericRanges.Objects.Sample",
       "property": "NumericRanges.Objects.Sample.smallDecimal",
       "path": "p:NumericRanges.Objects.Sample.smallDecimal",
       "table": "NumericRanges.Objects.Sample",
@@ -213,7 +213,7 @@
     },
     {
       "kind": "scalar",
-      "id": "NumericRanges.Objects.Sample.largeDecimal",
+      "id": "NumericRanges.Objects.Sample.largeDecimal@NumericRanges.Objects.Sample",
       "property": "NumericRanges.Objects.Sample.largeDecimal",
       "path": "p:NumericRanges.Objects.Sample.largeDecimal",
       "table": "NumericRanges.Objects.Sample",
@@ -222,7 +222,7 @@
     },
     {
       "kind": "scalar",
-      "id": "NumericRanges.Objects.Sample.unboundedAttr",
+      "id": "NumericRanges.Objects.Sample.unboundedAttr@NumericRanges.Objects.Sample",
       "property": "NumericRanges.Objects.Sample.unboundedAttr",
       "path": "p:NumericRanges.Objects.Sample.unboundedAttr",
       "table": "NumericRanges.Objects.Sample",
@@ -261,6 +261,55 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "NumericRanges.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "NumericRanges.Objects.Sample.int32Attr",
+        "ownerSqlTable": "sample",
+        "sqlName": "int32attr"
+      },
+      {
+        "iliName": "NumericRanges.Objects.Sample.int32EdgeAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "int32edgeattr"
+      },
+      {
+        "iliName": "NumericRanges.Objects.Sample.int64Attr",
+        "ownerSqlTable": "sample",
+        "sqlName": "int64attr"
+      },
+      {
+        "iliName": "NumericRanges.Objects.Sample.largeDecimal",
+        "ownerSqlTable": "sample",
+        "sqlName": "largedecimal"
+      },
+      {
+        "iliName": "NumericRanges.Objects.Sample.smallDecimal",
+        "ownerSqlTable": "sample",
+        "sqlName": "smalldecimal"
+      },
+      {
+        "iliName": "NumericRanges.Objects.Sample.unboundedAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "unboundedattr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "NumericRanges.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "NumericRanges.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

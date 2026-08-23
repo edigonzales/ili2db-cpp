@@ -11,7 +11,7 @@ if(NOT DEFINED ILI2DB_CLI_ILI2PG OR
         "run_inspect_mapping_golden_test.cmake: required -D variables missing")
 endif()
 
-file(GLOB _ili2db_case_dirs "${ILI2DB_TEST_CASES_DIR}/2*")
+file(GLOB _ili2db_case_dirs "${ILI2DB_TEST_CASES_DIR}/2*" "${ILI2DB_TEST_CASES_DIR}/3*")
 list(SORT _ili2db_case_dirs)
 set(_ili2db_case_count 0)
 set(_ili2db_positive_count 0)
@@ -78,9 +78,9 @@ foreach(_ili2db_case_dir ${_ili2db_case_dirs})
     endforeach()
 endforeach()
 
-if(_ili2db_case_count LESS 15)
+if(_ili2db_case_count LESS 35)
     message(FATAL_ERROR
-        "expected at least 15 phase-2 corpus cases, found "
+        "expected at least 35 mapping corpus cases, found "
         "${_ili2db_case_count}")
 endif()
 

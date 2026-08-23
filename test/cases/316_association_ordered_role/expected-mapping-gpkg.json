@@ -1,0 +1,322 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "AssociationOrderedRole.Objects.A",
+      "sqlName": "a",
+      "kind": "object",
+      "mappedClass": "AssociationOrderedRole.Objects.A",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationOrderedRole.Objects.A.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationOrderedRole.Objects.A.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationOrderedRole.Objects.A.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationOrderedRole.Objects.A.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "AssociationOrderedRole.Objects.B",
+      "sqlName": "b",
+      "kind": "object",
+      "mappedClass": "AssociationOrderedRole.Objects.B",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationOrderedRole.Objects.B.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationOrderedRole.Objects.B.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationOrderedRole.Objects.B.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationOrderedRole.Objects.B.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationOrderedRole.Objects.B.thea",
+          "sqlName": "thea",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationOrderedRole.Objects.B.thea_T_Seq",
+          "sqlName": "thea_T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "referenceOrder"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "b_AssociationOrderedRole.Objects.B.thea",
+          "targetTable": "AssociationOrderedRole.Objects.A",
+          "sourceColumns": [
+            "AssociationOrderedRole.Objects.B.thea"
+          ],
+          "targetColumns": [
+            "AssociationOrderedRole.Objects.A.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "b_AssociationOrderedRole.Objects.B.thea_idx",
+          "columns": [
+            "AssociationOrderedRole.Objects.B.thea"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "AssociationOrderedRole.Objects.A",
+      "mainTable": "AssociationOrderedRole.Objects.A",
+      "inheritance": {
+        "classId": "AssociationOrderedRole.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationOrderedRole.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationOrderedRole.Objects.A.aAttr@AssociationOrderedRole.Objects.A"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationOrderedRole.Objects.B",
+      "mainTable": "AssociationOrderedRole.Objects.B",
+      "inheritance": {
+        "classId": "AssociationOrderedRole.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationOrderedRole.Objects.B"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationOrderedRole.Objects.B.bAttr@AssociationOrderedRole.Objects.B",
+        "AssociationOrderedRole.Objects.A_OrderedB.theA@AssociationOrderedRole.Objects.B"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "AssociationOrderedRole.Objects.A.aAttr@AssociationOrderedRole.Objects.A",
+      "property": "AssociationOrderedRole.Objects.A.aAttr",
+      "path": "p:AssociationOrderedRole.Objects.A.aAttr",
+      "table": "AssociationOrderedRole.Objects.A",
+      "column": "AssociationOrderedRole.Objects.A.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationOrderedRole.Objects.B.bAttr@AssociationOrderedRole.Objects.B",
+      "property": "AssociationOrderedRole.Objects.B.bAttr",
+      "path": "p:AssociationOrderedRole.Objects.B.bAttr",
+      "table": "AssociationOrderedRole.Objects.B",
+      "column": "AssociationOrderedRole.Objects.B.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationOrderedRole.Objects.A_OrderedB.theA@AssociationOrderedRole.Objects.B",
+      "property": "AssociationOrderedRole.Objects.A_OrderedB.theA",
+      "sourceTable": "AssociationOrderedRole.Objects.B",
+      "valueColumn": "AssociationOrderedRole.Objects.B.thea",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationOrderedRole.Objects.A",
+          "table": "AssociationOrderedRole.Objects.A"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": "AssociationOrderedRole.Objects.B.thea_T_Seq"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "AssociationOrderedRole.Objects.A",
+        "sqlName": "a"
+      },
+      {
+        "iliName": "AssociationOrderedRole.Objects.B",
+        "sqlName": "b"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "AssociationOrderedRole.Objects.A.aAttr",
+        "ownerSqlTable": "a",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "AssociationOrderedRole.Objects.B.bAttr",
+        "ownerSqlTable": "b",
+        "sqlName": "battr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "AssociationOrderedRole.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationOrderedRole.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationOrderedRole.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationOrderedRole.Objects.B"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

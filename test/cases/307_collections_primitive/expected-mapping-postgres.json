@@ -1,0 +1,474 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "CollectionsPrimitive.Objects.Sample",
+      "sqlName": "sample",
+      "kind": "object",
+      "mappedClass": "CollectionsPrimitive.Objects.Sample",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "CollectionsPrimitive.Objects.Sample.tags",
+      "sqlName": "sample_tags",
+      "kind": "primitiveCollection",
+      "mappedClass": null,
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.tags.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.tags.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.tags.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.tags.sample_tags",
+          "sqlName": "sample_tags",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.tags.tags",
+          "sqlName": "tags",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:CollectionsPrimitive.Objects.Sample.tags"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 30,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "sample_tags_CollectionsPrimitive.Objects.Sample.tags.sample_tags",
+          "targetTable": "CollectionsPrimitive.Objects.Sample",
+          "sourceColumns": [
+            "CollectionsPrimitive.Objects.Sample.tags.sample_tags"
+          ],
+          "targetColumns": [
+            "CollectionsPrimitive.Objects.Sample.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "sample_tags_CollectionsPrimitive.Objects.Sample.tags.sample_tags_idx",
+          "columns": [
+            "CollectionsPrimitive.Objects.Sample.tags.sample_tags"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "CollectionsPrimitive.Objects.Sample.values",
+      "sqlName": "sample_values",
+      "kind": "primitiveCollection",
+      "mappedClass": null,
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.values.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.values.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.values.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.values.sample_values",
+          "sqlName": "sample_values",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.values.avalues",
+          "sqlName": "avalues",
+          "logicalKind": "int32",
+          "source": {
+            "property": {
+              "path": "p:CollectionsPrimitive.Objects.Sample.values"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "sample_values_CollectionsPrimitive.Objects.Sample.values.sample_values",
+          "targetTable": "CollectionsPrimitive.Objects.Sample",
+          "sourceColumns": [
+            "CollectionsPrimitive.Objects.Sample.values.sample_values"
+          ],
+          "targetColumns": [
+            "CollectionsPrimitive.Objects.Sample.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "sample_values_CollectionsPrimitive.Objects.Sample.values.sample_values_idx",
+          "columns": [
+            "CollectionsPrimitive.Objects.Sample.values.sample_values"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "CollectionsPrimitive.Objects.Sample.colors",
+      "sqlName": "sample_colors",
+      "kind": "primitiveCollection",
+      "mappedClass": null,
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.colors.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.colors.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.colors.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.colors.sample_colors",
+          "sqlName": "sample_colors",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "CollectionsPrimitive.Objects.Sample.colors.colors",
+          "sqlName": "colors",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:CollectionsPrimitive.Objects.Sample.colors"
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "sample_colors_CollectionsPrimitive.Objects.Sample.colors.sample_colors",
+          "targetTable": "CollectionsPrimitive.Objects.Sample",
+          "sourceColumns": [
+            "CollectionsPrimitive.Objects.Sample.colors.sample_colors"
+          ],
+          "targetColumns": [
+            "CollectionsPrimitive.Objects.Sample.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "sample_colors_CollectionsPrimitive.Objects.Sample.colors.sample_colors_idx",
+          "columns": [
+            "CollectionsPrimitive.Objects.Sample.colors.sample_colors"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "CollectionsPrimitive.Objects.Sample",
+      "mainTable": "CollectionsPrimitive.Objects.Sample",
+      "inheritance": {
+        "classId": "CollectionsPrimitive.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "CollectionsPrimitive.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "CollectionsPrimitive.Objects.Sample.tags@CollectionsPrimitive.Objects.Sample.tags",
+        "CollectionsPrimitive.Objects.Sample.values@CollectionsPrimitive.Objects.Sample.values",
+        "CollectionsPrimitive.Objects.Sample.colors@CollectionsPrimitive.Objects.Sample.colors"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "collection",
+      "id": "CollectionsPrimitive.Objects.Sample.tags@CollectionsPrimitive.Objects.Sample.tags",
+      "property": "CollectionsPrimitive.Objects.Sample.tags",
+      "table": "CollectionsPrimitive.Objects.Sample.tags",
+      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.tags.T_Id",
+      "parentIdColumn": "CollectionsPrimitive.Objects.Sample.tags.sample_tags",
+      "valueColumn": "CollectionsPrimitive.Objects.Sample.tags.tags",
+      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.tags.T_Seq",
+      "ordered": true
+    },
+    {
+      "kind": "collection",
+      "id": "CollectionsPrimitive.Objects.Sample.values@CollectionsPrimitive.Objects.Sample.values",
+      "property": "CollectionsPrimitive.Objects.Sample.values",
+      "table": "CollectionsPrimitive.Objects.Sample.values",
+      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.values.T_Id",
+      "parentIdColumn": "CollectionsPrimitive.Objects.Sample.values.sample_values",
+      "valueColumn": "CollectionsPrimitive.Objects.Sample.values.avalues",
+      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.values.T_Seq",
+      "ordered": false
+    },
+    {
+      "kind": "collection",
+      "id": "CollectionsPrimitive.Objects.Sample.colors@CollectionsPrimitive.Objects.Sample.colors",
+      "property": "CollectionsPrimitive.Objects.Sample.colors",
+      "table": "CollectionsPrimitive.Objects.Sample.colors",
+      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.colors.T_Id",
+      "parentIdColumn": "CollectionsPrimitive.Objects.Sample.colors.sample_colors",
+      "valueColumn": "CollectionsPrimitive.Objects.Sample.colors.colors",
+      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.colors.T_Seq",
+      "ordered": true
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "CollectionsPrimitive.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "CollectionsPrimitive.Objects.Sample.colors",
+        "ownerSqlTable": "sample_colors",
+        "sqlName": "colors"
+      },
+      {
+        "iliName": "CollectionsPrimitive.Objects.Sample.tags",
+        "ownerSqlTable": "sample_tags",
+        "sqlName": "tags"
+      },
+      {
+        "iliName": "CollectionsPrimitive.Objects.Sample.values",
+        "ownerSqlTable": "sample_values",
+        "sqlName": "avalues"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "CollectionsPrimitive.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "CollectionsPrimitive.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

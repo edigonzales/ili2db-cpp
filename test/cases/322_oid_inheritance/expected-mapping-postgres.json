@@ -1,0 +1,376 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "OidInheritance.Objects.SubA",
+      "sqlName": "suba",
+      "kind": "object",
+      "mappedClass": "OidInheritance.Objects.SubA",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "OidInheritance.Objects.SubA.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubA.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubA.T_Ili_Tid",
+          "sqlName": "T_Ili_Tid",
+          "logicalKind": "string",
+          "source": {
+            "system": "iliTid"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubA.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:OidInheritance.Objects.SubA.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubA.baseattr",
+          "sqlName": "baseattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:OidInheritance.Objects.Base.baseAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "OidInheritance.Objects.SubB",
+      "sqlName": "subb",
+      "kind": "object",
+      "mappedClass": "OidInheritance.Objects.SubB",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "OidInheritance.Objects.SubB.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubB.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubB.T_Ili_Tid",
+          "sqlName": "T_Ili_Tid",
+          "logicalKind": "string",
+          "source": {
+            "system": "iliTid"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubB.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:OidInheritance.Objects.SubB.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "OidInheritance.Objects.SubB.baseattr",
+          "sqlName": "baseattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:OidInheritance.Objects.Base.baseAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 20,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "OidInheritance.Objects.Base",
+      "mainTable": "",
+      "inheritance": {
+        "classId": "OidInheritance.Objects.Base",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+      ],
+      "topLevelTransferable": false
+    },
+    {
+      "classId": "OidInheritance.Objects.SubA",
+      "mainTable": "OidInheritance.Objects.SubA",
+      "inheritance": {
+        "classId": "OidInheritance.Objects.SubA",
+        "strategy": "newAndSubclass",
+        "baseClass": "OidInheritance.Objects.Base",
+        "tableChain": [
+          "OidInheritance.Objects.SubA"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": {
+        "column": "OidInheritance.Objects.SubA.T_Ili_Tid",
+        "domain": "INTERLIS.STANDARDOID",
+        "uuid": false
+      },
+      "properties": [
+        "OidInheritance.Objects.SubA.aAttr@OidInheritance.Objects.SubA",
+        "OidInheritance.Objects.Base.baseAttr@OidInheritance.Objects.SubA"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "OidInheritance.Objects.SubB",
+      "mainTable": "OidInheritance.Objects.SubB",
+      "inheritance": {
+        "classId": "OidInheritance.Objects.SubB",
+        "strategy": "newAndSubclass",
+        "baseClass": "OidInheritance.Objects.Base",
+        "tableChain": [
+          "OidInheritance.Objects.SubB"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": {
+        "column": "OidInheritance.Objects.SubB.T_Ili_Tid",
+        "domain": "INTERLIS.STANDARDOID",
+        "uuid": false
+      },
+      "properties": [
+        "OidInheritance.Objects.SubB.bAttr@OidInheritance.Objects.SubB",
+        "OidInheritance.Objects.Base.baseAttr@OidInheritance.Objects.SubB"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "OidInheritance.Objects.SubA.aAttr@OidInheritance.Objects.SubA",
+      "property": "OidInheritance.Objects.SubA.aAttr",
+      "path": "p:OidInheritance.Objects.SubA.aAttr",
+      "table": "OidInheritance.Objects.SubA",
+      "column": "OidInheritance.Objects.SubA.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "OidInheritance.Objects.Base.baseAttr@OidInheritance.Objects.SubA",
+      "property": "OidInheritance.Objects.Base.baseAttr",
+      "path": "p:OidInheritance.Objects.Base.baseAttr",
+      "table": "OidInheritance.Objects.SubA",
+      "column": "OidInheritance.Objects.SubA.baseattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "OidInheritance.Objects.SubB.bAttr@OidInheritance.Objects.SubB",
+      "property": "OidInheritance.Objects.SubB.bAttr",
+      "path": "p:OidInheritance.Objects.SubB.bAttr",
+      "table": "OidInheritance.Objects.SubB",
+      "column": "OidInheritance.Objects.SubB.battr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "scalar",
+      "id": "OidInheritance.Objects.Base.baseAttr@OidInheritance.Objects.SubB",
+      "property": "OidInheritance.Objects.Base.baseAttr",
+      "path": "p:OidInheritance.Objects.Base.baseAttr",
+      "table": "OidInheritance.Objects.SubB",
+      "column": "OidInheritance.Objects.SubB.baseattr",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "OidInheritance.Objects.SubA",
+        "sqlName": "suba"
+      },
+      {
+        "iliName": "OidInheritance.Objects.SubB",
+        "sqlName": "subb"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "OidInheritance.Objects.Base.baseAttr",
+        "ownerSqlTable": "suba",
+        "sqlName": "baseattr"
+      },
+      {
+        "iliName": "OidInheritance.Objects.Base.baseAttr",
+        "ownerSqlTable": "subb",
+        "sqlName": "baseattr"
+      },
+      {
+        "iliName": "OidInheritance.Objects.SubA.aAttr",
+        "ownerSqlTable": "suba",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "OidInheritance.Objects.SubB.bAttr",
+        "ownerSqlTable": "subb",
+        "sqlName": "battr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "OidInheritance.Objects.Base",
+        "strategy": "subclass",
+        "baseClass": null,
+        "tableChain": [
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "OidInheritance.Objects.SubA",
+        "strategy": "newAndSubclass",
+        "baseClass": "OidInheritance.Objects.Base",
+        "tableChain": [
+          "OidInheritance.Objects.SubA"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "OidInheritance.Objects.SubB",
+        "strategy": "newAndSubclass",
+        "baseClass": "OidInheritance.Objects.Base",
+        "tableChain": [
+          "OidInheritance.Objects.SubB"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

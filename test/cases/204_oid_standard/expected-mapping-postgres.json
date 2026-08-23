@@ -60,8 +60,8 @@
           "geometry": null
         },
         {
-          "id": "OidStandard.Objects.Sample.name",
-          "sqlName": "name",
+          "id": "OidStandard.Objects.Sample.aname",
+          "sqlName": "aname",
           "logicalKind": "string",
           "source": {
             "property": {
@@ -87,7 +87,7 @@
       "mainTable": "OidStandard.Objects.Sample",
       "inheritance": {
         "classId": "OidStandard.Objects.Sample",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "OidStandard.Objects.Sample"
@@ -100,7 +100,7 @@
         "uuid": false
       },
       "properties": [
-        "OidStandard.Objects.Sample.name"
+        "OidStandard.Objects.Sample.name@OidStandard.Objects.Sample"
       ],
       "topLevelTransferable": true
     }
@@ -108,11 +108,11 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "OidStandard.Objects.Sample.name",
+      "id": "OidStandard.Objects.Sample.name@OidStandard.Objects.Sample",
       "property": "OidStandard.Objects.Sample.name",
       "path": "p:OidStandard.Objects.Sample.name",
       "table": "OidStandard.Objects.Sample",
-      "column": "OidStandard.Objects.Sample.name",
+      "column": "OidStandard.Objects.Sample.aname",
       "scalarKind": "text"
     }
   ],
@@ -147,6 +147,30 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "OidStandard.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "OidStandard.Objects.Sample.name",
+        "ownerSqlTable": "sample",
+        "sqlName": "aname"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "OidStandard.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "OidStandard.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

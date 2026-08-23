@@ -128,7 +128,7 @@
       "mainTable": "TopicCollision.TopicA.Thing",
       "inheritance": {
         "classId": "TopicCollision.TopicA.Thing",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "TopicCollision.TopicA.Thing"
@@ -137,7 +137,7 @@
       },
       "oid": null,
       "properties": [
-        "TopicCollision.TopicA.Thing.aValue"
+        "TopicCollision.TopicA.Thing.aValue@TopicCollision.TopicA.Thing"
       ],
       "topLevelTransferable": true
     },
@@ -146,7 +146,7 @@
       "mainTable": "TopicCollision.TopicB.Thing",
       "inheritance": {
         "classId": "TopicCollision.TopicB.Thing",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "TopicCollision.TopicB.Thing"
@@ -155,7 +155,7 @@
       },
       "oid": null,
       "properties": [
-        "TopicCollision.TopicB.Thing.bValue"
+        "TopicCollision.TopicB.Thing.bValue@TopicCollision.TopicB.Thing"
       ],
       "topLevelTransferable": true
     }
@@ -163,7 +163,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "TopicCollision.TopicA.Thing.aValue",
+      "id": "TopicCollision.TopicA.Thing.aValue@TopicCollision.TopicA.Thing",
       "property": "TopicCollision.TopicA.Thing.aValue",
       "path": "p:TopicCollision.TopicA.Thing.aValue",
       "table": "TopicCollision.TopicA.Thing",
@@ -172,7 +172,7 @@
     },
     {
       "kind": "scalar",
-      "id": "TopicCollision.TopicB.Thing.bValue",
+      "id": "TopicCollision.TopicB.Thing.bValue@TopicCollision.TopicB.Thing",
       "property": "TopicCollision.TopicB.Thing.bValue",
       "path": "p:TopicCollision.TopicB.Thing.bValue",
       "table": "TopicCollision.TopicB.Thing",
@@ -211,6 +211,48 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "TopicCollision.TopicA.Thing",
+        "sqlName": "thing"
+      },
+      {
+        "iliName": "TopicCollision.TopicB.Thing",
+        "sqlName": "topicb_thing"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "TopicCollision.TopicA.Thing.aValue",
+        "ownerSqlTable": "thing",
+        "sqlName": "avalue"
+      },
+      {
+        "iliName": "TopicCollision.TopicB.Thing.bValue",
+        "ownerSqlTable": "topicb_thing",
+        "sqlName": "bvalue"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "TopicCollision.TopicA.Thing",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "TopicCollision.TopicA.Thing"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "TopicCollision.TopicB.Thing",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "TopicCollision.TopicB.Thing"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

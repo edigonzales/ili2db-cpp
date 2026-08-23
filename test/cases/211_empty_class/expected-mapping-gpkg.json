@@ -59,7 +59,7 @@
       "mainTable": "EmptyClass.Objects.Bare",
       "inheritance": {
         "classId": "EmptyClass.Objects.Bare",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "EmptyClass.Objects.Bare"
@@ -105,6 +105,25 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "EmptyClass.Objects.Bare",
+        "sqlName": "bare"
+      }
+    ],
+    "attributeNames": [
+    ],
+    "inheritance": [
+      {
+        "classIliName": "EmptyClass.Objects.Bare",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "EmptyClass.Objects.Bare"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

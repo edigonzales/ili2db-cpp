@@ -1,0 +1,429 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "AssociationManyToMany.Objects.A",
+      "sqlName": "a",
+      "kind": "object",
+      "mappedClass": "AssociationManyToMany.Objects.A",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationManyToMany.Objects.A.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationManyToMany.Objects.A.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationManyToMany.Objects.A.aattr",
+          "sqlName": "aattr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationManyToMany.Objects.A.aAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "AssociationManyToMany.Objects.A_Many_B_Many",
+      "sqlName": "a_many_b_many",
+      "kind": "association",
+      "mappedClass": "AssociationManyToMany.Objects.A_Many_B_Many",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationManyToMany.Objects.A_Many_B_Many.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationManyToMany.Objects.A_Many_B_Many.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationManyToMany.Objects.A_Many_B_Many.manya",
+          "sqlName": "manya",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationManyToMany.Objects.A_Many_B_Many.manyb",
+          "sqlName": "manyb",
+          "logicalKind": "int64",
+          "source": {
+            "reference": {
+              "property": ""
+            }
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "a_many_b_many_AssociationManyToMany.Objects.A_Many_B_Many.manya",
+          "targetTable": "AssociationManyToMany.Objects.A",
+          "sourceColumns": [
+            "AssociationManyToMany.Objects.A_Many_B_Many.manya"
+          ],
+          "targetColumns": [
+            "AssociationManyToMany.Objects.A.T_Id"
+          ]
+        },
+        {
+          "stableName": "a_many_b_many_AssociationManyToMany.Objects.A_Many_B_Many.manyb",
+          "targetTable": "AssociationManyToMany.Objects.B",
+          "sourceColumns": [
+            "AssociationManyToMany.Objects.A_Many_B_Many.manyb"
+          ],
+          "targetColumns": [
+            "AssociationManyToMany.Objects.B.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "a_many_b_many_AssociationManyToMany.Objects.A_Many_B_Many.manya_idx",
+          "columns": [
+            "AssociationManyToMany.Objects.A_Many_B_Many.manya"
+          ],
+          "unique": false,
+          "spatial": false
+        },
+        {
+          "stableName": "a_many_b_many_AssociationManyToMany.Objects.A_Many_B_Many.manyb_idx",
+          "columns": [
+            "AssociationManyToMany.Objects.A_Many_B_Many.manyb"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    },
+    {
+      "id": "AssociationManyToMany.Objects.B",
+      "sqlName": "b",
+      "kind": "object",
+      "mappedClass": "AssociationManyToMany.Objects.B",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "AssociationManyToMany.Objects.B.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationManyToMany.Objects.B.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "AssociationManyToMany.Objects.B.battr",
+          "sqlName": "battr",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:AssociationManyToMany.Objects.B.bAttr"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 10,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "AssociationManyToMany.Objects.A",
+      "mainTable": "AssociationManyToMany.Objects.A",
+      "inheritance": {
+        "classId": "AssociationManyToMany.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationManyToMany.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationManyToMany.Objects.A.aAttr@AssociationManyToMany.Objects.A"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationManyToMany.Objects.A_Many_B_Many",
+      "mainTable": "AssociationManyToMany.Objects.A_Many_B_Many",
+      "inheritance": {
+        "classId": "AssociationManyToMany.Objects.A_Many_B_Many",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationManyToMany.Objects.A_Many_B_Many"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationManyToMany.Objects.A_Many_B_Many.manyA@AssociationManyToMany.Objects.A_Many_B_Many",
+        "AssociationManyToMany.Objects.A_Many_B_Many.manyB@AssociationManyToMany.Objects.A_Many_B_Many"
+      ],
+      "topLevelTransferable": true
+    },
+    {
+      "classId": "AssociationManyToMany.Objects.B",
+      "mainTable": "AssociationManyToMany.Objects.B",
+      "inheritance": {
+        "classId": "AssociationManyToMany.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationManyToMany.Objects.B"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "AssociationManyToMany.Objects.B.bAttr@AssociationManyToMany.Objects.B"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "scalar",
+      "id": "AssociationManyToMany.Objects.A.aAttr@AssociationManyToMany.Objects.A",
+      "property": "AssociationManyToMany.Objects.A.aAttr",
+      "path": "p:AssociationManyToMany.Objects.A.aAttr",
+      "table": "AssociationManyToMany.Objects.A",
+      "column": "AssociationManyToMany.Objects.A.aattr",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationManyToMany.Objects.A_Many_B_Many.manyA@AssociationManyToMany.Objects.A_Many_B_Many",
+      "property": "AssociationManyToMany.Objects.A_Many_B_Many.manyA",
+      "sourceTable": "AssociationManyToMany.Objects.A_Many_B_Many",
+      "valueColumn": "AssociationManyToMany.Objects.A_Many_B_Many.manya",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationManyToMany.Objects.A",
+          "table": "AssociationManyToMany.Objects.A"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "reference",
+      "id": "AssociationManyToMany.Objects.A_Many_B_Many.manyB@AssociationManyToMany.Objects.A_Many_B_Many",
+      "property": "AssociationManyToMany.Objects.A_Many_B_Many.manyB",
+      "sourceTable": "AssociationManyToMany.Objects.A_Many_B_Many",
+      "valueColumn": "AssociationManyToMany.Objects.A_Many_B_Many.manyb",
+      "storage": "internalSqlId",
+      "targets": [
+        {
+          "classId": "AssociationManyToMany.Objects.B",
+          "table": "AssociationManyToMany.Objects.B"
+        }
+      ],
+      "external": false,
+      "strongness": "association",
+      "orderColumn": null
+    },
+    {
+      "kind": "scalar",
+      "id": "AssociationManyToMany.Objects.B.bAttr@AssociationManyToMany.Objects.B",
+      "property": "AssociationManyToMany.Objects.B.bAttr",
+      "path": "p:AssociationManyToMany.Objects.B.bAttr",
+      "table": "AssociationManyToMany.Objects.B",
+      "column": "AssociationManyToMany.Objects.B.battr",
+      "scalarKind": "text"
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "AssociationManyToMany.Objects.A",
+        "sqlName": "a"
+      },
+      {
+        "iliName": "AssociationManyToMany.Objects.A_Many_B_Many",
+        "sqlName": "a_many_b_many"
+      },
+      {
+        "iliName": "AssociationManyToMany.Objects.B",
+        "sqlName": "b"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "AssociationManyToMany.Objects.A.aAttr",
+        "ownerSqlTable": "a",
+        "sqlName": "aattr"
+      },
+      {
+        "iliName": "AssociationManyToMany.Objects.B.bAttr",
+        "ownerSqlTable": "b",
+        "sqlName": "battr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "AssociationManyToMany.Objects.A",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationManyToMany.Objects.A"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationManyToMany.Objects.A_Many_B_Many",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationManyToMany.Objects.A_Many_B_Many"
+        ],
+        "discriminatorValue": null
+      },
+      {
+        "classIliName": "AssociationManyToMany.Objects.B",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "AssociationManyToMany.Objects.B"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

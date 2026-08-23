@@ -1,0 +1,22 @@
+INTERLIS 2.3;
+
+MODEL StructureNested (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    STRUCTURE Geo =
+      x : 0 .. 1000000;
+      y : 0 .. 1000000;
+    END Geo;
+
+    STRUCTURE Place =
+      name : TEXT*40;
+      position : Geo;
+    END Place;
+
+    CLASS Site =
+      mainPlace : Place;
+    END Site;
+  END Objects;
+
+END StructureNested.

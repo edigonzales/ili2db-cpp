@@ -194,7 +194,7 @@
       "mainTable": "FlatScalars.Objects.Sample",
       "inheritance": {
         "classId": "FlatScalars.Objects.Sample",
-        "strategy": "newClass",
+        "strategy": "newAndSubclass",
         "baseClass": null,
         "tableChain": [
           "FlatScalars.Objects.Sample"
@@ -203,15 +203,15 @@
       },
       "oid": null,
       "properties": [
-        "FlatScalars.Objects.Sample.boolAttr",
-        "FlatScalars.Objects.Sample.mandatoryText",
-        "FlatScalars.Objects.Sample.textAttr",
-        "FlatScalars.Objects.Sample.mtextAttr",
-        "FlatScalars.Objects.Sample.nameAttr",
-        "FlatScalars.Objects.Sample.enumAttr",
-        "FlatScalars.Objects.Sample.inlineEnum",
-        "FlatScalars.Objects.Sample.xmlAttr",
-        "FlatScalars.Objects.Sample.binAttr"
+        "FlatScalars.Objects.Sample.boolAttr@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.mandatoryText@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.textAttr@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.mtextAttr@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.nameAttr@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.enumAttr@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.inlineEnum@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.xmlAttr@FlatScalars.Objects.Sample",
+        "FlatScalars.Objects.Sample.binAttr@FlatScalars.Objects.Sample"
       ],
       "topLevelTransferable": true
     }
@@ -219,7 +219,7 @@
   "properties": [
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.boolAttr",
+      "id": "FlatScalars.Objects.Sample.boolAttr@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.boolAttr",
       "path": "p:FlatScalars.Objects.Sample.boolAttr",
       "table": "FlatScalars.Objects.Sample",
@@ -228,7 +228,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.mandatoryText",
+      "id": "FlatScalars.Objects.Sample.mandatoryText@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.mandatoryText",
       "path": "p:FlatScalars.Objects.Sample.mandatoryText",
       "table": "FlatScalars.Objects.Sample",
@@ -237,7 +237,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.textAttr",
+      "id": "FlatScalars.Objects.Sample.textAttr@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.textAttr",
       "path": "p:FlatScalars.Objects.Sample.textAttr",
       "table": "FlatScalars.Objects.Sample",
@@ -246,7 +246,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.mtextAttr",
+      "id": "FlatScalars.Objects.Sample.mtextAttr@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.mtextAttr",
       "path": "p:FlatScalars.Objects.Sample.mtextAttr",
       "table": "FlatScalars.Objects.Sample",
@@ -255,7 +255,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.nameAttr",
+      "id": "FlatScalars.Objects.Sample.nameAttr@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.nameAttr",
       "path": "p:FlatScalars.Objects.Sample.nameAttr",
       "table": "FlatScalars.Objects.Sample",
@@ -264,7 +264,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.enumAttr",
+      "id": "FlatScalars.Objects.Sample.enumAttr@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.enumAttr",
       "path": "p:FlatScalars.Objects.Sample.enumAttr",
       "table": "FlatScalars.Objects.Sample",
@@ -273,7 +273,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.inlineEnum",
+      "id": "FlatScalars.Objects.Sample.inlineEnum@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.inlineEnum",
       "path": "p:FlatScalars.Objects.Sample.inlineEnum",
       "table": "FlatScalars.Objects.Sample",
@@ -282,7 +282,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.xmlAttr",
+      "id": "FlatScalars.Objects.Sample.xmlAttr@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.xmlAttr",
       "path": "p:FlatScalars.Objects.Sample.xmlAttr",
       "table": "FlatScalars.Objects.Sample",
@@ -291,7 +291,7 @@
     },
     {
       "kind": "scalar",
-      "id": "FlatScalars.Objects.Sample.binAttr",
+      "id": "FlatScalars.Objects.Sample.binAttr@FlatScalars.Objects.Sample",
       "property": "FlatScalars.Objects.Sample.binAttr",
       "path": "p:FlatScalars.Objects.Sample.binAttr",
       "table": "FlatScalars.Objects.Sample",
@@ -330,6 +330,70 @@
         "persistTransferIds",
         "true"
       ]
+    ],
+    "classNames": [
+      {
+        "iliName": "FlatScalars.Objects.Sample",
+        "sqlName": "sample"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "FlatScalars.Objects.Sample.binAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "binattr"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.boolAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "boolattr"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.enumAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "enumattr"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.inlineEnum",
+        "ownerSqlTable": "sample",
+        "sqlName": "inlineenum"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.mandatoryText",
+        "ownerSqlTable": "sample",
+        "sqlName": "mandatorytext"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.mtextAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "mtextattr"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.nameAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "nameattr"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.textAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "textattr"
+      },
+      {
+        "iliName": "FlatScalars.Objects.Sample.xmlAttr",
+        "ownerSqlTable": "sample",
+        "sqlName": "xmlattr"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "FlatScalars.Objects.Sample",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "FlatScalars.Objects.Sample"
+        ],
+        "discriminatorValue": null
+      }
     ]
   }
 }

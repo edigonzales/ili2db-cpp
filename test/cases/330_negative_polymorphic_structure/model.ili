@@ -1,0 +1,20 @@
+INTERLIS 2.3;
+
+MODEL UnsupportedPolymorphicStructure (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    STRUCTURE Named (ABSTRACT) =
+      name : TEXT*40;
+    END Named;
+
+    STRUCTURE Person EXTENDS Named =
+      age : 0 .. 150;
+    END Person;
+
+    CLASS Holder =
+      named : Named;
+    END Holder;
+  END Objects;
+
+END UnsupportedPolymorphicStructure.

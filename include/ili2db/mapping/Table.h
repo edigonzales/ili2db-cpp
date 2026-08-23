@@ -56,11 +56,33 @@ struct OidMapping final {
     bool uuid = false;
 };
 
-/// Simplified settings representation; typed class/attribute/table/column
-/// records follow in phase 3 (08-class-and-api-specification.md §C.19).
+/// Persistable description of the mapping decisions (3E). Class/attribute
+/// name records and inheritance entries feed the T_ILI2DB_* metadata
+/// (written from phase 5 on).
 struct MetadataPlan final {
     std::string profile;
     std::vector<std::pair<std::string, std::string>> settings;
+
+    struct ClassNameEntry final {
+        std::string iliName;  // class FQN
+        std::string sqlName;  // table name
+    };
+    struct AttributeNameEntry final {
+        std::string iliName;       // property FQN
+        std::string ownerSqlTable;
+        std::string sqlName;       // column name
+    };
+    struct InheritanceEntry final {
+        std::string classIliName;
+        std::string strategy;
+        std::optional<std::string> baseClass;
+        std::vector<std::string> tableChain;
+        std::optional<std::string> discriminatorValue;
+    };
+
+    std::vector<ClassNameEntry> classNames;
+    std::vector<AttributeNameEntry> attributeNames;
+    std::vector<InheritanceEntry> inheritance;
 };
 
 struct TableMapping final {
