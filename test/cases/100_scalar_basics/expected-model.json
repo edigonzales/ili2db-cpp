@@ -1,0 +1,322 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "ScalarBasics",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "Scalars",
+          "qualifiedName": "ScalarBasics.Scalars",
+          "classes": [
+            {
+              "id": "ScalarBasics.Scalars.Sample",
+              "name": "Sample",
+              "qualifiedName": "ScalarBasics.Scalars.Sample",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "ScalarBasics.Scalars.Sample.boolAttr",
+                  "name": "boolAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "boolean",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "BOOLEAN"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.textAttr",
+                  "name": "textAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 40,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.mtextAttr",
+                  "name": "mtextAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "MTEXT"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.nameAttr",
+                  "name": "nameAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "NAME"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.intAttr",
+                  "name": "intAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "integer",
+                    "maxLength": null,
+                    "minInteger": 0,
+                    "maxInteger": 2147483647,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "NUMERIC"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.bigIntAttr",
+                  "name": "bigIntAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "integer",
+                    "maxLength": null,
+                    "minInteger": -9007199254740993,
+                    "maxInteger": 9007199254740992,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "NUMERIC"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.decimalAttr",
+                  "name": "decimalAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "decimal",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": 8,
+                    "scale": 2,
+                    "domain": null,
+                    "interlisTypeName": "NUMERIC"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.colorAttr",
+                  "name": "colorAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "enumeration",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "ScalarBasics.Color",
+                    "interlisTypeName": "Color"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.inlineEnumAttr",
+                  "name": "inlineEnumAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "enumeration",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "ScalarBasics.Scalars.Sample.inlineEnumAttr:TYPE",
+                    "interlisTypeName": "ENUMERATION"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.dateAttr",
+                  "name": "dateAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "formatted",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "ScalarBasics.MyDate",
+                    "interlisTypeName": "MyDate"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.xmlAttr",
+                  "name": "xmlAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "xml",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "XML"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.binAttr",
+                  "name": "binAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "binary",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "BINARY"
+                  }
+                },
+                {
+                  "id": "ScalarBasics.Scalars.Sample.unboundedAttr",
+                  "name": "unboundedAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "double",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "NUMERIC"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

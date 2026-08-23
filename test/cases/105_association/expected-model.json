@@ -1,0 +1,418 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "AssociationModel",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "AssociationModel.Objects",
+          "classes": [
+            {
+              "id": "AssociationModel.Objects.A",
+              "name": "A",
+              "qualifiedName": "AssociationModel.Objects.A",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AssociationModel.Objects.A.aAttr",
+                  "name": "aAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_B.roleB",
+                  "name": "roleB",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.B"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_ManyB.manyB",
+                  "name": "manyB",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.B"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_B_Attr.right",
+                  "name": "right",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.B"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AssociationModel.Objects.A_B",
+              "name": "A_B",
+              "qualifiedName": "AssociationModel.Objects.A_B",
+              "kind": "association",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AssociationModel.Objects.A_B.roleA",
+                  "name": "roleA",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.A"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_B.roleB",
+                  "name": "roleB",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.B"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AssociationModel.Objects.A_B_Attr",
+              "name": "A_B_Attr",
+              "qualifiedName": "AssociationModel.Objects.A_B_Attr",
+              "kind": "association",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AssociationModel.Objects.A_B_Attr.left",
+                  "name": "left",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.A"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_B_Attr.right",
+                  "name": "right",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.B"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_B_Attr.remark",
+                  "name": "remark",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 40,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AssociationModel.Objects.A_ManyB",
+              "name": "A_ManyB",
+              "qualifiedName": "AssociationModel.Objects.A_ManyB",
+              "kind": "association",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AssociationModel.Objects.A_ManyB.theA",
+                  "name": "theA",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.A"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_ManyB.manyB",
+                  "name": "manyB",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.B"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AssociationModel.Objects.B",
+              "name": "B",
+              "qualifiedName": "AssociationModel.Objects.B",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AssociationModel.Objects.B.bAttr",
+                  "name": "bAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_B.roleA",
+                  "name": "roleA",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.A"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_ManyB.theA",
+                  "name": "theA",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.A"
+                    ]
+                  }
+                },
+                {
+                  "id": "AssociationModel.Objects.A_B_Attr.left",
+                  "name": "left",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AssociationModel.Objects.A"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+INTERLIS 2.4;
+
+MODEL PrimitiveCollections (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Sample =
+      tags : LIST {0..*} OF TEXT*30;
+      values : BAG {0..*} OF 0 .. 100;
+      names : LIST OF NAME;
+    END Sample;
+  END Objects;
+
+END PrimitiveCollections.

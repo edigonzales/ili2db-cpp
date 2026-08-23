@@ -1,0 +1,249 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "StructureModel",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "StructureModel.Objects",
+          "classes": [
+            {
+              "id": "StructureModel.Objects.Address",
+              "name": "Address",
+              "qualifiedName": "StructureModel.Objects.Address",
+              "kind": "structure",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "StructureModel.Objects.Address.street",
+                  "name": "street",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 40,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "StructureModel.Objects.Address.zip",
+                  "name": "zip",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "integer",
+                    "maxLength": null,
+                    "minInteger": 0,
+                    "maxInteger": 99999,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "NUMERIC"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "StructureModel.Objects.Contact",
+              "name": "Contact",
+              "qualifiedName": "StructureModel.Objects.Contact",
+              "kind": "structure",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "StructureModel.Objects.Contact.kind",
+                  "name": "kind",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "enumeration",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "StructureModel.Objects.Contact.kind:TYPE",
+                    "interlisTypeName": "ENUMERATION"
+                  }
+                },
+                {
+                  "id": "StructureModel.Objects.Contact.address",
+                  "name": "address",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": false,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": 1
+                    },
+                    "elementType": {
+                      "kind": "structure",
+                      "structureClass": "StructureModel.Objects.Address"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "StructureModel.Objects.Person",
+              "name": "Person",
+              "qualifiedName": "StructureModel.Objects.Person",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "StructureModel.Objects.Person.address",
+                  "name": "address",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": false,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": 1
+                    },
+                    "elementType": {
+                      "kind": "structure",
+                      "structureClass": "StructureModel.Objects.Address"
+                    }
+                  }
+                },
+                {
+                  "id": "StructureModel.Objects.Person.mandatoryAddress",
+                  "name": "mandatoryAddress",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": false,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": 1
+                    },
+                    "elementType": {
+                      "kind": "structure",
+                      "structureClass": "StructureModel.Objects.Address"
+                    }
+                  }
+                },
+                {
+                  "id": "StructureModel.Objects.Person.contacts",
+                  "name": "contacts",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": true,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "structure",
+                      "structureClass": "StructureModel.Objects.Contact"
+                    }
+                  }
+                },
+                {
+                  "id": "StructureModel.Objects.Person.contactBag",
+                  "name": "contactBag",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": false,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "structure",
+                      "structureClass": "StructureModel.Objects.Contact"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

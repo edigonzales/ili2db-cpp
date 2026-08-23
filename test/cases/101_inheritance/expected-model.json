@@ -1,0 +1,301 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "InheritanceModel",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "InheritanceModel.Objects",
+          "classes": [
+            {
+              "id": "InheritanceModel.Objects.Base",
+              "name": "Base",
+              "qualifiedName": "InheritanceModel.Objects.Base",
+              "kind": "class",
+              "abstract": true,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+                "InheritanceModel.Objects.Middle"
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "InheritanceModel.Objects.Base.baseAttr",
+                  "name": "baseAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "InheritanceModel.Objects.ConcreteBase",
+              "name": "ConcreteBase",
+              "qualifiedName": "InheritanceModel.Objects.ConcreteBase",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+                "InheritanceModel.Objects.SubOfConcrete"
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "InheritanceModel.Objects.ConcreteBase.plainAttr",
+                  "name": "plainAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "InheritanceModel.Objects.Leaf",
+              "name": "Leaf",
+              "qualifiedName": "InheritanceModel.Objects.Leaf",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": "InheritanceModel.Objects.Middle",
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "InheritanceModel.Objects.Base.baseAttr",
+                  "name": "baseAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "InheritanceModel.Objects.Middle.middleAttr",
+                  "name": "middleAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "InheritanceModel.Objects.Leaf.leafAttr",
+                  "name": "leafAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "InheritanceModel.Objects.Middle",
+              "name": "Middle",
+              "qualifiedName": "InheritanceModel.Objects.Middle",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": "InheritanceModel.Objects.Base",
+              "directSubclasses": [
+                "InheritanceModel.Objects.Leaf"
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "InheritanceModel.Objects.Base.baseAttr",
+                  "name": "baseAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "InheritanceModel.Objects.Middle.middleAttr",
+                  "name": "middleAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "InheritanceModel.Objects.SubOfConcrete",
+              "name": "SubOfConcrete",
+              "qualifiedName": "InheritanceModel.Objects.SubOfConcrete",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": "InheritanceModel.Objects.ConcreteBase",
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "InheritanceModel.Objects.ConcreteBase.plainAttr",
+                  "name": "plainAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "InheritanceModel.Objects.SubOfConcrete.subAttr",
+                  "name": "subAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

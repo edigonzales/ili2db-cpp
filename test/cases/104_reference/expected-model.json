@@ -1,0 +1,318 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "ReferenceModel",
+      "iliVersion": "2.4",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "ReferenceModel.Objects",
+          "classes": [
+            {
+              "id": "ReferenceModel.Objects.Alpha",
+              "name": "Alpha",
+              "qualifiedName": "ReferenceModel.Objects.Alpha",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": "ReferenceModel.Objects.Node",
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "ReferenceModel.Objects.Node.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "ReferenceModel.Objects.Alpha.alphaAttr",
+                  "name": "alphaAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ReferenceModel.Objects.Beta",
+              "name": "Beta",
+              "qualifiedName": "ReferenceModel.Objects.Beta",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": "ReferenceModel.Objects.Node",
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "ReferenceModel.Objects.Node.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "ReferenceModel.Objects.Beta.betaAttr",
+                  "name": "betaAttr",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ReferenceModel.Objects.Holder",
+              "name": "Holder",
+              "qualifiedName": "ReferenceModel.Objects.Holder",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "ReferenceModel.Objects.Holder.refToTarget",
+                  "name": "refToTarget",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "ReferenceModel.Objects.Target"
+                    ]
+                  }
+                },
+                {
+                  "id": "ReferenceModel.Objects.Holder.refToNode",
+                  "name": "refToNode",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "ReferenceModel.Objects.Node"
+                    ]
+                  }
+                },
+                {
+                  "id": "ReferenceModel.Objects.Holder.extRef",
+                  "name": "extRef",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": true,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "ReferenceModel.Objects.Target"
+                    ]
+                  }
+                },
+                {
+                  "id": "ReferenceModel.Objects.Holder.mandatoryRef",
+                  "name": "mandatoryRef",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "ReferenceModel.Objects.Target"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ReferenceModel.Objects.Node",
+              "name": "Node",
+              "qualifiedName": "ReferenceModel.Objects.Node",
+              "kind": "class",
+              "abstract": true,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+                "ReferenceModel.Objects.Alpha",
+                "ReferenceModel.Objects.Beta"
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "ReferenceModel.Objects.Node.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ReferenceModel.Objects.Target",
+              "name": "Target",
+              "qualifiedName": "ReferenceModel.Objects.Target",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "ReferenceModel.Objects.Target.id",
+                  "name": "id",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

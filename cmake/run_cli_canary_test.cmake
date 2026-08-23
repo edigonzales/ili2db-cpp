@@ -57,10 +57,15 @@ assert_output_contains("${_ili2db_stdout}" "postgres backend:" "ili2pg doctor")
 run_cli("${ILI2DB_CLI_ILI2PG}" help)
 assert_exit(0)
 assert_output_contains("${_ili2db_stdout}" "Usage: ili2pg" "ili2pg help")
+assert_output_contains("${_ili2db_stdout}" "inspect-model" "ili2pg help")
 
 run_cli("${ILI2DB_CLI_ILI2PG}" --help)
 assert_exit(0)
 assert_output_contains("${_ili2db_stdout}" "version" "ili2pg --help")
+
+run_cli("${ILI2DB_CLI_ILI2PG}" inspect-model)
+assert_exit(2)
+assert_output_contains("${_ili2db_stderr}" "requires at least one --model" "ili2pg inspect-model without models")
 
 run_cli("${ILI2DB_CLI_ILI2PG}" no-such-command)
 assert_exit(2)

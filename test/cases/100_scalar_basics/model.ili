@@ -1,0 +1,28 @@
+INTERLIS 2.3;
+
+MODEL ScalarBasics (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    Color = (red, green, blue);
+    MyDate = "1900-01-01" .. "2099-12-31";
+
+  TOPIC Scalars =
+    CLASS Sample =
+      boolAttr : BOOLEAN;
+      textAttr : TEXT*40;
+      mtextAttr : MTEXT;
+      nameAttr : NAME;
+      intAttr : 0 .. 2147483647;
+      bigIntAttr : -9007199254740993 .. 9007199254740992;
+      decimalAttr : 0.0 .. 999999.99;
+      colorAttr : Color;
+      inlineEnumAttr : (one, two, three);
+      dateAttr : MyDate;
+      xmlAttr : BLACKBOX XML;
+      binAttr : BLACKBOX BINARY;
+      unboundedAttr : NUMERIC;
+    END Sample;
+  END Scalars;
+
+END ScalarBasics.

@@ -1,0 +1,246 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "OidModel",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "AnyOid",
+          "qualifiedName": "OidModel.AnyOid",
+          "classes": [
+            {
+              "id": "OidModel.AnyOid.WithAnyOid",
+              "name": "WithAnyOid",
+              "qualifiedName": "OidModel.AnyOid.WithAnyOid",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": {
+                "domain": "INTERLIS.ANYOID",
+                "uuid": false
+              },
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "OidModel.AnyOid.WithAnyOid.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NumOid",
+          "qualifiedName": "OidModel.NumOid",
+          "classes": [
+            {
+              "id": "OidModel.NumOid.WithNumericOid",
+              "name": "WithNumericOid",
+              "qualifiedName": "OidModel.NumOid.WithNumericOid",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": {
+                "domain": "INTERLIS.I32OID",
+                "uuid": false
+              },
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "OidModel.NumOid.WithNumericOid.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "StdOid",
+          "qualifiedName": "OidModel.StdOid",
+          "classes": [
+            {
+              "id": "OidModel.StdOid.WithStandardOid",
+              "name": "WithStandardOid",
+              "qualifiedName": "OidModel.StdOid.WithStandardOid",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": {
+                "domain": "INTERLIS.STANDARDOID",
+                "uuid": false
+              },
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "OidModel.StdOid.WithStandardOid.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "UuidOid",
+          "qualifiedName": "OidModel.UuidOid",
+          "classes": [
+            {
+              "id": "OidModel.UuidOid.WithUuidOid",
+              "name": "WithUuidOid",
+              "qualifiedName": "OidModel.UuidOid.WithUuidOid",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": {
+                "domain": "INTERLIS.UUIDOID",
+                "uuid": true
+              },
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "OidModel.UuidOid.WithUuidOid.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WithoutOid",
+          "qualifiedName": "OidModel.WithoutOid",
+          "classes": [
+            {
+              "id": "OidModel.WithoutOid.WithImplicitOid",
+              "name": "WithImplicitOid",
+              "qualifiedName": "OidModel.WithoutOid.WithImplicitOid",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "OidModel.WithoutOid.WithImplicitOid.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

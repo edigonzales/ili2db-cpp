@@ -76,6 +76,7 @@ function(ili2db_resolve_dependencies)
     set(ILI2DB_IOX_VERSION "unknown")
     set(ILI2DB_ILIC_COMMIT "")
     set(ILI2DB_IOX_COMMIT "")
+    set(_ili2db_ilic_src_dir "")
 
     if(ILI2DB_USE_SYSTEM_PACKAGES)
         find_package(ilic CONFIG REQUIRED)
@@ -179,6 +180,7 @@ function(ili2db_resolve_dependencies)
     set(ILI2DB_IOX_VERSION "${ILI2DB_IOX_VERSION}" PARENT_SCOPE)
     set(ILI2DB_ILIC_COMMIT "${ILI2DB_ILIC_COMMIT}" PARENT_SCOPE)
     set(ILI2DB_IOX_COMMIT "${ILI2DB_IOX_COMMIT}" PARENT_SCOPE)
+    set(ILI2DB_ILIC_SOURCE_DIR "${_ili2db_ilic_src_dir}" PARENT_SCOPE)
 endfunction()
 
 # Architecture guard: the mapping module must never depend on database or

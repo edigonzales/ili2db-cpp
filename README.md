@@ -91,7 +91,46 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-23, **Phase 0 abgeschlossen** (Repository, Build und Dependency-Canary). Phasenplan: `06-implementation-phases.md`.
+Stand: 2026-08-23, **Phase 0 und Phase 1 abgeschlossen** (Repository, Build,
+Dependency-Canary, `ModelView` und Modellinspektion). Phasenplan:
+`06-implementation-phases.md`.
+
+### Phase 1 – `ModelView` und Modellinspektion
+
+Umgesetzt:
+
+- Stabile ID-Typen (`ModelId`, `TopicId`, `ClassId`, `PropertyId`,
+  `DomainId`) auf FQN-Basis, hashbar und serialisierbar
+  (`include/ili2db/model/Ids.h`).
+- `ModelView` (`include/ili2db/model/ModelView.h`): Modelle, Topics
+  (inkl. verschachtelter), Klassen, Transferklassen, `ClassInfo`/
+  `PropertyInfo`/`OidInfo`, `Multiplicity`, `ResolvedType`
+  (Scalar/Geometry/Reference/Structure/Collection), Typalias-Auflösung,
+  Vererbungsketten, normative Transferreihenfolge (an `iox-cpp`
+  ausgerichtet), Transient-Ausschluss, `concreteReferenceTargets()`
+  (polymorphe Expansion), `crs()` (Koordinationsdomäne; EPSG-Bindung
+  folgt in Phase 4).
+- `inspect-model --model A.ili [--format json]` in allen drei Frontends
+  (`ili2pg`/`ili2gpkg`/`ili2db`) mit kanonischem, deterministischem JSON
+  (Vertrag: `docs/model-inspection-json.md`).
+- Testkorpus `test/cases/` (12 Modelle): scalar basics, inheritance,
+  structure, primitive list/bag (2.4), reference (2.4), association/
+  lightweight association, aggregation/composition, enum, OID/UUIDOID,
+  Coord/Polyline/Surface/Area/Multi-Geometrien, transient property,
+  2.4-Multi-Values/References — je mit reviewed Golden
+  `expected-model.json`.
+- Unit-Tests für IDs und ModelView-Semantik; Korpus-Test prüft zusätzlich,
+  dass keine Property einen unbekannten ResolvedType hat; CLI-Golden-Test
+  vergleicht die Binärausgabe byte-identisch.
+- `ili2db-model` ist jetzt eine statische Bibliothek; die konkreten
+  Metamodell-Header bleiben privat (kein Metamodell-Pointer in der
+  Public API).
+
+Beobachtungen der gepinnten ilic-Baseline (dokumentiert, nicht geändert):
+die aktive Parser-Grammatik weicht von den im Repo abgelegten `.g4`-Dateien
+ab (Properties in Klammern nach dem Namen, `OID AS` auf Topic-Ebene,
+Pfeil-Rollensyntax `--`/`-<>`/`-<#>`, `REFERENCE TO` in Klassen erst ab
+2.4, TRANSIENT-Attribute verlangen einen Faktor).
 
 ### Phase 0 – Repository, Build und Dependency-Canary
 

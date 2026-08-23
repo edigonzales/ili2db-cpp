@@ -4,9 +4,9 @@
 // optional unified developer frontend ili2db (02-architecture.md §12,
 // 08-class-and-api-specification.md §69).
 //
-// Phase 0 commands: version, doctor, help. The backends themselves arrive in
-// phase 5 (postgres) and phase 8 (geopackage); until then `doctor` reports
-// that the backend support is not compiled in.
+// Phase 0/1 commands: version, doctor, inspect-model, help. The backends
+// themselves arrive in phase 5 (postgres) and phase 8 (geopackage); until
+// then `doctor` reports that the backend support is not compiled in.
 
 namespace ili2db {
 

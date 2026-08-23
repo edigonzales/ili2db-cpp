@@ -1,0 +1,204 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "GeometryModel",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "GeometryModel.Objects",
+          "classes": [
+            {
+              "id": "GeometryModel.Objects.Geo",
+              "name": "Geo",
+              "qualifiedName": "GeometryModel.Objects.Geo",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "GeometryModel.Objects.Geo.point",
+                  "name": "point",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "coord",
+                    "dimension": 2,
+                    "coordinateDomain": "GeometryModel.Coord2",
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "GeometryModel.Objects.Geo.point3",
+                  "name": "point3",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "coord",
+                    "dimension": 3,
+                    "coordinateDomain": "GeometryModel.Coord3",
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "GeometryModel.Objects.Geo.polyline",
+                  "name": "polyline",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "polyline",
+                    "dimension": 2,
+                    "coordinateDomain": "GeometryModel.Coord2",
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "GeometryModel.Objects.Geo.arcPolyline",
+                  "name": "arcPolyline",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "polyline",
+                    "dimension": 2,
+                    "coordinateDomain": "GeometryModel.Coord2",
+                    "maxOverlap": null,
+                    "hasArcs": true,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "GeometryModel.Objects.Geo.surface",
+                  "name": "surface",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "surface",
+                    "dimension": 2,
+                    "coordinateDomain": "GeometryModel.Coord2",
+                    "maxOverlap": 0.001,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "GeometryModel.Objects.Geo.area",
+                  "name": "area",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "area",
+                    "dimension": 2,
+                    "coordinateDomain": "GeometryModel.Coord2",
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "GeometryModel.Objects.Geo.multiSurface",
+                  "name": "multiSurface",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "multiSurface",
+                    "dimension": 2,
+                    "coordinateDomain": "GeometryModel.Coord2",
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "GeometryModel.Objects.Geo.multiArea",
+                  "name": "multiArea",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "multiArea",
+                    "dimension": 2,
+                    "coordinateDomain": "GeometryModel.Coord2",
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

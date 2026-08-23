@@ -1,0 +1,32 @@
+INTERLIS 2.3;
+
+MODEL AssociationModel (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS A =
+      aAttr : TEXT*10;
+    END A;
+
+    CLASS B =
+      bAttr : TEXT*10;
+    END B;
+
+    ASSOCIATION A_B =
+      roleA -- {0..1} A;
+      roleB -- {0..1} B;
+    END A_B;
+
+    ASSOCIATION A_ManyB =
+      theA -- {1} A;
+      manyB -- {0..*} B;
+    END A_ManyB;
+
+    ASSOCIATION A_B_Attr =
+      left -- {0..1} A;
+      right -- {0..1} B;
+      remark : TEXT*40;
+    END A_B_Attr;
+  END Objects;
+
+END AssociationModel.

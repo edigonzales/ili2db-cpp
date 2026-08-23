@@ -1,0 +1,296 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "AggregationModel",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "AggregationModel.Objects",
+          "classes": [
+            {
+              "id": "AggregationModel.Objects.Group",
+              "name": "Group",
+              "qualifiedName": "AggregationModel.Objects.Group",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AggregationModel.Objects.Group.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "AggregationModel.Objects.GroupMembers.members",
+                  "name": "members",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Member"
+                    ]
+                  }
+                },
+                {
+                  "id": "AggregationModel.Objects.Ownership.owned",
+                  "name": "owned",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "composition",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Member"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AggregationModel.Objects.GroupMembers",
+              "name": "GroupMembers",
+              "qualifiedName": "AggregationModel.Objects.GroupMembers",
+              "kind": "association",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AggregationModel.Objects.GroupMembers.group",
+                  "name": "group",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "aggregation",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Group"
+                    ]
+                  }
+                },
+                {
+                  "id": "AggregationModel.Objects.GroupMembers.members",
+                  "name": "members",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Member"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AggregationModel.Objects.Member",
+              "name": "Member",
+              "qualifiedName": "AggregationModel.Objects.Member",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AggregationModel.Objects.Member.memberName",
+                  "name": "memberName",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 20,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                },
+                {
+                  "id": "AggregationModel.Objects.GroupMembers.group",
+                  "name": "group",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "aggregation",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Group"
+                    ]
+                  }
+                },
+                {
+                  "id": "AggregationModel.Objects.Ownership.owner",
+                  "name": "owner",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Group"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AggregationModel.Objects.Ownership",
+              "name": "Ownership",
+              "qualifiedName": "AggregationModel.Objects.Ownership",
+              "kind": "association",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "AggregationModel.Objects.Ownership.owner",
+                  "name": "owner",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "association",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Group"
+                    ]
+                  }
+                },
+                {
+                  "id": "AggregationModel.Objects.Ownership.owned",
+                  "name": "owned",
+                  "kind": "role",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "reference",
+                    "external": false,
+                    "embedded": false,
+                    "ordered": false,
+                    "strongness": "composition",
+                    "targetClasses": [
+                      "AggregationModel.Objects.Member"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

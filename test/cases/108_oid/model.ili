@@ -1,0 +1,41 @@
+INTERLIS 2.3;
+
+MODEL OidModel (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC StdOid =
+    OID AS INTERLIS.STANDARDOID;
+    CLASS WithStandardOid =
+      name : TEXT*20;
+    END WithStandardOid;
+  END StdOid;
+
+  TOPIC UuidOid =
+    BASKET OID AS INTERLIS.UUIDOID;
+    OID AS INTERLIS.UUIDOID;
+    CLASS WithUuidOid =
+      name : TEXT*20;
+    END WithUuidOid;
+  END UuidOid;
+
+  TOPIC AnyOid =
+    OID AS INTERLIS.ANYOID;
+    CLASS WithAnyOid =
+      name : TEXT*20;
+    END WithAnyOid;
+  END AnyOid;
+
+  TOPIC NumOid =
+    OID AS INTERLIS.I32OID;
+    CLASS WithNumericOid =
+      name : TEXT*20;
+    END WithNumericOid;
+  END NumOid;
+
+  TOPIC WithoutOid =
+    CLASS WithImplicitOid =
+      name : TEXT*20;
+    END WithImplicitOid;
+  END WithoutOid;
+
+END OidModel.

@@ -1,0 +1,31 @@
+INTERLIS 2.4;
+
+MODEL ReferenceModel (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    CLASS Node (ABSTRACT) =
+      name : TEXT*20;
+    END Node;
+
+    CLASS Alpha EXTENDS Node =
+      alphaAttr : TEXT*10;
+    END Alpha;
+
+    CLASS Beta EXTENDS Node =
+      betaAttr : TEXT*10;
+    END Beta;
+
+    CLASS Target =
+      id : MANDATORY TEXT*10;
+    END Target;
+
+    CLASS Holder =
+      refToTarget : REFERENCE TO Target;
+      refToNode : REFERENCE TO Node;
+      extRef : REFERENCE TO (EXTERNAL) Target;
+      mandatoryRef : MANDATORY REFERENCE TO Target;
+    END Holder;
+  END Objects;
+
+END ReferenceModel.

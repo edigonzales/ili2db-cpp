@@ -1,0 +1,18 @@
+INTERLIS 2.3;
+
+MODEL EnumModel (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    Color = (red, green, blue);
+    OrderedColor = (low, medium, high) ORDERED;
+
+  TOPIC Objects =
+    CLASS Sample =
+      color : Color;
+      orderedColor : OrderedColor;
+      inlineEnum : (a, b, c);
+    END Sample;
+  END Objects;
+
+END EnumModel.

@@ -1,0 +1,126 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "PrimitiveCollections",
+      "iliVersion": "2.4",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "PrimitiveCollections.Objects",
+          "classes": [
+            {
+              "id": "PrimitiveCollections.Objects.Sample",
+              "name": "Sample",
+              "qualifiedName": "PrimitiveCollections.Objects.Sample",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "PrimitiveCollections.Objects.Sample.tags",
+                  "name": "tags",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": true,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "scalar",
+                      "scalarKind": "text",
+                      "maxLength": 30,
+                      "minInteger": null,
+                      "maxInteger": null,
+                      "precision": null,
+                      "scale": null,
+                      "domain": null,
+                      "interlisTypeName": "TEXT"
+                    }
+                  }
+                },
+                {
+                  "id": "PrimitiveCollections.Objects.Sample.values",
+                  "name": "values",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": false,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "scalar",
+                      "scalarKind": "integer",
+                      "maxLength": null,
+                      "minInteger": 0,
+                      "maxInteger": 100,
+                      "precision": null,
+                      "scale": null,
+                      "domain": null,
+                      "interlisTypeName": "NUMERIC"
+                    }
+                  }
+                },
+                {
+                  "id": "PrimitiveCollections.Objects.Sample.names",
+                  "name": "names",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": true,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "scalar",
+                      "scalarKind": "text",
+                      "maxLength": null,
+                      "minInteger": null,
+                      "maxInteger": null,
+                      "precision": null,
+                      "scale": null,
+                      "domain": null,
+                      "interlisTypeName": "NAME"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "EnumModel",
+      "iliVersion": "2.3",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "EnumModel.Objects",
+          "classes": [
+            {
+              "id": "EnumModel.Objects.Sample",
+              "name": "Sample",
+              "qualifiedName": "EnumModel.Objects.Sample",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "EnumModel.Objects.Sample.color",
+                  "name": "color",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "enumeration",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "EnumModel.Color",
+                    "interlisTypeName": "Color"
+                  }
+                },
+                {
+                  "id": "EnumModel.Objects.Sample.orderedColor",
+                  "name": "orderedColor",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "enumeration",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "EnumModel.OrderedColor",
+                    "interlisTypeName": "OrderedColor"
+                  }
+                },
+                {
+                  "id": "EnumModel.Objects.Sample.inlineEnum",
+                  "name": "inlineEnum",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "enumeration",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "EnumModel.Objects.Sample.inlineEnum:TYPE",
+                    "interlisTypeName": "ENUMERATION"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

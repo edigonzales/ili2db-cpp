@@ -42,6 +42,49 @@ ili2db_set_warnings(ili2db_iox_canary_test)
 add_test(NAME ili2db_iox_canary COMMAND ili2db_iox_canary_test)
 set_tests_properties(ili2db_iox_canary PROPERTIES LABELS "canary")
 
+# Phase 1: stable IDs, ModelView semantics and the model corpus with golden
+# canonical JSON comparison.
+add_executable(ili2db_model_ids_test unit/model_ids_test.cpp)
+target_link_libraries(ili2db_model_ids_test PRIVATE ili2db::model)
+target_include_directories(ili2db_model_ids_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_model_ids_test)
+add_test(NAME ili2db_model_ids COMMAND ili2db_model_ids_test)
+set_tests_properties(ili2db_model_ids PROPERTIES LABELS "unit")
+
+add_executable(ili2db_model_view_test unit/model_view_test.cpp)
+target_link_libraries(ili2db_model_view_test PRIVATE ili2db::model)
+target_include_directories(ili2db_model_view_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_model_view_test)
+add_test(NAME ili2db_model_view COMMAND ili2db_model_view_test)
+set_tests_properties(ili2db_model_view PROPERTIES LABELS "unit")
+
+add_executable(ili2db_model_corpus_test unit/model_corpus_test.cpp)
+target_link_libraries(ili2db_model_corpus_test PRIVATE ili2db::model)
+target_include_directories(ili2db_model_corpus_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+target_compile_definitions(ili2db_model_corpus_test PRIVATE
+    ILI2DB_TEST_CASES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/cases")
+ili2db_set_warnings(ili2db_model_corpus_test)
+add_test(NAME ili2db_model_corpus COMMAND ili2db_model_corpus_test)
+set_tests_properties(ili2db_model_corpus PROPERTIES LABELS "unit")
+
+# CLI golden test: the inspect-model command output must match the reviewed
+# golden files byte for byte.
+if(ILI2DB_BUILD_CLI)
+    add_test(
+        NAME ili2db_inspect_model_cli_golden
+        COMMAND "${CMAKE_COMMAND}"
+            "-DILI2DB_CLI_ILI2PG=$<TARGET_FILE:ili2pg>"
+            "-DILI2DB_TEST_CASES_DIR=${CMAKE_CURRENT_SOURCE_DIR}/cases"
+            -P "${PROJECT_SOURCE_DIR}/cmake/run_inspect_model_golden_test.cmake"
+    )
+    set_tests_properties(ili2db_inspect_model_cli_golden PROPERTIES
+        LABELS "cli;golden"
+    )
+endif()
+
 # CLI smoke test: the native frontends must start locally, print useful
 # version/doctor output and fail cleanly on unknown commands.
 if(ILI2DB_BUILD_CLI)

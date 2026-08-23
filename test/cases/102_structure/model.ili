@@ -1,0 +1,25 @@
+INTERLIS 2.3;
+
+MODEL StructureModel (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    STRUCTURE Address =
+      street : TEXT*40;
+      zip : 0 .. 99999;
+    END Address;
+
+    STRUCTURE Contact =
+      kind : (phone, email);
+      address : Address;
+    END Contact;
+
+    CLASS Person =
+      address : Address;
+      mandatoryAddress : MANDATORY Address;
+      contacts : LIST {0..*} OF Contact;
+      contactBag : BAG {0..*} OF Contact;
+    END Person;
+  END Objects;
+
+END StructureModel.

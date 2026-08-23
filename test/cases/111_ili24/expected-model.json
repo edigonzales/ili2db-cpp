@@ -1,0 +1,243 @@
+{
+  "format": "ili2db-inspect-model",
+  "formatVersion": 1,
+  "models": [
+    {
+      "name": "Ili24Model",
+      "iliVersion": "2.4",
+      "topics": [
+        {
+          "name": "Objects",
+          "qualifiedName": "Ili24Model.Objects",
+          "classes": [
+            {
+              "id": "Ili24Model.Objects.RefHolder",
+              "name": "RefHolder",
+              "qualifiedName": "Ili24Model.Objects.RefHolder",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "Ili24Model.Objects.RefHolder.refs",
+                  "name": "refs",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": true,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "reference",
+                      "external": false,
+                      "embedded": false,
+                      "ordered": false,
+                      "strongness": "association",
+                      "targetClasses": [
+                        "Ili24Model.Objects.Target"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "Ili24Model.Objects.Sample",
+              "name": "Sample",
+              "qualifiedName": "Ili24Model.Objects.Sample",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "Ili24Model.Objects.Sample.labels",
+                  "name": "labels",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": true,
+                    "multiplicity": {
+                      "min": 1,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "scalar",
+                      "scalarKind": "text",
+                      "maxLength": 40,
+                      "minInteger": null,
+                      "maxInteger": null,
+                      "precision": null,
+                      "scale": null,
+                      "domain": null,
+                      "interlisTypeName": "TEXT"
+                    }
+                  }
+                },
+                {
+                  "id": "Ili24Model.Objects.Sample.numbers",
+                  "name": "numbers",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": null
+                  },
+                  "type": {
+                    "kind": "collection",
+                    "ordered": false,
+                    "multiplicity": {
+                      "min": 0,
+                      "max": null
+                    },
+                    "elementType": {
+                      "kind": "scalar",
+                      "scalarKind": "double",
+                      "maxLength": null,
+                      "minInteger": null,
+                      "maxInteger": null,
+                      "precision": null,
+                      "scale": null,
+                      "domain": null,
+                      "interlisTypeName": "NUMERIC"
+                    }
+                  }
+                },
+                {
+                  "id": "Ili24Model.Objects.Sample.points",
+                  "name": "points",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "multiCoord",
+                    "dimension": 2,
+                    "coordinateDomain": null,
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "Ili24Model.Objects.Sample.multiLine",
+                  "name": "multiLine",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "geometry",
+                    "geometryKind": "multiPolyline",
+                    "dimension": 2,
+                    "coordinateDomain": "Ili24Model.Coord2",
+                    "maxOverlap": null,
+                    "hasArcs": false,
+                    "hasCustomLineForms": false,
+                    "hasLineAttributes": false
+                  }
+                },
+                {
+                  "id": "Ili24Model.Objects.Sample.when",
+                  "name": "when",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": false,
+                  "multiplicity": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "formatted",
+                    "maxLength": null,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": "INTERLIS.XMLDate",
+                    "interlisTypeName": "DATE"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "Ili24Model.Objects.Target",
+              "name": "Target",
+              "qualifiedName": "Ili24Model.Objects.Target",
+              "kind": "class",
+              "abstract": false,
+              "final": false,
+              "generic": false,
+              "baseClass": null,
+              "directSubclasses": [
+              ],
+              "oid": null,
+              "noOid": false,
+              "properties": [
+                {
+                  "id": "Ili24Model.Objects.Target.name",
+                  "name": "name",
+                  "kind": "attribute",
+                  "transient": false,
+                  "mandatory": true,
+                  "multiplicity": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "type": {
+                    "kind": "scalar",
+                    "scalarKind": "text",
+                    "maxLength": 10,
+                    "minInteger": null,
+                    "maxInteger": null,
+                    "precision": null,
+                    "scale": null,
+                    "domain": null,
+                    "interlisTypeName": "TEXT"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classes": [
+      ]
+    }
+  ]
+}

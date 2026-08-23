@@ -117,25 +117,35 @@ target_include_directories(ili2db-core PUBLIC
 ili2db_set_warnings(ili2db-core)
 
 # ---------------------------------------------------------------------------
-# ili2db-model — INTERFACE placeholder for the phase 1 ModelView layer.
+# ili2db-model — ModelView query layer (phase 1).
 # Dependency rule (02-architecture.md): model -> core, ilic::core.
-# Becomes a STATIC library when phase 1 adds real sources.
+# The concrete metamodel headers (metamodel/*.h) are an internal detail:
+# the public API exposes only stable IDs and value objects, so the ilic
+# source include is PRIVATE and never reaches consumers of the package.
 # ---------------------------------------------------------------------------
-add_library(ili2db-model INTERFACE)
+add_library(ili2db-model STATIC
+    src/model/ModelView.cpp
+    src/model/ModelInspection.cpp
+)
 add_library(ili2db::model ALIAS ili2db-model)
 
-target_include_directories(ili2db-model INTERFACE
+target_include_directories(ili2db-model PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
+if(NOT ILI2DB_ILIC_SOURCE_DIR STREQUAL "")
+    target_include_directories(ili2db-model PRIVATE
+        "${ILI2DB_ILIC_SOURCE_DIR}/source")
+endif()
 # ilic::core is referenced via $<BUILD_INTERFACE> because it is an in-tree
 # plain target that cannot be part of our export set. The installed
 # ili2dbConfig.cmake re-attaches the reference for consumers, who provision
 # ilic::core themselves (see Ili2dbPackaging.cmake).
-target_link_libraries(ili2db-model INTERFACE
+target_link_libraries(ili2db-model PUBLIC
     ili2db::core
     "$<BUILD_INTERFACE:ilic::core>"
 )
+ili2db_set_warnings(ili2db-model)
 
 # ---------------------------------------------------------------------------
 # ili2db-mapping — INTERFACE placeholder for the phase 2 mapping core.
@@ -166,6 +176,7 @@ if(ILI2DB_BUILD_CLI)
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     )
     target_link_libraries(ili2db-cli-common PUBLIC ili2db::core)
+    target_link_libraries(ili2db-cli-common PRIVATE ili2db::model)
     ili2db_set_warnings(ili2db-cli-common)
 
     # Native user-facing frontends. They are thin mains over CliApplication
