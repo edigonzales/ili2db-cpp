@@ -1,0 +1,93 @@
+# Referenz-Baseline der Dependencies
+
+Status: **normativ für Reproduzierbarkeit**  
+Stand: 2026-08-23  
+Phase: 0 (Dependency-Canary)
+
+## 1. Gepinnte Commits
+
+Diese Commits entsprechen der Source-Baseline aus `11-source-baseline.md`
+und sind in `cmake/Ili2dbBaseline.cmake` als Default-Pins hinterlegt:
+
+| Dependency | Repository | Commit | Branch |
+|---|---|---|---|
+| ilic-fork | https://github.com/edigonzales/ilic-fork.git | `9dab599e98027208b5e168dcaaa8bd56906a67c2` | `main` |
+| iox-cpp | https://github.com/edigonzales/iox-cpp.git | `b06042be57a823dfb4af9735fbe6f692ea00ab81` | `main` |
+
+Beide Commits waren zum Implementierungsstart die Remote-Heads der
+jeweiligen `main`-Branches. Die lokalen, nicht veränderten Checkouts unter
+`../ilic-fork` und `../iox-cpp` stehen exakt auf diesen Commits.
+
+Versionen (via `project(... VERSION ...)` der Dependencies):
+
+- ilic-fork: `0.10.0` (Runtime-String `0.10.0-SNAPSHOT`, API `ilic::version()`)
+- iox-cpp: `0.2.0` (API `iox::version()`)
+
+## 2. Auflösungsmodi
+
+`cmake/Ili2dbDependencies.cmake` löst die Dependencies in dieser Reihenfolge:
+
+1. `ILI2DB_USE_SYSTEM_PACKAGES=ON` → `find_package(ilic CONFIG REQUIRED)` und
+   `find_package(iox CONFIG REQUIRED)`. Opt-in, weil iox-cpp derzeit **keine
+   Installregeln und kein CMake-Package** publiziert.
+2. `ILIC_SOURCE_DIR` / `IOX_SOURCE_DIR` (lokale Checkouts, read-only) →
+   `add_subdirectory(EXCLUDE_FROM_ALL)`.
+3. Sonst kontrollierter FetchContent-Fallback auf den gepinnten Commits.
+
+`ilic-fork` wird dabei **über iox-cpp** bereitgestellt
+(`IOX_FETCH_ILIC` + `IOX_ILIC_GIT_TAG` bzw. `IOX_ILIC_SOURCE_DIR`): iox-cpp
+bindet ilic selbst als Subprojekt ein; ein zweites direktes
+`add_subdirectory` desselben Source-Verzeichnisses wäre ein CMake-Fehler.
+
+Build-Optionen der Dependencies:
+
+- `IOX_ENABLE_ILIC=ON`, `IOX_BUILD_EXAMPLES=OFF`, `IOX_BUILD_TOOLS=OFF`
+- `BUILD_TESTING=OFF` während des Einbindens (iox registriert sonst seinen
+  kompletten Testbaum auch als eingebettetes Subprojekt; der Wert wird
+  danach wiederhergestellt und betrifft die ili2db-cpp-Tests nicht)
+- ilic: `ILIC_BUILD_CLI=OFF`, `ILIC_BUILD_TESTS=OFF`,
+  `ILIC_ENABLE_NATIVE_REPOSITORY=OFF` (setzt iox-cpp bei der Einbindung)
+
+Transitive Fetches von iox-cpp (expat `R_2_6_4` als Tarball mit SHA256-Pin,
+yyjson auf Commit-Pin) sind in iox-cpp selbst gepinnt und werden nicht
+dupliziert.
+
+## 3. Consumer und installierbares CMake-Package
+
+`find_package(ili2db CONFIG REQUIRED)` liefert `ili2db::core`,
+`ili2db::model`, `ili2db::mapping`, `ili2db::cli-common` (plus Executables).
+
+Da iox-cpp kein CMake-Package publiziert, referenziert das installierte
+Package die Dependency-Targets `ilic::core` / `iox::ilic` **namentlich**.
+Ein Consumer stellt sie vor `find_package(ili2db)` selbst bereit — exakt wie
+der Build von ili2db-cpp selbst (siehe `test/consumer/CMakeLists.txt`):
+
+```cmake
+include(FetchContent)
+set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+set(IOX_ENABLE_ILIC ON CACHE BOOL "" FORCE)
+set(IOX_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(IOX_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(IOX_FETCH_ILIC ON CACHE BOOL "" FORCE)
+set(IOX_ILIC_GIT_TAG 9dab599e98027208b5e168dcaaa8bd56906a67c2 CACHE STRING "" FORCE)
+FetchContent_Declare(iox
+    GIT_REPOSITORY https://github.com/edigonzales/iox-cpp.git
+    GIT_TAG b06042be57a823dfb4af9735fbe6f692ea00ab81)
+FetchContent_MakeAvailable(iox)
+
+find_package(ili2db CONFIG REQUIRED)
+```
+
+`ili2db::core` ist frei von externen Abhängigkeiten und kann ohne diese
+Bereitstellung konsumiert werden.
+
+## 4. Upgrade-Regel
+
+Ein Upgrade von ilic/iox ist ein eigener, bewusster Schritt
+(`11-source-baseline.md` §6):
+
+1. Public API gegen `08-class-and-api-specification.md` prüfen.
+2. Phase-0-Canaries (`ili2db_ilic_canary`, `ili2db_iox_canary`) auf allen
+   drei Plattformen ausführen.
+3. Diese Datei aktualisieren.
+4. Keine stillen Upgrades während einer Mapping-Phase.

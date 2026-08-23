@@ -1,0 +1,44 @@
+# ili2dbConfig.cmake.in — installed package configuration.
+#
+# In the build tree, ili2db::model references ilic::core via
+# $<BUILD_INTERFACE>, which install(EXPORT) drops (in-tree plain targets
+# cannot be part of the export set). For the installed package the reference
+# is re-attached here; consumers must provision ilic::core / iox::ilic
+# themselves before find_package(ili2db) — see docs/reference-baseline.md.
+
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/ili2dbTargets.cmake")
+
+check_required_components(ili2db)
+
+# ili2db::model / ili2db::mapping reference the dependency targets ilic::core
+# and iox::ilic. iox-cpp publishes no CMake package, so consumers provision
+# the pinned dependencies themselves before find_package(ili2db), e.g.:
+#
+#   include(FetchContent)
+#   FetchContent_Declare(iox
+#       GIT_REPOSITORY https://github.com/edigonzales/iox-cpp.git
+#       GIT_TAG b06042be57a823dfb4af9735fbe6f692ea00ab81)
+#   set(IOX_ENABLE_ILIC ON CACHE BOOL "" FORCE)
+#   set(IOX_FETCH_ILIC ON CACHE BOOL "" FORCE)
+#   set(IOX_ILIC_GIT_TAG 9dab599e98027208b5e168dcaaa8bd56906a67c2
+#       CACHE STRING "" FORCE)
+#   FetchContent_MakeAvailable(iox)
+#
+#   find_package(ili2db CONFIG REQUIRED)
+#
+# See docs/reference-baseline.md for the current pins.
+if(TARGET ilic::core)
+    set_property(TARGET ili2db::model APPEND PROPERTY
+        INTERFACE_LINK_LIBRARIES "ilic::core")
+endif()
+
+if(NOT TARGET ilic::core OR NOT TARGET iox::ilic)
+    message(AUTHOR_WARNING
+        "ili2db: dependency targets ilic::core/iox::ilic are not defined. "
+        "Targets linking ili2db::model or ili2db::mapping need them. "
+        "Provision the pinned ilic-fork/iox-cpp baselines (see "
+        "docs/reference-baseline.md) before linking those targets. "
+        "ili2db::core itself has no external dependencies.")
+endif()

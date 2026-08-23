@@ -1,0 +1,95 @@
+# Ili2dbPackaging.cmake — install rules and CMake package metadata.
+#
+# The exported package (ili2dbConfig.cmake) references the dependency targets
+# ilic::core / iox::ilic by name. iox-cpp publishes no CMake package, so the
+# consumer is expected to provision the pinned dependencies itself (FetchContent
+# at the baselines from Ili2dbBaseline.cmake, or local source dirs) before
+# calling find_package(ili2db CONFIG). See docs/reference-baseline.md.
+
+include_guard(GLOBAL)
+
+function(ili2db_configure_packaging)
+    include(GNUInstallDirs)
+    include(CMakePackageConfigHelpers)
+
+    set(_ili2db_install_targets ili2db-core ili2db-model ili2db-mapping)
+    if(ILI2DB_BUILD_CLI)
+        list(APPEND _ili2db_install_targets
+            ili2db-cli-common ili2pg ili2gpkg ili2db)
+    endif()
+
+    # Publish a stable package namespace for find_package(ili2db CONFIG).
+    set_target_properties(ili2db-core PROPERTIES EXPORT_NAME core)
+    set_target_properties(ili2db-model PROPERTIES EXPORT_NAME model)
+    set_target_properties(ili2db-mapping PROPERTIES EXPORT_NAME mapping)
+    if(ILI2DB_BUILD_CLI)
+        set_target_properties(ili2db-cli-common PROPERTIES EXPORT_NAME cli-common)
+    endif()
+
+    install(TARGETS ${_ili2db_install_targets}
+        EXPORT ili2dbTargets
+        ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+        LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+    )
+
+    install(DIRECTORY "${PROJECT_SOURCE_DIR}/include/ili2db"
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
+        FILES_MATCHING PATTERN "*.h"
+    )
+    install(FILES
+        "${ILI2DB_GENERATED_DIR}/ili2db/core/Version.h"
+        "${ILI2DB_GENERATED_DIR}/ili2db/core/Config.h"
+        "${ILI2DB_GENERATED_DIR}/ili2db/core/DependencyInfo.h"
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/ili2db/core"
+    )
+
+    set(_ili2db_package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/ili2db")
+    configure_package_config_file(
+        "${PROJECT_SOURCE_DIR}/cmake/ili2dbConfig.cmake.in"
+        "${PROJECT_BINARY_DIR}/cmake/ili2dbConfig.cmake"
+        INSTALL_DESTINATION "${_ili2db_package_dir}"
+    )
+    write_basic_package_version_file(
+        "${PROJECT_BINARY_DIR}/cmake/ili2dbConfigVersion.cmake"
+        VERSION "${PROJECT_VERSION}"
+        COMPATIBILITY SameMajorVersion
+    )
+
+    install(EXPORT ili2dbTargets
+        FILE ili2dbTargets.cmake
+        NAMESPACE ili2db::
+        DESTINATION "${_ili2db_package_dir}"
+    )
+    install(FILES
+        "${PROJECT_BINARY_DIR}/cmake/ili2dbConfig.cmake"
+        "${PROJECT_BINARY_DIR}/cmake/ili2dbConfigVersion.cmake"
+        DESTINATION "${_ili2db_package_dir}"
+    )
+
+    # Installed-package consumer test (phase 0 exit criterion): configure,
+    # build and run a separate test project against the installed package.
+    if(ILI2DB_BUILD_TESTS)
+        add_test(
+            NAME ili2db_installed_package_consumer
+            COMMAND "${CMAKE_COMMAND}"
+                "-DILI2DB_BUILD_DIR=${PROJECT_BINARY_DIR}"
+                "-DILI2DB_CONSUMER_SOURCE_DIR=${PROJECT_SOURCE_DIR}/test/consumer"
+                "-DILI2DB_TEST_ROOT=${PROJECT_BINARY_DIR}/consumer-test"
+                "-DILI2DB_SOURCE_DIR=${PROJECT_SOURCE_DIR}"
+                "-DILI2DB_CONSUMER_ILIC_GIT_TAG=${ILI2DB_ILIC_GIT_TAG}"
+                "-DILI2DB_CONSUMER_IOX_GIT_TAG=${ILI2DB_IOX_GIT_TAG}"
+                "-DILI2DB_CONSUMER_ILIC_SOURCE_DIR=${ILIC_SOURCE_DIR}"
+                "-DILI2DB_CONSUMER_IOX_SOURCE_DIR=${IOX_SOURCE_DIR}"
+                "-DILI2DB_GENERATOR=${CMAKE_GENERATOR}"
+                "-DILI2DB_GENERATOR_PLATFORM=${CMAKE_GENERATOR_PLATFORM}"
+                "-DILI2DB_GENERATOR_TOOLSET=${CMAKE_GENERATOR_TOOLSET}"
+                "-DILI2DB_BUILD_CONFIG=$<CONFIG>"
+                "-DILI2DB_CONSUMER_EXE_SUFFIX=${CMAKE_EXECUTABLE_SUFFIX}"
+                -P "${PROJECT_SOURCE_DIR}/cmake/run_consumer_test.cmake"
+        )
+        set_tests_properties(ili2db_installed_package_consumer PROPERTIES
+            LABELS "packaging"
+        )
+    endif()
+endfunction()

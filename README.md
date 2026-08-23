@@ -88,3 +88,37 @@ Der erste produktive Release soll einen klar definierten INTERLIS-2-Teilbereich 
 6. Keine Änderungen an bestehenden Downstream-Repositories erfordern.
 
 Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er ist fertig, wenn der in `07-test-and-compatibility-strategy.md` definierte Korpus inklusive Vererbung, Structures, Collections, Rollen, Assoziationen und Geometrien auf beiden Backends grün ist.
+
+## Implementierungsstatus
+
+Stand: 2026-08-23, **Phase 0 abgeschlossen** (Repository, Build und Dependency-Canary). Phasenplan: `06-implementation-phases.md`.
+
+### Phase 0 – Repository, Build und Dependency-Canary
+
+Umgesetzt:
+
+- C++17-Build mit `CMakeLists.txt` und Modulen `cmake/`.
+- CMake-Targets: `ili2db-core` (Version + typisierte Fehler), `ili2db-model`
+  und `ili2db-mapping` (Modulgrenzen; Fachlogik folgt in Phase 1/2),
+  `ili2db-cli-common`, native Executables `ili2pg`, `ili2gpkg` sowie das
+  optionale Entwicklerfrontend `ili2db`.
+- Dependencies `ilic-fork` und `iox-cpp` auf gepinnten Baseline-Commits
+  (`docs/reference-baseline.md`), mit `find_package`-Pfad und kontrolliertem
+  FetchContent-/Source-Dir-Fallback; Link gegen `ilic::core` und `iox::ilic`.
+- Build-Optionen: `ILI2DB_BUILD_TESTS`, `ILI2DB_BUILD_CLI`,
+  `ILI2DB_ENABLE_POSTGRES` (OFF), `ILI2DB_ENABLE_GPKG` (OFF),
+  `ILI2DB_BUILD_EXAMPLES`, `ILI2DB_ENABLE_INSTALL`, `ILI2DB_WARNINGS_AS_ERRORS`.
+- CLI-Zwischenstand: `ili2pg version`, `ili2pg doctor` (meldet den noch nicht
+  einkompilierten DB-Support), `ili2pg --help`; analog `ili2gpkg` und `ili2db`.
+- Tests über `ctest`: Core-Unit-Tests, ilic-Compiler-Canary
+  (`ModelCompilation`), iox-Canary (`IlicModelIndex`), CLI-Smoke-Test,
+  Modulabhängigkeits-Guard, Installiertes-Package-Consumer-Test.
+- CI: Linux x64, macOS arm64, Windows x64 (`.github/workflows/ci.yml`).
+- Installierbares CMake-Package `ili2db`, von einem separaten Consumer-Projekt
+  findbar (`test/consumer/`).
+
+Noch nicht umgesetzt (bewusst, folgt in späteren Phasen): `ModelView`/
+`inspect-model` (Phase 1), Mapping-Kern (Phase 2–4), PostgreSQL-Schema/-Import
+(Phase 5–6), PostgreSQL-Export/Roundtrip (Phase 7), GeoPackage-Runtime
+(Phase 8–9). Docker-PostGIS-Entwicklungsumgebung: Phase 5
+(`12-local-cli-and-docker-development.md`).

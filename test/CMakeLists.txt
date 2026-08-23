@@ -1,0 +1,76 @@
+# Phase 0 tests: core units, dependency canaries, CLI smoke tests, module
+# architecture guard and the installed-package consumer test.
+#
+# All tests run locally without Docker (AGENTS.md §14a: unit tests of the
+# mapping/core must not require Docker; PostgreSQL integration tests start in
+# phase 5).
+
+add_executable(ili2db_core_version_test unit/core_version_test.cpp)
+target_link_libraries(ili2db_core_version_test PRIVATE ili2db::core)
+target_include_directories(ili2db_core_version_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_core_version_test)
+add_test(NAME ili2db_core_version COMMAND ili2db_core_version_test)
+set_tests_properties(ili2db_core_version PROPERTIES LABELS "unit")
+
+add_executable(ili2db_core_error_test unit/core_error_test.cpp)
+target_link_libraries(ili2db_core_error_test PRIVATE ili2db::core)
+target_include_directories(ili2db_core_error_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_core_error_test)
+add_test(NAME ili2db_core_error COMMAND ili2db_core_error_test)
+set_tests_properties(ili2db_core_error PROPERTIES LABELS "unit")
+
+# ilic canary: compiles a tiny ILI model via ModelCompilation. Links
+# ili2db::model to also exercise the transitive ilic::core dependency rule.
+add_executable(ili2db_ilic_canary_test unit/ilic_canary_test.cpp)
+target_link_libraries(ili2db_ilic_canary_test PRIVATE
+    ili2db::model iox::ilic)
+target_include_directories(ili2db_ilic_canary_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_ilic_canary_test)
+add_test(NAME ili2db_ilic_canary COMMAND ili2db_ilic_canary_test)
+set_tests_properties(ili2db_ilic_canary PROPERTIES LABELS "canary")
+
+# iox canary: constructs iox::ilic::IlicModelIndex over the compiled store.
+add_executable(ili2db_iox_canary_test unit/iox_canary_test.cpp)
+target_link_libraries(ili2db_iox_canary_test PRIVATE
+    ili2db::model iox::ilic)
+target_include_directories(ili2db_iox_canary_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_iox_canary_test)
+add_test(NAME ili2db_iox_canary COMMAND ili2db_iox_canary_test)
+set_tests_properties(ili2db_iox_canary PROPERTIES LABELS "canary")
+
+# CLI smoke test: the native frontends must start locally, print useful
+# version/doctor output and fail cleanly on unknown commands.
+if(ILI2DB_BUILD_CLI)
+    add_test(
+        NAME ili2db_cli_canary
+        COMMAND "${CMAKE_COMMAND}"
+            "-DILI2DB_CLI_ILI2PG=$<TARGET_FILE:ili2pg>"
+            "-DILI2DB_CLI_ILI2GPKG=$<TARGET_FILE:ili2gpkg>"
+            "-DILI2DB_CLI_ILI2DB=$<TARGET_FILE:ili2db>"
+            "-DILI2DB_EXPECTED_VERSION=${PROJECT_VERSION}"
+            "-DILI2DB_CONSUMER_EXE_SUFFIX=${CMAKE_EXECUTABLE_SUFFIX}"
+            -P "${PROJECT_SOURCE_DIR}/cmake/run_cli_canary_test.cmake"
+    )
+    set_tests_properties(ili2db_cli_canary PROPERTIES LABELS "cli")
+endif()
+
+# Architecture guard: consumes the marker written by
+# ili2db_check_module_dependencies() at configure time (that function blocks
+# the build on violations; this test makes the state visible in ctest).
+add_test(
+    NAME ili2db_module_dependency_rules
+    COMMAND "${CMAKE_COMMAND}"
+        "-DILI2DB_MARKER_FILE=${PROJECT_BINARY_DIR}/module-dependency-check.txt"
+        -P "${PROJECT_SOURCE_DIR}/cmake/check_module_dependencies.cmake"
+)
+set_tests_properties(ili2db_module_dependency_rules PROPERTIES
+    LABELS "architecture"
+)
+
+# Installed-package consumer test (registered by ili2db_configure_packaging
+# when ILI2DB_ENABLE_INSTALL is ON): a separate test project finds the
+# installed ili2db package and links against it.
