@@ -95,10 +95,35 @@ Profile-Entscheide: `docs/decisions/ADR-0001-smart2-v1-profile.md`.
 - `metadataPlan` enthält zusätzlich `classNames`, `attributeNames` und
   `inheritance`-Records (3E).
 - **Oracle**: `ili2db_oracle_compare` vergleicht Java-`--schemaimport`
-  gegen den C++-Plan (24/24 Fälle grün; eine dokumentierte
+  gegen den C++-Plan (30/30 Fälle grün; eine dokumentierte
   Profil-Abweichung).
 
-## 4. Phase-2-Semantik (gepinnte Baseline)
+## 4. Phase-4-Semantik (Geometrie und CRS, gepinnte Baseline)
+
+Profile-Entscheide: `docs/decisions/ADR-0002-geometry-crs-profile.md`.
+
+- **Storage-Kinds** (`geometry.storageKind` in der Spalte, `storageKind`
+  im GeometryMapping): Point/MultiPoint; LineString oder CompoundCurve
+  (nach `hasArcs` der erlaubten Line-Forms); MultiLineString/MultiCurve;
+  Polygon/CurvePolygon; MultiPolygon/MultiSurface. `interlisKind` bleibt
+  erhalten (SURFACE vs. AREA), `dimension` = 2|3, `crs` =
+  `{authority, code}`, `arcStorage` = `preserveCurves` (kein Stroking).
+- **CRS** (nie still 0/-1): `!!@ epsg=<code>` auf Koordinatendomäne/
+  Klasse/Modell, dann `--default-crs EPSG:<code>`, sonst
+  `UnsupportedFeature`.
+- **Secondary Geometry Tables** (GeoPackage: eine Geometriespalte pro
+  Tabelle): weitere Geometry-Properties → Tabellen mit `T_Id` als PK+FK
+  (1:1) auf die Haupttabelle, `mainTable` gesetzt, `kind` =
+  `secondaryGeometry`.
+- **WKB-Konventionen** (lokale Codecs `ili2db::geometry`, kein GEOS):
+  2D-Typen 1–12, linear Z = 1000+Typ, curved Z = 3000+Typ; Decoder
+  akzeptiert zusätzlich XDR, EWKB (SRID/Z/M) und die 2000er-Offsets;
+  Bögen verlustfrei als CircularString/CompoundCurve, nie gestrokt.
+- **GeoPackageBinary** (`ili2db::gpkg::GeoPackageGeometryCodec`, reiner
+  Bytecodec): Magic "GP", Version 0, Byte-Order-/Envelope-Flags, SRID,
+  Envelope XY/XYZ/XYM/XYZM; strikte Header-Validierung.
+
+## 5. Phase-2-Semantik (gepinnte Baseline)
 
 - Systemspalten: `T_Id` (int64, PK, NOT NULL), `T_basket` (int64, NOT NULL,
   nur bei `persistBasket`), `T_Ili_Tid` (nur bei `persistTransferIds` und

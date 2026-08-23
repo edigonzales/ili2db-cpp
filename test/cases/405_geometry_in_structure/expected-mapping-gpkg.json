@@ -1,0 +1,302 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "GeometryInStructure.Objects.Site",
+      "sqlName": "site",
+      "kind": "object",
+      "mappedClass": "GeometryInStructure.Objects.Site",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "GeometryInStructure.Objects.Site.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryInStructure.Objects.Site.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometryInStructure.Objects.Location",
+      "sqlName": "location",
+      "kind": "structure",
+      "mappedClass": "GeometryInStructure.Objects.Location",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "GeometryInStructure.Objects.Location.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryInStructure.Objects.Location.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryInStructure.Objects.Location.T_Seq",
+          "sqlName": "T_Seq",
+          "logicalKind": "int64",
+          "source": {
+            "system": "sequence"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryInStructure.Objects.Location.apoint",
+          "sqlName": "apoint",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryInStructure.Objects.Location.point"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "point",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        },
+        {
+          "id": "GeometryInStructure.Objects.Location.aname",
+          "sqlName": "aname",
+          "logicalKind": "string",
+          "source": {
+            "property": {
+              "path": "p:GeometryInStructure.Objects.Location.name"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": 40,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryInStructure.Objects.Location.site_location",
+          "sqlName": "site_location",
+          "logicalKind": "int64",
+          "source": {
+            "system": "parentId"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "location_GeometryInStructure.Objects.Location.site_location",
+          "targetTable": "GeometryInStructure.Objects.Site",
+          "sourceColumns": [
+            "GeometryInStructure.Objects.Location.site_location"
+          ],
+          "targetColumns": [
+            "GeometryInStructure.Objects.Site.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "stableName": "location_GeometryInStructure.Objects.Location.site_location_idx",
+          "columns": [
+            "GeometryInStructure.Objects.Location.site_location"
+          ],
+          "unique": false,
+          "spatial": false
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "GeometryInStructure.Objects.Site",
+      "mainTable": "GeometryInStructure.Objects.Site",
+      "inheritance": {
+        "classId": "GeometryInStructure.Objects.Site",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryInStructure.Objects.Site"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "GeometryInStructure.Objects.Location.point@GeometryInStructure.Objects.Location",
+        "GeometryInStructure.Objects.Location.name@GeometryInStructure.Objects.Location",
+        "GeometryInStructure.Objects.Site.location@GeometryInStructure.Objects.Location"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "geometry",
+      "id": "GeometryInStructure.Objects.Location.point@GeometryInStructure.Objects.Location",
+      "property": "GeometryInStructure.Objects.Location.point",
+      "table": "GeometryInStructure.Objects.Location",
+      "column": "GeometryInStructure.Objects.Location.apoint",
+      "interlisKind": "coord",
+      "storageKind": "point",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "scalar",
+      "id": "GeometryInStructure.Objects.Location.name@GeometryInStructure.Objects.Location",
+      "property": "GeometryInStructure.Objects.Location.name",
+      "path": "p:GeometryInStructure.Objects.Location.name",
+      "table": "GeometryInStructure.Objects.Location",
+      "column": "GeometryInStructure.Objects.Location.aname",
+      "scalarKind": "text"
+    },
+    {
+      "kind": "structure",
+      "id": "GeometryInStructure.Objects.Site.location@GeometryInStructure.Objects.Location",
+      "property": "GeometryInStructure.Objects.Site.location",
+      "structureClass": "GeometryInStructure.Objects.Location",
+      "table": "GeometryInStructure.Objects.Location",
+      "parentTable": "GeometryInStructure.Objects.Site",
+      "ownerProperty": "GeometryInStructure.Objects.Site.location",
+      "parentIdColumn": "GeometryInStructure.Objects.Location.site_location",
+      "parentAttributeColumn": null,
+      "parentTypeColumn": null,
+      "sequenceColumn": "GeometryInStructure.Objects.Location.T_Seq",
+      "ordered": false
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "GeometryInStructure.Objects.Site",
+        "sqlName": "site"
+      },
+      {
+        "iliName": "GeometryInStructure.Objects.Location",
+        "sqlName": "location"
+      }
+    ],
+    "attributeNames": [
+      {
+        "iliName": "GeometryInStructure.Objects.Location.name",
+        "ownerSqlTable": "location",
+        "sqlName": "aname"
+      }
+    ],
+    "inheritance": [
+      {
+        "classIliName": "GeometryInStructure.Objects.Site",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryInStructure.Objects.Site"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

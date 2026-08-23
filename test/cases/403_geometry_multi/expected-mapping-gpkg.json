@@ -1,0 +1,260 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "GeometryMulti.Objects.Geo",
+      "sqlName": "geo",
+      "kind": "object",
+      "mappedClass": "GeometryMulti.Objects.Geo",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "GeometryMulti.Objects.Geo.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryMulti.Objects.Geo.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryMulti.Objects.Geo.points",
+          "sqlName": "points",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryMulti.Objects.Geo.points"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "multiPoint",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometryMulti.Objects.Geo.lineSet",
+      "sqlName": "geo_lineset",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometryMulti.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometryMulti.Objects.Geo.lineSet.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryMulti.Objects.Geo.lineSet.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryMulti.Objects.Geo.lineSet.lineset",
+          "sqlName": "lineset",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryMulti.Objects.Geo.lineSet"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "multiLineString",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_lineset_T_Id",
+          "targetTable": "GeometryMulti.Objects.Geo",
+          "sourceColumns": [
+            "GeometryMulti.Objects.Geo.lineSet.T_Id"
+          ],
+          "targetColumns": [
+            "GeometryMulti.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "GeometryMulti.Objects.Geo",
+      "mainTable": "GeometryMulti.Objects.Geo",
+      "inheritance": {
+        "classId": "GeometryMulti.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryMulti.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "GeometryMulti.Objects.Geo.points@GeometryMulti.Objects.Geo",
+        "GeometryMulti.Objects.Geo.lineSet@GeometryMulti.Objects.Geo.lineSet"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "geometry",
+      "id": "GeometryMulti.Objects.Geo.points@GeometryMulti.Objects.Geo",
+      "property": "GeometryMulti.Objects.Geo.points",
+      "table": "GeometryMulti.Objects.Geo",
+      "column": "GeometryMulti.Objects.Geo.points",
+      "interlisKind": "multiCoord",
+      "storageKind": "multiPoint",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometryMulti.Objects.Geo.lineSet@GeometryMulti.Objects.Geo.lineSet",
+      "property": "GeometryMulti.Objects.Geo.lineSet",
+      "table": "GeometryMulti.Objects.Geo.lineSet",
+      "column": "GeometryMulti.Objects.Geo.lineSet.lineset",
+      "interlisKind": "multiPolyline",
+      "storageKind": "multiLineString",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "GeometryMulti.Objects.Geo",
+        "sqlName": "geo"
+      }
+    ],
+    "attributeNames": [
+    ],
+    "inheritance": [
+      {
+        "classIliName": "GeometryMulti.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryMulti.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

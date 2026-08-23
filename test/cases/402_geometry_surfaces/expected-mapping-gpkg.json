@@ -1,0 +1,530 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "GeometrySurfaces.Objects.Geo",
+      "sqlName": "geo",
+      "kind": "object",
+      "mappedClass": "GeometrySurfaces.Objects.Geo",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "GeometrySurfaces.Objects.Geo.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.surface",
+          "sqlName": "surface",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometrySurfaces.Objects.Geo.surface"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "polygon",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometrySurfaces.Objects.Geo.curvedSurface",
+      "sqlName": "geo_curvedsurface",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometrySurfaces.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometrySurfaces.Objects.Geo.curvedSurface.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.curvedSurface.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.curvedSurface.curvedsurface",
+          "sqlName": "curvedsurface",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometrySurfaces.Objects.Geo.curvedSurface"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "curvePolygon",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_curvedsurface_T_Id",
+          "targetTable": "GeometrySurfaces.Objects.Geo",
+          "sourceColumns": [
+            "GeometrySurfaces.Objects.Geo.curvedSurface.T_Id"
+          ],
+          "targetColumns": [
+            "GeometrySurfaces.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometrySurfaces.Objects.Geo.area",
+      "sqlName": "geo_area",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometrySurfaces.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometrySurfaces.Objects.Geo.area.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.area.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.area.area",
+          "sqlName": "area",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometrySurfaces.Objects.Geo.area"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "polygon",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_area_T_Id",
+          "targetTable": "GeometrySurfaces.Objects.Geo",
+          "sourceColumns": [
+            "GeometrySurfaces.Objects.Geo.area.T_Id"
+          ],
+          "targetColumns": [
+            "GeometrySurfaces.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometrySurfaces.Objects.Geo.multiSurface",
+      "sqlName": "geo_multisurface",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometrySurfaces.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometrySurfaces.Objects.Geo.multiSurface.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.multiSurface.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.multiSurface.multisurface",
+          "sqlName": "multisurface",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometrySurfaces.Objects.Geo.multiSurface"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "multiPolygon",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_multisurface_T_Id",
+          "targetTable": "GeometrySurfaces.Objects.Geo",
+          "sourceColumns": [
+            "GeometrySurfaces.Objects.Geo.multiSurface.T_Id"
+          ],
+          "targetColumns": [
+            "GeometrySurfaces.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometrySurfaces.Objects.Geo.multiArea",
+      "sqlName": "geo_multiarea",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometrySurfaces.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometrySurfaces.Objects.Geo.multiArea.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.multiArea.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometrySurfaces.Objects.Geo.multiArea.multiarea",
+          "sqlName": "multiarea",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometrySurfaces.Objects.Geo.multiArea"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "multiPolygon",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_multiarea_T_Id",
+          "targetTable": "GeometrySurfaces.Objects.Geo",
+          "sourceColumns": [
+            "GeometrySurfaces.Objects.Geo.multiArea.T_Id"
+          ],
+          "targetColumns": [
+            "GeometrySurfaces.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "GeometrySurfaces.Objects.Geo",
+      "mainTable": "GeometrySurfaces.Objects.Geo",
+      "inheritance": {
+        "classId": "GeometrySurfaces.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometrySurfaces.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "GeometrySurfaces.Objects.Geo.surface@GeometrySurfaces.Objects.Geo",
+        "GeometrySurfaces.Objects.Geo.curvedSurface@GeometrySurfaces.Objects.Geo.curvedSurface",
+        "GeometrySurfaces.Objects.Geo.area@GeometrySurfaces.Objects.Geo.area",
+        "GeometrySurfaces.Objects.Geo.multiSurface@GeometrySurfaces.Objects.Geo.multiSurface",
+        "GeometrySurfaces.Objects.Geo.multiArea@GeometrySurfaces.Objects.Geo.multiArea"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "geometry",
+      "id": "GeometrySurfaces.Objects.Geo.surface@GeometrySurfaces.Objects.Geo",
+      "property": "GeometrySurfaces.Objects.Geo.surface",
+      "table": "GeometrySurfaces.Objects.Geo",
+      "column": "GeometrySurfaces.Objects.Geo.surface",
+      "interlisKind": "surface",
+      "storageKind": "polygon",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometrySurfaces.Objects.Geo.curvedSurface@GeometrySurfaces.Objects.Geo.curvedSurface",
+      "property": "GeometrySurfaces.Objects.Geo.curvedSurface",
+      "table": "GeometrySurfaces.Objects.Geo.curvedSurface",
+      "column": "GeometrySurfaces.Objects.Geo.curvedSurface.curvedsurface",
+      "interlisKind": "surface",
+      "storageKind": "curvePolygon",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometrySurfaces.Objects.Geo.area@GeometrySurfaces.Objects.Geo.area",
+      "property": "GeometrySurfaces.Objects.Geo.area",
+      "table": "GeometrySurfaces.Objects.Geo.area",
+      "column": "GeometrySurfaces.Objects.Geo.area.area",
+      "interlisKind": "area",
+      "storageKind": "polygon",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometrySurfaces.Objects.Geo.multiSurface@GeometrySurfaces.Objects.Geo.multiSurface",
+      "property": "GeometrySurfaces.Objects.Geo.multiSurface",
+      "table": "GeometrySurfaces.Objects.Geo.multiSurface",
+      "column": "GeometrySurfaces.Objects.Geo.multiSurface.multisurface",
+      "interlisKind": "multiSurface",
+      "storageKind": "multiPolygon",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometrySurfaces.Objects.Geo.multiArea@GeometrySurfaces.Objects.Geo.multiArea",
+      "property": "GeometrySurfaces.Objects.Geo.multiArea",
+      "table": "GeometrySurfaces.Objects.Geo.multiArea",
+      "column": "GeometrySurfaces.Objects.Geo.multiArea.multiarea",
+      "interlisKind": "multiArea",
+      "storageKind": "multiPolygon",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "GeometrySurfaces.Objects.Geo",
+        "sqlName": "geo"
+      }
+    ],
+    "attributeNames": [
+    ],
+    "inheritance": [
+      {
+        "classIliName": "GeometrySurfaces.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometrySurfaces.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

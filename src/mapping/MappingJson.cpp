@@ -176,6 +176,16 @@ const char* storageGeometryKindName(StorageGeometryKind kind) {
         return "polygon";
     case StorageGeometryKind::MultiPolygon:
         return "multiPolygon";
+    case StorageGeometryKind::CircularString:
+        return "circularString";
+    case StorageGeometryKind::CompoundCurve:
+        return "compoundCurve";
+    case StorageGeometryKind::CurvePolygon:
+        return "curvePolygon";
+    case StorageGeometryKind::MultiCurve:
+        return "multiCurve";
+    case StorageGeometryKind::MultiSurface:
+        return "multiSurface";
     }
     return "point";
 }

@@ -157,6 +157,7 @@ add_library(ili2db-mapping STATIC
     src/mapping/BackendCapabilities.cpp
     src/mapping/ClassTablePlanningPass.cpp
     src/mapping/CollectionPlanningPass.cpp
+    src/mapping/GeometryPlanningPass.cpp
     src/mapping/MappingJson.cpp
     src/mapping/MappingPlanner.cpp
     src/mapping/MappingValidationPass.cpp
@@ -183,6 +184,42 @@ target_include_directories(ili2db-mapping PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src/mapping")
 target_link_libraries(ili2db-mapping PUBLIC ili2db::model)
 ili2db_set_warnings(ili2db-mapping)
+
+# ---------------------------------------------------------------------------
+# ili2db-geometry — local WKB<->IOM codecs (phase 4): lossless curved
+# geometry, no GEOS, no database access. Depends on iox::core for IomObject.
+# ---------------------------------------------------------------------------
+add_library(ili2db-geometry STATIC
+    src/geometry/IomToWkbConverter.cpp
+    src/geometry/WkbToIomDecoder.cpp
+)
+add_library(ili2db::geometry ALIAS ili2db-geometry)
+
+target_include_directories(ili2db-geometry PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+target_link_libraries(ili2db-geometry PUBLIC
+    ili2db::core
+    iox::core
+)
+ili2db_set_warnings(ili2db-geometry)
+
+# ---------------------------------------------------------------------------
+# ili2db-gpkg — GeoPackageBinary codec (phase 4): pure byte codec, no
+# SQLite/database access; the gpkg backend itself follows in phase 8.
+# ---------------------------------------------------------------------------
+add_library(ili2db-gpkg STATIC
+    src/gpkg/GeoPackageGeometryCodec.cpp
+)
+add_library(ili2db::gpkg ALIAS ili2db-gpkg)
+
+target_include_directories(ili2db-gpkg PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+target_link_libraries(ili2db-gpkg PUBLIC ili2db::core)
+ili2db_set_warnings(ili2db-gpkg)
 
 # ---------------------------------------------------------------------------
 # ili2db-cli-common — shared CLI controller (version/doctor in phase 0)

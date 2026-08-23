@@ -39,7 +39,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 FAILURES=0
 COUNT=0
-for model in "${CASES_DIR}"/3*/model.ili; do
+for model in "${CASES_DIR}"/3*/model.ili "${CASES_DIR}"/4*/model.ili; do
     [ -f "${model}" ] || continue
     case_name="$(basename "$(dirname "${model}")")"
     if [ -f "$(dirname "${model}")/expected-error.txt" ]; then

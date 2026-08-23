@@ -47,15 +47,24 @@ MAIN_JAR="$(ls "${ILI2DB_DIST}"/ili2pg-*.jar | head -1)"
 # model.ili, so stage a copy named after the model.
 MODEL_NAME="$(grep -m1 '^MODEL ' "${MODEL}" | awk '{print $2}')"
 STAGE_DIR="$(mktemp -d)"
-cp "${MODEL}" "${STAGE_DIR}/${MODEL_NAME}.ili"
+# Java's ili2c resolves units only fully qualified; stage a converted copy.
+sed 's/\[m\]/[INTERLIS.m]/g' "${MODEL}" > "${STAGE_DIR}/${MODEL_NAME}.ili"
 
+# Model-side EPSG (!!@ epsg=<code>) is a C++ profile convention; Java
+# resolves CRS via its own registry, so pass --defaultSrsCode when the
+# model declares one.
+EPSG="$(grep -m1 'epsg=' "${MODEL}" | sed 's/.*epsg=//; s/[^0-9].*//' || true)"
+SRS_ARGS=""
+if [ -n "${EPSG}" ]; then
+    SRS_ARGS="--defaultSrsCode ${EPSG}"
+fi
 "${JAVA}" -jar "${MAIN_JAR}" \
     --dbhost localhost --dbport "${PORT}" --dbdatabase ili2db_test \
     --dbusr "${DBUSR}" --dbpwd "${DBPWD}" \
     --dbschema "${SCHEMA}" \
     --schemaimport \
     --createBasketCol --createGeomIdx --createFk --createFkIdx \
-    --smart2Inheritance --models "${MODEL_NAME}" \
+    --smart2Inheritance ${SRS_ARGS} --models "${MODEL_NAME}" \
     --modeldir "${STAGE_DIR}" >/dev/null
 rm -rf "${STAGE_DIR}"
 

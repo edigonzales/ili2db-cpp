@@ -1,0 +1,440 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "GeometryLines.Objects.Geo",
+      "sqlName": "geo",
+      "kind": "object",
+      "mappedClass": "GeometryLines.Objects.Geo",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "GeometryLines.Objects.Geo.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.straight",
+          "sqlName": "straight",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryLines.Objects.Geo.straight"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "lineString",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometryLines.Objects.Geo.curved",
+      "sqlName": "geo_curved",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometryLines.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometryLines.Objects.Geo.curved.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.curved.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.curved.curved",
+          "sqlName": "curved",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryLines.Objects.Geo.curved"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "compoundCurve",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_curved_T_Id",
+          "targetTable": "GeometryLines.Objects.Geo",
+          "sourceColumns": [
+            "GeometryLines.Objects.Geo.curved.T_Id"
+          ],
+          "targetColumns": [
+            "GeometryLines.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometryLines.Objects.Geo.multiStraight",
+      "sqlName": "geo_multistraight",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometryLines.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometryLines.Objects.Geo.multiStraight.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.multiStraight.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.multiStraight.multistraight",
+          "sqlName": "multistraight",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryLines.Objects.Geo.multiStraight"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "multiLineString",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_multistraight_T_Id",
+          "targetTable": "GeometryLines.Objects.Geo",
+          "sourceColumns": [
+            "GeometryLines.Objects.Geo.multiStraight.T_Id"
+          ],
+          "targetColumns": [
+            "GeometryLines.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometryLines.Objects.Geo.multiCurved",
+      "sqlName": "geo_multicurved",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometryLines.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometryLines.Objects.Geo.multiCurved.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.multiCurved.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryLines.Objects.Geo.multiCurved.multicurved",
+          "sqlName": "multicurved",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryLines.Objects.Geo.multiCurved"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "multiCurve",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_multicurved_T_Id",
+          "targetTable": "GeometryLines.Objects.Geo",
+          "sourceColumns": [
+            "GeometryLines.Objects.Geo.multiCurved.T_Id"
+          ],
+          "targetColumns": [
+            "GeometryLines.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "GeometryLines.Objects.Geo",
+      "mainTable": "GeometryLines.Objects.Geo",
+      "inheritance": {
+        "classId": "GeometryLines.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryLines.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "GeometryLines.Objects.Geo.straight@GeometryLines.Objects.Geo",
+        "GeometryLines.Objects.Geo.curved@GeometryLines.Objects.Geo.curved",
+        "GeometryLines.Objects.Geo.multiStraight@GeometryLines.Objects.Geo.multiStraight",
+        "GeometryLines.Objects.Geo.multiCurved@GeometryLines.Objects.Geo.multiCurved"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "geometry",
+      "id": "GeometryLines.Objects.Geo.straight@GeometryLines.Objects.Geo",
+      "property": "GeometryLines.Objects.Geo.straight",
+      "table": "GeometryLines.Objects.Geo",
+      "column": "GeometryLines.Objects.Geo.straight",
+      "interlisKind": "polyline",
+      "storageKind": "lineString",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometryLines.Objects.Geo.curved@GeometryLines.Objects.Geo.curved",
+      "property": "GeometryLines.Objects.Geo.curved",
+      "table": "GeometryLines.Objects.Geo.curved",
+      "column": "GeometryLines.Objects.Geo.curved.curved",
+      "interlisKind": "polyline",
+      "storageKind": "compoundCurve",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometryLines.Objects.Geo.multiStraight@GeometryLines.Objects.Geo.multiStraight",
+      "property": "GeometryLines.Objects.Geo.multiStraight",
+      "table": "GeometryLines.Objects.Geo.multiStraight",
+      "column": "GeometryLines.Objects.Geo.multiStraight.multistraight",
+      "interlisKind": "multiPolyline",
+      "storageKind": "multiLineString",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometryLines.Objects.Geo.multiCurved@GeometryLines.Objects.Geo.multiCurved",
+      "property": "GeometryLines.Objects.Geo.multiCurved",
+      "table": "GeometryLines.Objects.Geo.multiCurved",
+      "column": "GeometryLines.Objects.Geo.multiCurved.multicurved",
+      "interlisKind": "multiPolyline",
+      "storageKind": "multiCurve",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "GeometryLines.Objects.Geo",
+        "sqlName": "geo"
+      }
+    ],
+    "attributeNames": [
+    ],
+    "inheritance": [
+      {
+        "classIliName": "GeometryLines.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryLines.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

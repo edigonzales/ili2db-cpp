@@ -91,10 +91,42 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-23, **Phasen 0–3 abgeschlossen** (Repository, Build,
+Stand: 2026-08-23, **Phasen 0–4 abgeschlossen** (Repository, Build,
 Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für
-flache Klassen, vollständiger Mapping-Kern des smart2-v1-Profils).
-Phasenplan: `06-implementation-phases.md`.
+flache Klassen, vollständiger Mapping-Kern des smart2-v1-Profils,
+Geometrie und CRS im Mapping-Core). Phasenplan:
+`06-implementation-phases.md`.
+
+### Phase 4 – Geometrie und CRS im Mapping-Core
+
+Umgesetzt (Profile-Entscheide:
+`docs/decisions/ADR-0002-geometry-crs-profile.md`):
+
+- `GeometryMapping`/`GeometryColumnSpec` mit SQL/MM-Storage-Kinds
+  (Point…MultiSurface); Coord/MultiCoord, Polyline/MultiPolyline,
+  Surface/Area/MultiSurface/MultiArea, 2D/3D; Entscheidung
+  linear/curved anhand der erlaubten Line-Forms (`hasArcs`) —
+  **kein Stroking**, `PreserveCurves` ist Default.
+- **EPSG-Bindung**: `!!@ epsg=<code>`-Konvention (Koordinatendomäne/
+  Klasse/Modell), `--default-crs EPSG:<code>` (CLI-Option), sonst fail
+  closed.
+- **Secondary Geometry Tables** für GeoPackage (eine Geometriespalte pro
+  Feature-Tabelle, `T_Id` = PK+FK 1:1); PostgreSQL mit mehreren
+  Geometriespalten pro Tabelle.
+- **Lokale WKB-Codecs** (`ili2db::geometry`, kein GEOS, keine DB):
+  `IomToWkbConverter` (verlustfrei curved: CircularString/CompoundCurve/
+  CurvePolygon/MultiCurve/MultiSurface, ISO/SQL-MM-Z-Codes) und
+  `WkbToIomDecoder` (linear+curved, 2D/3D, NDR/XDR, ISO/EWKB) —
+  Kreisbogen-Roundtrip byte-identisch, Arc-Kontrollpunkt bleibt exakt
+  erhalten; iox-gestrokte WKB wird interop-fähig dekodiert.
+- **`ili2db::gpkg::GeoPackageGeometryCodec`**: reiner GeoPackageBinary-
+  Bytecodec (Header, Flags, SRID, Envelope XY/XYZ/XYM/XYZM, strikte
+  Validierung), ohne SQLite.
+- Tests: WKB-Golden-Vektoren, verlustfreier Arc-Roundtrip (2D/3D,
+  Polygon mit Loch), malformed Blobs, GPKG-Blob-Goldens,
+  Mapping-Geometrie-Unit-Tests; Korpus 4xx (6 positive + 1 negativ);
+  **Oracle-Differentialtest jetzt 30/30 grün** (Java läuft mit
+  `--defaultSrsCode` aus der epsg-Konvention).
 
 ### Phase 3 – Vollständiger Mapping-Kern des smart2-v1-Profils
 

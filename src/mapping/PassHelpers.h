@@ -30,6 +30,14 @@ void planScalarColumn(PlannerState& state, TableMapping& table,
                       const model::PropertyInfo& property,
                       std::vector<PropertyMappingId>& out);
 
+/// Plans a geometry property (phase 4): geometry column in the table, or a
+/// secondary geometry table when the backend cannot hold several geometry
+/// columns per table.
+void planGeometryProperty(PlannerState& state, TableMapping& table,
+                          const model::ClassInfo& owner,
+                          const model::PropertyInfo& property,
+                          std::vector<PropertyMappingId>& out);
+
 /// Logical column kind of a resolved scalar type (shared with collection
 /// value columns).
 LogicalColumnKind logicalColumnKindOf(const model::ScalarTypeInfo& scalar);

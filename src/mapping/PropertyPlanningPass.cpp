@@ -210,10 +210,14 @@ void PropertyPlanningPass::run(PlannerState& state) {
                            &property.type.value) != nullptr) {
                 planReferenceProperty(state, *table, plan.info, property,
                                       properties);
+            } else if (std::get_if<model::GeometryInfo>(
+                           &property.type.value) != nullptr) {
+                planGeometryProperty(state, *table, plan.info, property,
+                                     properties);
             } else {
                 throwUnsupported(plan.info, &property,
-                                 "a geometry attribute",
-                                 "planned for phase 4");
+                                 "an unsupported property type",
+                                 "not supported by the profile");
             }
         }
 

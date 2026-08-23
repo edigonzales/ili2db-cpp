@@ -197,3 +197,37 @@ if(ILI2DB_BUILD_CLI)
         )
     endif()
 endif()
+
+# Phase 4: local geometry codecs and geometry mapping.
+add_executable(ili2db_wkb_golden_test unit/wkb_golden_test.cpp)
+target_link_libraries(ili2db_wkb_golden_test PRIVATE ili2db::geometry)
+target_include_directories(ili2db_wkb_golden_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_wkb_golden_test)
+add_test(NAME ili2db_wkb_golden COMMAND ili2db_wkb_golden_test)
+set_tests_properties(ili2db_wkb_golden PROPERTIES LABELS "unit")
+
+add_executable(ili2db_wkb_roundtrip_test unit/wkb_roundtrip_test.cpp)
+target_link_libraries(ili2db_wkb_roundtrip_test PRIVATE
+    ili2db::geometry iox::geometry)
+target_include_directories(ili2db_wkb_roundtrip_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_wkb_roundtrip_test)
+add_test(NAME ili2db_wkb_roundtrip COMMAND ili2db_wkb_roundtrip_test)
+set_tests_properties(ili2db_wkb_roundtrip PROPERTIES LABELS "unit")
+
+add_executable(ili2db_gpkg_codec_test unit/gpkg_codec_test.cpp)
+target_link_libraries(ili2db_gpkg_codec_test PRIVATE ili2db::gpkg)
+target_include_directories(ili2db_gpkg_codec_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_gpkg_codec_test)
+add_test(NAME ili2db_gpkg_codec COMMAND ili2db_gpkg_codec_test)
+set_tests_properties(ili2db_gpkg_codec PROPERTIES LABELS "unit")
+
+add_executable(ili2db_mapping_geometry_test unit/mapping_geometry_test.cpp)
+target_link_libraries(ili2db_mapping_geometry_test PRIVATE ili2db::mapping)
+target_include_directories(ili2db_mapping_geometry_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_mapping_geometry_test)
+add_test(NAME ili2db_mapping_geometry COMMAND ili2db_mapping_geometry_test)
+set_tests_properties(ili2db_mapping_geometry PROPERTIES LABELS "unit")

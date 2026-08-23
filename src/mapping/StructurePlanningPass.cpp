@@ -183,10 +183,15 @@ void planStructureTable(PlannerState& state, TableMapping& parentTable,
                            &member.type.value) != nullptr) {
                 planReferenceProperty(state, *structureTable, structureInfo,
                                       member, out);
+            } else if (std::get_if<model::GeometryInfo>(
+                           &member.type.value) != nullptr) {
+                planGeometryProperty(state, *structureTable, structureInfo,
+                                     member, out);
             } else {
                 throwUnsupported(structureInfo, &member,
-                                 "a geometry attribute inside a structure",
-                                 "planned for phase 4");
+                                 "an unsupported attribute type inside a "
+                                 "structure",
+                                 "not supported by the profile");
             }
         }
     }

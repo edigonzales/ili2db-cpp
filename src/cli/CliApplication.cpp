@@ -12,7 +12,9 @@
 #include "ilic/ModelCompilation.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <optional>
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -246,7 +248,8 @@ int runInspectModel(const std::vector<std::string>& modelFiles,
 
 int runInspectMapping(const std::vector<std::string>& modelFiles,
                       const std::string& format,
-                      const std::string& backend) {
+                      const std::string& backend,
+                      const std::optional<std::string>& defaultCrs) {
     if (format != "canonical-json") {
         std::fprintf(stderr,
                      "error: unsupported format '%s' (only "
@@ -289,8 +292,31 @@ int runInspectMapping(const std::vector<std::string>& modelFiles,
         const ili2db::mapping::BackendCapabilities capabilities =
             backend == "gpkg" ? ili2db::mapping::geoPackageCapabilities()
                               : ili2db::mapping::postgresCapabilities();
-        ili2db::mapping::MappingPlanner planner(
-            view, ili2db::mapping::MappingOptions{}, capabilities);
+        ili2db::mapping::MappingOptions options;
+        if (defaultCrs.has_value()) {
+            const std::string& crs = *defaultCrs;
+            const std::size_t colon = crs.find(':');
+            if (colon == std::string::npos) {
+                std::fprintf(stderr,
+                             "error: --default-crs expects "
+                             "AUTHORITY:code (e.g. EPSG:21781), got '%s'\n",
+                             crs.c_str());
+                return 2;
+            }
+            ili2db::mapping::CrsBinding binding;
+            binding.authority = crs.substr(0, colon);
+            binding.code = std::atoi(crs.substr(colon + 1).c_str());
+            if (binding.code <= 0) {
+                std::fprintf(stderr,
+                             "error: --default-crs expects a positive "
+                             "code, got '%s'\n",
+                             crs.c_str());
+                return 2;
+            }
+            options.defaultCrs = binding;
+        }
+        ili2db::mapping::MappingPlanner planner(view, options,
+                                                capabilities);
         const ili2db::mapping::RelationalModel model = planner.plan();
         const std::string json = model.canonicalJson();
         std::fwrite(json.data(), 1, json.size(), stdout);
@@ -360,6 +386,7 @@ int CliApplication::run(int argc, char** argv) {
         std::vector<std::string> models;
         std::string format = "canonical-json";
         std::string backend = "postgres";
+        std::optional<std::string> defaultCrs;
         for (int i = 2; i < argc; ++i) {
             const std::string_view option = argv[i];
             if (option == "--model" && i + 1 < argc) {
@@ -374,6 +401,10 @@ int CliApplication::run(int argc, char** argv) {
                 backend = argv[++i];
             } else if (option.rfind("--backend=", 0) == 0) {
                 backend = std::string(option.substr(10));
+            } else if (option == "--default-crs" && i + 1 < argc) {
+                defaultCrs = std::string(argv[++i]);
+            } else if (option.rfind("--default-crs=", 0) == 0) {
+                defaultCrs = std::string(option.substr(14));
             } else {
                 std::fprintf(stderr, "%s: unknown option '%s'\n",
                              program.c_str(), argv[i]);
@@ -382,7 +413,7 @@ int CliApplication::run(int argc, char** argv) {
                 return kExitUnknownCommand;
             }
         }
-        return runInspectMapping(models, format, backend);
+        return runInspectMapping(models, format, backend, defaultCrs);
     }
 
     std::fprintf(stderr, "%s: unknown command '%s'\n", program.c_str(),

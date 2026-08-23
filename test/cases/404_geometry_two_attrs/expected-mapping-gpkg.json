@@ -1,0 +1,260 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "gpkg",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": false,
+    "supportsNativeUuid": false,
+    "supportsArrays": false,
+    "supportsJson": false,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": true
+  },
+  "tables": [
+    {
+      "id": "GeometryTwoAttrs.Objects.Geo",
+      "sqlName": "geo",
+      "kind": "object",
+      "mappedClass": "GeometryTwoAttrs.Objects.Geo",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "GeometryTwoAttrs.Objects.Geo.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryTwoAttrs.Objects.Geo.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryTwoAttrs.Objects.Geo.aposition",
+          "sqlName": "aposition",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryTwoAttrs.Objects.Geo.position"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "point",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    },
+    {
+      "id": "GeometryTwoAttrs.Objects.Geo.refPoint",
+      "sqlName": "geo_refpoint",
+      "kind": "secondaryGeometry",
+      "mappedClass": null,
+      "mainTable": "GeometryTwoAttrs.Objects.Geo",
+      "columns": [
+        {
+          "id": "GeometryTwoAttrs.Objects.Geo.refPoint.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryTwoAttrs.Objects.Geo.refPoint.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryTwoAttrs.Objects.Geo.refPoint.refpoint",
+          "sqlName": "refpoint",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryTwoAttrs.Objects.Geo.refPoint"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "point",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+        {
+          "stableName": "geo_refpoint_T_Id",
+          "targetTable": "GeometryTwoAttrs.Objects.Geo",
+          "sourceColumns": [
+            "GeometryTwoAttrs.Objects.Geo.refPoint.T_Id"
+          ],
+          "targetColumns": [
+            "GeometryTwoAttrs.Objects.Geo.T_Id"
+          ]
+        }
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "GeometryTwoAttrs.Objects.Geo",
+      "mainTable": "GeometryTwoAttrs.Objects.Geo",
+      "inheritance": {
+        "classId": "GeometryTwoAttrs.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryTwoAttrs.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "GeometryTwoAttrs.Objects.Geo.position@GeometryTwoAttrs.Objects.Geo",
+        "GeometryTwoAttrs.Objects.Geo.refPoint@GeometryTwoAttrs.Objects.Geo.refPoint"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "geometry",
+      "id": "GeometryTwoAttrs.Objects.Geo.position@GeometryTwoAttrs.Objects.Geo",
+      "property": "GeometryTwoAttrs.Objects.Geo.position",
+      "table": "GeometryTwoAttrs.Objects.Geo",
+      "column": "GeometryTwoAttrs.Objects.Geo.aposition",
+      "interlisKind": "coord",
+      "storageKind": "point",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometryTwoAttrs.Objects.Geo.refPoint@GeometryTwoAttrs.Objects.Geo.refPoint",
+      "property": "GeometryTwoAttrs.Objects.Geo.refPoint",
+      "table": "GeometryTwoAttrs.Objects.Geo.refPoint",
+      "column": "GeometryTwoAttrs.Objects.Geo.refPoint.refpoint",
+      "interlisKind": "coord",
+      "storageKind": "point",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "GeometryTwoAttrs.Objects.Geo",
+        "sqlName": "geo"
+      }
+    ],
+    "attributeNames": [
+    ],
+    "inheritance": [
+      {
+        "classIliName": "GeometryTwoAttrs.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryTwoAttrs.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

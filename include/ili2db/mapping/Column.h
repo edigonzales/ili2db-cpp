@@ -73,15 +73,21 @@ struct DecimalSpec final {
     std::uint32_t scale;
 };
 
-/// Storage-side geometry kinds (08-class-and-api-specification.md §C.12);
-/// used from phase 4 on, the type model already exists.
+/// Storage-side geometry kinds (08-class-and-api-specification.md §C.12,
+/// extended with the SQL/MM curved types required for lossless arc storage,
+/// 03-object-relational-mapping.md §13.1).
 enum class StorageGeometryKind {
     Point,
     MultiPoint,
     LineString,
     MultiLineString,
     Polygon,
-    MultiPolygon
+    MultiPolygon,
+    CircularString,
+    CompoundCurve,
+    CurvePolygon,
+    MultiCurve,
+    MultiSurface
 };
 
 struct GeometryColumnSpec final {

@@ -1,0 +1,211 @@
+{
+  "format": "ili2db-inspect-mapping",
+  "formatVersion": 1,
+  "profile": "ili2db-smart2-v1",
+  "backend": {
+    "backendId": "postgres",
+    "maxIdentifierLength": 63,
+    "supportsMultipleGeometryColumns": true,
+    "supportsNativeUuid": true,
+    "supportsArrays": true,
+    "supportsJson": true,
+    "supportsCurvedGeometry": true,
+    "curvedGeometryRequiresExtensionRegistration": false
+  },
+  "tables": [
+    {
+      "id": "GeometryCoord.Objects.Geo",
+      "sqlName": "geo",
+      "kind": "object",
+      "mappedClass": "GeometryCoord.Objects.Geo",
+      "mainTable": null,
+      "columns": [
+        {
+          "id": "GeometryCoord.Objects.Geo.T_Id",
+          "sqlName": "T_Id",
+          "logicalKind": "int64",
+          "source": {
+            "system": "internalId"
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryCoord.Objects.Geo.T_basket",
+          "sqlName": "T_basket",
+          "logicalKind": "int64",
+          "source": {
+            "system": "basketId"
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
+          "id": "GeometryCoord.Objects.Geo.apoint",
+          "sqlName": "apoint",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryCoord.Objects.Geo.point"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "point",
+            "dimension": 2,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        },
+        {
+          "id": "GeometryCoord.Objects.Geo.point3",
+          "sqlName": "point3",
+          "logicalKind": "geometry",
+          "source": {
+            "geometry": {
+              "property": "GeometryCoord.Objects.Geo.point3"
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": {
+            "storageKind": "point",
+            "dimension": 3,
+            "crs": {
+              "authority": "EPSG",
+              "code": 21781,
+              "genericDomain": null
+            }
+          }
+        }
+      ],
+      "foreignKeys": [
+      ],
+      "indexes": [
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "classId": "GeometryCoord.Objects.Geo",
+      "mainTable": "GeometryCoord.Objects.Geo",
+      "inheritance": {
+        "classId": "GeometryCoord.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryCoord.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      },
+      "oid": null,
+      "properties": [
+        "GeometryCoord.Objects.Geo.point@GeometryCoord.Objects.Geo",
+        "GeometryCoord.Objects.Geo.point3@GeometryCoord.Objects.Geo"
+      ],
+      "topLevelTransferable": true
+    }
+  ],
+  "properties": [
+    {
+      "kind": "geometry",
+      "id": "GeometryCoord.Objects.Geo.point@GeometryCoord.Objects.Geo",
+      "property": "GeometryCoord.Objects.Geo.point",
+      "table": "GeometryCoord.Objects.Geo",
+      "column": "GeometryCoord.Objects.Geo.apoint",
+      "interlisKind": "coord",
+      "storageKind": "point",
+      "dimension": 2,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    },
+    {
+      "kind": "geometry",
+      "id": "GeometryCoord.Objects.Geo.point3@GeometryCoord.Objects.Geo",
+      "property": "GeometryCoord.Objects.Geo.point3",
+      "table": "GeometryCoord.Objects.Geo",
+      "column": "GeometryCoord.Objects.Geo.point3",
+      "interlisKind": "coord",
+      "storageKind": "point",
+      "dimension": 3,
+      "crs": {
+        "authority": "EPSG",
+        "code": 21781,
+        "genericDomain": null
+      },
+      "arcStorage": "preserveCurves",
+      "arcTolerance": null
+    }
+  ],
+  "metadataPlan": {
+    "profile": "ili2db-smart2-v1",
+    "settings": [
+      [
+        "arcStorage",
+        "PreserveCurves"
+      ],
+      [
+        "createForeignKeyIndexes",
+        "true"
+      ],
+      [
+        "createForeignKeys",
+        "true"
+      ],
+      [
+        "inheritance",
+        "Smart2V1"
+      ],
+      [
+        "persistBasket",
+        "true"
+      ],
+      [
+        "persistDataset",
+        "true"
+      ],
+      [
+        "persistTransferIds",
+        "true"
+      ]
+    ],
+    "classNames": [
+      {
+        "iliName": "GeometryCoord.Objects.Geo",
+        "sqlName": "geo"
+      }
+    ],
+    "attributeNames": [
+    ],
+    "inheritance": [
+      {
+        "classIliName": "GeometryCoord.Objects.Geo",
+        "strategy": "newAndSubclass",
+        "baseClass": null,
+        "tableChain": [
+          "GeometryCoord.Objects.Geo"
+        ],
+        "discriminatorValue": null
+      }
+    ]
+  }
+}

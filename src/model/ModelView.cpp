@@ -861,6 +861,68 @@ struct ModelView::Impl {
         return nullptr;
     }
 
+    /// EPSG code from a "epsg" meta attribute (!!@ epsg=<code>) on the
+    /// element or its containing model; 0 when absent/invalid.
+    int epsgOf(const MetaElement* element) const {
+        for (const auto* attribute : element->MetaAttribute) {
+            if (attribute != nullptr && attribute->Name == "epsg") {
+                try {
+                    const int code = std::stoi(attribute->Value);
+                    return code > 0 ? code : 0;
+                } catch (const std::exception&) {
+                    return 0;
+                }
+            }
+        }
+        const Model* model = containingModel(element);
+        if (model != nullptr) {
+            for (const auto* attribute : model->MetaAttribute) {
+                if (attribute != nullptr && attribute->Name == "epsg") {
+                    try {
+                        const int code = std::stoi(attribute->Value);
+                        return code > 0 ? code : 0;
+                    } catch (const std::exception&) {
+                        return 0;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    /// EPSG fallback through the owning class of a property (inline
+    /// coordinate types carry no package context of their own).
+    int epsgOfOwner(const PropertyRef& property) const {
+        const auto classEntry = classFqn.find(property.owner);
+        if (classEntry == classFqn.end()) {
+            return 0;
+        }
+        for (const auto* attribute : property.owner->MetaAttribute) {
+            if (attribute != nullptr && attribute->Name == "epsg") {
+                try {
+                    const int code = std::stoi(attribute->Value);
+                    return code > 0 ? code : 0;
+                } catch (const std::exception&) {
+                    return 0;
+                }
+            }
+        }
+        const Model* model = containingModel(property.owner);
+        if (model != nullptr) {
+            for (const auto* attribute : model->MetaAttribute) {
+                if (attribute != nullptr && attribute->Name == "epsg") {
+                    try {
+                        const int code = std::stoi(attribute->Value);
+                        return code > 0 ? code : 0;
+                    } catch (const std::exception&) {
+                        return 0;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
     // -- info builders -----------------------------------------------------
     ClassInfo buildClassInfo(const Class& klass) const {
         ClassInfo info;
@@ -1160,8 +1222,17 @@ std::optional<CrsInfo> ModelView::crs(
         return std::nullopt;
     }
     CrsInfo info;
-    // EPSG binding is resolved by the mapping layer (phase 4); the model
-    // layer reports the coordinate domain identity it can determine.
+    // EPSG binding from the "epsg" meta attribute convention
+    // (!!@ epsg=<code>) on the coordinate domain, the owning class or the
+    // containing model; the mapping layer applies its default-crs option
+    // as fallback.
+    info.code = impl_->epsgOf(coord);
+    if (info.code == 0) {
+        info.code = impl_->epsgOfOwner(property);
+    }
+    if (info.code > 0) {
+        info.authority = "EPSG";
+    }
     if (coord->GenericDef != nullptr) {
         const auto domainId =
             impl_->domainIdOf(coord, propertyId.value);
