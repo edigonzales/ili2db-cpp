@@ -7,6 +7,7 @@
 // structures resolve/defer like top-level references.
 
 #include "ili2db/transfer/DeferredReferenceQueue.h"
+#include "ili2db/transfer/GeometryBridge.h"
 #include "ili2db/transfer/IdentityMap.h"
 #include "ili2db/transfer/ImportTypes.h"
 #include "ili2db/transfer/ValueCodec.h"
@@ -28,7 +29,8 @@ public:
                         const ValueCodec& codec,
                         IdGenerator& idGenerator,
                         const IdentityMap& identities,
-                        DeferredReferenceQueue& deferred);
+                        DeferredReferenceQueue& deferred,
+                        GeometryBridge& geometryBridge);
 
     /// Encodes every instance of the structure attribute `mapping` of
     /// `owner` plus all nested structures/collections recursively. Rows
@@ -53,6 +55,7 @@ private:
     IdGenerator& idGenerator_;
     const IdentityMap& identities_;
     DeferredReferenceQueue& deferred_;
+    GeometryBridge& geometryBridge_;
 };
 
 } // namespace transfer

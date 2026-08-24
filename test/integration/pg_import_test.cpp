@@ -8,6 +8,7 @@
 
 #include "ili2db/core/Error.h"
 #include "ili2db/db/DbValue.h"
+#include "ili2db/geometry/Wkb.h"
 #include "ili2db/mapping/MappingCatalog.h"
 #include "ili2db/mapping/MappingPlanner.h"
 #include "ili2db/model/ModelView.h"
@@ -48,6 +49,11 @@ INTERLIS 2.4;
 
 MODEL FlatImp (en)
   AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  DOMAIN
+    Coord2 = COORD
+      2460000.000 .. 2870000.000 [m],
+      1045000.000 .. 1310000.000 [m];
 
   TOPIC Objects =
     CLASS Sample =
@@ -91,6 +97,12 @@ MODEL FlatImp (en)
       from -- {0..1} Holder;
       to -- {0..1} C1;
     END Lw;
+
+    CLASS Geo =
+      point : Coord2;
+      line : POLYLINE WITH (STRAIGHTS) VERTEX Coord2;
+      arcLine : POLYLINE WITH (STRAIGHTS, ARCS) VERTEX Coord2;
+    END Geo;
   END Objects;
 
   TOPIC Identified =
@@ -116,7 +128,7 @@ END FlatImp.
 )ili";
 
 const char* kXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
-<ili:transfer xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS">
+<ili:transfer xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS" xmlns:geom="http://www.interlis.ch/geometry/1.0">
 <ili:headersection sender="ili2db-cpp-test" version="2.4">
 <ili:models>
 <ili:model xmlns="http://www.interlis.ch/models/FlatImp">FlatImp</ili:model>
@@ -144,6 +156,11 @@ const char* kXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
 <Emb ili:ref="h1"><weight>04.0</weight></Emb>
 <Lw ili:ref="h1"/>
 </C1>
+<Geo ili:tid="g1">
+<point><geom:coord><geom:c1>2600000.0</geom:c1><geom:c2>1200000.0</geom:c2></geom:coord></point>
+<line><geom:polyline><geom:coord><geom:c1>2600000.0</geom:c1><geom:c2>1200000.0</geom:c2></geom:coord><geom:coord><geom:c1>2600100.0</geom:c1><geom:c2>1200100.0</geom:c2></geom:coord></geom:polyline></line>
+<arcLine><geom:polyline><geom:coord><geom:c1>2600000.0</geom:c1><geom:c2>1200000.0</geom:c2></geom:coord><geom:arc><geom:a1>2600050.0</geom:a1><geom:a2>1200000.0</geom:a2><geom:c1>2600100.0</geom:c1><geom:c2>1200100.0</geom:c2></geom:arc><geom:coord><geom:c1>2600200.0</geom:c1><geom:c2>1200100.0</geom:c2></geom:coord></geom:polyline></arcLine>
+</Geo>
 </Objects>
 <Identified xmlns="http://www.interlis.ch/models/FlatImp" ili:bid="b1">
 <Ident ili:tid="550E8400-E29B-41D4-A716-446655440000"><name>ident-a</name></Ident>
@@ -245,6 +262,7 @@ int main() {
     }
     const ili2db::model::ModelView view(compilation.models());
     MappingOptions options;
+    options.defaultCrs = ili2db::mapping::CrsBinding{"EPSG", 21781, {}};
     MappingPlanner planner(view, options,
                            ili2db::mapping::postgresCapabilities());
     const MappingCatalog catalog =
@@ -311,7 +329,7 @@ int main() {
         runImport(reader, session);
 
         TEST_CHECK(context, session.state() == ImportState::Finished);
-        TEST_CHECK_EQ(context, session.report().objects, 10U);
+        TEST_CHECK_EQ(context, session.report().objects, 11U);
         TEST_CHECK_EQ(context, session.report().baskets, 3U);
         // The forward reference r1 -> t2 is resolved at transfer end.
         TEST_CHECK(context, session.report().deferredReferences >= 1U);
@@ -464,6 +482,70 @@ int main() {
                                       " h ON c.afrom = h.t_id "
                                       "WHERE h.aname = 'holder-a'"),
                       static_cast<std::int64_t>(1));
+
+        // Geometry: ST_AsEWKB roundtrip through the local decoder; the
+        // arc control point must survive losslessly (03 §13.2).
+        {
+            auto cursor = connection.query(
+                "SELECT ST_AsEWKB(arcLine) FROM " + qualified("geo"),
+                {});
+            TEST_CHECK(context, cursor->next());
+            const ili2db::db::DbValue value = cursor->value(0);
+            const auto* bytes =
+                std::get_if<ili2db::Bytes>(&value);
+            TEST_CHECK(context, bytes != nullptr);
+            if (bytes != nullptr) {
+                const ili2db::geometry::WkbToIomDecoder decoder;
+                const iox::IomObject polyline = decoder.decode(*bytes);
+                TEST_CHECK_EQ(context, polyline.tag().interlisName(),
+                              std::string("POLYLINE"));
+                const auto sequence =
+                    polyline.object("sequence", 0);
+                TEST_CHECK(context, sequence.has_value());
+                if (sequence.has_value()) {
+                    // Segment 1 of 2 is the ARC with the original
+                    // control point.
+                    const auto arc = sequence->object("segment", 1);
+                    TEST_CHECK(context, arc.has_value());
+                    if (arc.has_value()) {
+                        TEST_CHECK_EQ(context,
+                                      std::string(
+                                          arc->primitive("A1")
+                                              .value_or("")),
+                                      std::string("2600050"));
+                        TEST_CHECK_EQ(context,
+                                      std::string(
+                                          arc->primitive("A2")
+                                              .value_or("")),
+                                      std::string("1200000"));
+                    }
+                }
+            }
+        }
+
+        // Geometry metadata: the arc line column is a COMPOUNDCURVE
+        // with the mapped SRID.
+        {
+            auto cursor = connection.query(
+                "SELECT type, srid FROM geometry_columns WHERE "
+                "f_table_schema = $1 AND f_table_name = 'geo' "
+                "AND f_geometry_column = 'arcline'",
+                {ili2db::db::DbValue{schema}});
+            TEST_CHECK(context, cursor->next());
+            const std::string type =
+                std::get<std::string>(cursor->value(0));
+            std::int64_t srid = -1;
+            const ili2db::db::DbValue sridValue = cursor->value(1);
+            if (const auto* value =
+                    std::get_if<std::int64_t>(&sridValue)) {
+                srid = *value;
+            } else if (const auto* value =
+                           std::get_if<std::int32_t>(&sridValue)) {
+                srid = *value;
+            }
+            TEST_CHECK_EQ(context, type, std::string("COMPOUNDCURVE"));
+            TEST_CHECK_EQ(context, srid, static_cast<std::int64_t>(21781));
+        }
     }
 
     // 3. Duplicate TID fails mid-transfer: everything (including the

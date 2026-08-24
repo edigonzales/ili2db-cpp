@@ -14,6 +14,7 @@
 #include "iox/IomObject.h"
 
 #include <optional>
+#include <set>
 #include <string>
 #include <string_view>
 #include <variant>
@@ -124,6 +125,21 @@ inline const mapping::ReferenceMapping* findReferenceMappingByOrderColumn(
     return nullptr;
 }
 
+inline const mapping::GeometryMapping* findGeometryMapping(
+    const mapping::MappingCatalog& catalog, mapping::TableId table,
+    mapping::ColumnId column) {
+    for (const mapping::PropertyMapping& candidate :
+         catalog.relationalModel().properties()) {
+        const auto* geometry =
+            std::get_if<mapping::GeometryMapping>(&candidate);
+        if (geometry != nullptr && geometry->table == table &&
+            geometry->column == column) {
+            return geometry;
+        }
+    }
+    return nullptr;
+}
+
 /// Resolves an internal reference object against the identity map; when
 /// the target is unknown a DeferredReference is queued and NULL bound
 /// (patched later, 04 §13.2). External references store the TID text.
@@ -182,6 +198,23 @@ inline iox::IomObject buildInstance(const iox::IomObject& owner,
             transferError("structure member is not an object", owner);
         }
         const std::string memberName = member->tag().interlisName();
+        // Canonical geometry helper objects stay opaque (they are IOM
+        // implementation values, not model members).
+        {
+            std::string upper(memberName);
+            for (char& character : upper) {
+                if (character >= 'a' && character <= 'z') {
+                    character = static_cast<char>(character - 'a' + 'A');
+                }
+            }
+            static const std::set<std::string> geometryTags = {
+                "COORD", "ARC", "POLYLINE", "MULTICOORD", "MULTIPOLYLINE",
+                "SURFACE", "AREA", "MULTISURFACE", "MULTIAREA"};
+            if (geometryTags.count(upper) != 0) {
+                instance.appendObject(iox::IomName(memberName), *member);
+                continue;
+            }
+        }
         if (member->isReference()) {
             // A reference member is either a genuine reference attribute
             // (structure member of type REFERENCE) or the first member of

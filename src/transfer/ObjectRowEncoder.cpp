@@ -211,10 +211,36 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                         column.id, identity.sqlId, context, identities_,
                         deferred_, object);
                 }
-            } else if (std::holds_alternative<
-                           mapping::GeometryColumnSource>(source)) {
-                unsupported(object, "geometry columns",
-                            "phase-6 sub-step 6i");
+            } else if (const auto* geometrySource =
+                           std::get_if<mapping::GeometryColumnSource>(
+                               &source)) {
+                const mapping::GeometryMapping* geometry =
+                    rowenc::findGeometryMapping(catalog_, tableId,
+                                                column.id);
+                if (geometry == nullptr) {
+                    transferError("geometry column without geometry "
+                                  "mapping",
+                                  object);
+                }
+                const std::string name =
+                    propertyShortName(geometry->property.value);
+                if (object.valueCount(name) > 1) {
+                    transferError("multi-valued value on geometry "
+                                  "property '" + name + "'",
+                                  object);
+                }
+                if (object.valueCount(name) == 1) {
+                    const auto geometryObject = object.object(name, 0);
+                    if (!geometryObject.has_value()) {
+                        transferError("geometry value is not an object",
+                                      object);
+                    }
+                    const GeometryValue converted =
+                        geometryBridge_.toDatabaseGeometry(
+                            *geometryObject, *geometry);
+                    value = db::DbValue{db::GeometryDbValue{
+                        converted.wkb, converted.srid}};
+                }
             }
 
             mutation.values.emplace_back(column.id, std::move(value));
@@ -225,7 +251,8 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
     // Structures and collections of this object: parent links live in the
     // tables of the class's chain; nested instances recurse from there.
     const StructureRowEncoder structures(catalog_, codec_, idGenerator_,
-                                         identities_, deferred_);
+                                         identities_, deferred_,
+                                         geometryBridge_);
     const CollectionRowEncoder collections(catalog_, codec_, idGenerator_,
                                            identities_, deferred_);
 

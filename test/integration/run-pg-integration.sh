@@ -129,6 +129,72 @@ else
     echo "unreachable port rejected with clear error"
 fi
 
+# 6. Streaming: a larger transfer (20000 objects) imports via the chunked
+#    CLI feed; the identity map is the only O(n) structure (controlled
+#    memory growth, 04 §11/§27; no strict RSS assertion on the host).
+echo "== ili2pg import streaming (20000 objects) =="
+STREAM_SCHEMA="ili2db_stream_${PORT}"
+docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+    psql -U ili2db -d ili2db_test -q \
+    -c "DROP SCHEMA IF EXISTS ${STREAM_SCHEMA} CASCADE" >/dev/null 2>&1
+"${ILI2PG_BINARY}" create-schema \
+    --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+    --dbhost localhost --dbport "${PORT}" \
+    --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+    --dbschema "${STREAM_SCHEMA}" >/dev/null 2>&1
+python3 - "${REPO_DIR}/test/cases/200_flat_scalars/data.xtf" /tmp/ili2db_stream.xtf <<'PYEOF'
+import sys
+
+head, tail = [], []
+with open(sys.argv[1], encoding="utf-8") as handle:
+    lines = handle.read().splitlines()
+marker = None
+closer = None
+for i, line in enumerate(lines):
+    if "BID=" in line:
+        marker = i
+    if line.startswith("</FlatScalars.Objects>"):
+        closer = i
+head = lines[: marker + 1]
+tail = lines[closer:]
+with open(sys.argv[2], "w", encoding="utf-8") as out:
+    out.write("\n".join(head) + "\n")
+    for i in range(20000):
+        out.write(
+            '<FlatScalars.Objects.Sample TID="s%06d">'
+            "<boolAttr>true</boolAttr>"
+            "<mandatoryText>row-%d</mandatoryText>"
+            "</FlatScalars.Objects.Sample>\n" % (i, i)
+        )
+    out.write("\n".join(tail) + "\n")
+PYEOF
+if ! "${ILI2PG_BINARY}" import \
+        --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+        --dbhost localhost --dbport "${PORT}" \
+        --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+        --dbschema "${STREAM_SCHEMA}" \
+        --dataset stream-dataset \
+        /tmp/ili2db_stream.xtf >/tmp/ili2db_stream.out 2>/tmp/ili2db_stream.err; then
+    echo "FAIL: streaming import returned non-zero"
+    tail -5 /tmp/ili2db_stream.err
+    FAILURES=1
+else
+    cat /tmp/ili2db_stream.out
+    ROW_COUNT="$(docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+        psql -U ili2db -d ili2db_test -t -A \
+        -c "SELECT count(*) FROM ${STREAM_SCHEMA}.sample;")"
+    if [ "${ROW_COUNT}" != "20000" ]; then
+        echo "FAIL: expected 20000 streamed rows, found ${ROW_COUNT}"
+        FAILURES=1
+    else
+        echo "streaming import ${STREAM_SCHEMA}: 20000 rows"
+    fi
+fi
+docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+    psql -U ili2db -d ili2db_test -q \
+    -c "DROP SCHEMA IF EXISTS ${STREAM_SCHEMA} CASCADE" >/dev/null 2>&1
+rm -f /tmp/ili2db_stream.xtf
+
 # Cleanup of the CLI schema.
 docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
     psql -U ili2db -d ili2db_test -q \

@@ -286,6 +286,7 @@ if(ILI2DB_ENABLE_POSTGRES)
         ili2db::transfer
         ili2db::mapping
         ili2db::model
+        ili2db::geometry
         iox::ilic
         iox::xtf)
     target_include_directories(ili2db_pg_import_test PRIVATE

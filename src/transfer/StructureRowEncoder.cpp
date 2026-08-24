@@ -35,12 +35,13 @@ using rowenc::unsupported;
 StructureRowEncoder::StructureRowEncoder(
     const mapping::MappingCatalog& catalog, const ValueCodec& codec,
     IdGenerator& idGenerator, const IdentityMap& identities,
-    DeferredReferenceQueue& deferred)
+    DeferredReferenceQueue& deferred, GeometryBridge& geometryBridge)
     : catalog_(catalog),
       codec_(codec),
       idGenerator_(idGenerator),
       identities_(identities),
-      deferred_(deferred) {}
+      deferred_(deferred),
+      geometryBridge_(geometryBridge) {}
 
 void StructureRowEncoder::encode(
     const iox::IomObject& owner, const mapping::StructureMapping& mapping,
@@ -163,10 +164,38 @@ void StructureRowEncoder::encodeRow(
                     column.id, rowId, context, identities_, deferred_,
                     structure);
             }
-        } else if (std::holds_alternative<mapping::GeometryColumnSource>(
-                       source)) {
-            unsupported(structure, "geometry columns in structures",
-                        "phase-6 sub-step 6i");
+        } else if (const auto* geometrySource =
+                       std::get_if<mapping::GeometryColumnSource>(&source)) {
+            const mapping::GeometryMapping* geometry =
+                rowenc::findGeometryMapping(catalog_, mapping.table,
+                                            column.id);
+            if (geometry == nullptr) {
+                transferError("geometry column without geometry mapping",
+                              structure);
+            }
+            const std::string name =
+                rowenc::propertyShortName(geometry->property.value);
+            if (structure.valueCount(name) > 1) {
+                transferError("multi-valued value on geometry property '" +
+                                  name + "'",
+                              structure);
+            }
+            if (structure.valueCount(name) == 1) {
+                const auto geometryObject = structure.object(name, 0);
+                if (!geometryObject.has_value()) {
+                    transferError("geometry value is not an object",
+                                  structure);
+                }
+                // The pinned reader flattens unknown structure members;
+                // geometry members arrive as proper IOM geometry objects
+                // only when parsed as geom:* — normalize member lists
+                // through the instance builder in the callers.
+                const transfer::GeometryValue converted =
+                    geometryBridge_.toDatabaseGeometry(*geometryObject,
+                                                       *geometry);
+                value = db::DbValue{db::GeometryDbValue{
+                    converted.wkb, converted.srid}};
+            }
         }
         mutation.values.emplace_back(column.id, std::move(value));
     }
