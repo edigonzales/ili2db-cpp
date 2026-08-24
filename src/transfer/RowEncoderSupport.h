@@ -3,8 +3,12 @@
 // Internal helpers shared by the row encoders. Private to src/transfer.
 
 #include "ili2db/core/Error.h"
+#include "ili2db/db/DbValue.h"
 #include "ili2db/mapping/MappingCatalog.h"
 #include "ili2db/mapping/PropertyPath.h"
+#include "ili2db/transfer/DeferredReferenceQueue.h"
+#include "ili2db/transfer/IdentityMap.h"
+#include "ili2db/transfer/ImportTypes.h"
 
 #include "iox/IomObject.h"
 
@@ -75,6 +79,75 @@ inline const mapping::ScalarMapping* findScalarMapping(
         }
     }
     return nullptr;
+}
+
+inline const mapping::ReferenceMapping* findReferenceMapping(
+    const mapping::MappingCatalog& catalog, mapping::TableId table,
+    mapping::ColumnId column) {
+    for (const mapping::PropertyMapping& candidate :
+         catalog.relationalModel().properties()) {
+        const auto* reference =
+            std::get_if<mapping::ReferenceMapping>(&candidate);
+        // ReferenceColumnSource carries no property id (planner artifact);
+        // the value column id is the precise link.
+        if (reference != nullptr && reference->sourceTable == table &&
+            reference->valueColumn == column) {
+            return reference;
+        }
+    }
+    return nullptr;
+}
+
+inline const mapping::ReferenceMapping* findReferenceMappingByOrderColumn(
+    const mapping::MappingCatalog& catalog, mapping::TableId table,
+    mapping::ColumnId orderColumn) {
+    for (const mapping::PropertyMapping& candidate :
+         catalog.relationalModel().properties()) {
+        const auto* reference =
+            std::get_if<mapping::ReferenceMapping>(&candidate);
+        if (reference != nullptr && reference->sourceTable == table &&
+            reference->orderColumn.has_value() &&
+            *reference->orderColumn == orderColumn) {
+            return reference;
+        }
+    }
+    return nullptr;
+}
+
+/// Resolves an internal reference object against the identity map; when
+/// the target is unknown a DeferredReference is queued and NULL bound
+/// (patched later, 04 §13.2). External references store the TID text.
+inline db::DbValue bindReference(
+    const iox::IomObject& referenceObject,
+    const mapping::ReferenceMapping& mapping, mapping::TableId table,
+    mapping::ColumnId column, std::int64_t sourceSqlId,
+    const ImportContext& context, const IdentityMap& identities,
+    DeferredReferenceQueue& deferred, const iox::IomObject& owner) {
+    if (mapping.external) {
+        return db::DbValue{referenceObject.reference().targetOid.value_or(
+            std::string())};
+    }
+    const auto targetOid = referenceObject.reference().targetOid;
+    if (!targetOid.has_value()) {
+        transferError("internal reference without TID", owner);
+    }
+    IdentityKey key;
+    key.basketId = referenceObject.reference().targetBasketId.has_value()
+                       ? referenceObject.reference().targetBasketId
+                       : std::optional<std::string>(context.basketId);
+    key.iliTid = *targetOid;
+    const auto target = identities.find(key);
+    if (target.has_value()) {
+        return db::DbValue{target->sqlId};
+    }
+    DeferredReference pending;
+    pending.table = table;
+    pending.column = column;
+    pending.sourceSqlId = sourceSqlId;
+    pending.target = std::move(key);
+    pending.referenceMapping = mapping.id;
+    deferred.add(std::move(pending));
+    return db::DbValue{db::Null{}};
 }
 
 } // namespace rowenc

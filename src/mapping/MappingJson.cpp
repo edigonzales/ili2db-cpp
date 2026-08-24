@@ -534,6 +534,12 @@ void writeProperty(JsonWriter& writer, const PropertyMapping& property) {
         object.next();
         writer.raw("\"ordered\": ");
         writer.boolean(collection->ordered);
+        object.next();
+        writer.raw("\"referenceValues\": ");
+        writer.boolean(collection->referenceValues);
+        object.next();
+        writer.raw("\"externalReferenceValues\": ");
+        writer.boolean(collection->externalReferenceValues);
         return;
     }
     if (const auto* structure =

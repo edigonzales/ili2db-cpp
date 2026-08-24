@@ -28,9 +28,10 @@ public:
     /// order); bind parameters in the same order as RowMutation.values.
     db::PreparedStatement& insert(mapping::TableId table);
 
-    /// UPDATE for deferred internal references (phase 6g).
+    /// UPDATE for deferred internal references, keyed by the patched
+    /// (table, column) pair (04 §13.2).
     db::PreparedStatement& deferredReferenceUpdate(
-        mapping::PropertyMappingId referenceMapping);
+        mapping::TableId table, mapping::ColumnId column);
 
     /// Flushes all cached statements (currently no-op: statements execute
     /// immediately).

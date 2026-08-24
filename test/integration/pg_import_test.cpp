@@ -66,6 +66,16 @@ MODEL FlatImp (en)
       address : Address;
       tags : LIST {0..*} OF TEXT*20;
     END Holder;
+
+    CLASS Target =
+      label : TEXT*20;
+    END Target;
+
+    CLASS RefHolder =
+      name : TEXT*20;
+      target : REFERENCE TO Target;
+      targets : LIST {0..*} OF REFERENCE TO Target;
+    END RefHolder;
   END Objects;
 
   TOPIC Identified =
@@ -106,6 +116,14 @@ const char* kXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
 <address><street>Main Street</street><number>42</number></address>
 <tags>red</tags><tags>green</tags><tags>blue</tags>
 </Holder>
+<RefHolder ili:tid="r1">
+<name>ref-holder</name>
+<target ili:ref="t1"/>
+<targets ili:ref="t1"/>
+<targets ili:ref="t2"/>
+</RefHolder>
+<Target ili:tid="t1"><label>one</label></Target>
+<Target ili:tid="t2"><label>two</label></Target>
 </Objects>
 <Identified xmlns="http://www.interlis.ch/models/FlatImp" ili:bid="b1">
 <Ident ili:tid="550E8400-E29B-41D4-A716-446655440000"><name>ident-a</name></Ident>
@@ -269,8 +287,10 @@ int main() {
         runImport(reader, session);
 
         TEST_CHECK(context, session.state() == ImportState::Finished);
-        TEST_CHECK_EQ(context, session.report().objects, 6U);
+        TEST_CHECK_EQ(context, session.report().objects, 9U);
         TEST_CHECK_EQ(context, session.report().baskets, 3U);
+        // The forward reference r1 -> t2 is resolved at transfer end.
+        TEST_CHECK(context, session.report().deferredReferences >= 1U);
 
         TEST_CHECK_EQ(context,
                       scalarQuery(connection,
@@ -369,6 +389,26 @@ int main() {
                                       qualified("holder_tags") +
                                       " WHERE tags = 'blue' AND t_seq = 2"),
                       static_cast<std::int64_t>(1));
+
+        // Internal references: the column holds the target's SQL id
+        // (verified via a join on the referenced label).
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("refholder") +
+                                      " r JOIN " + qualified("target") +
+                                      " t ON r.target = t.t_id "
+                                      "WHERE t.label = 'one'"),
+                      static_cast<std::int64_t>(1));
+        // Reference collection with a forward reference (t2 arrives
+        // after the holder): both rows resolved.
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("refholder_targets") +
+                                      " rt JOIN " + qualified("target") +
+                                      " t ON rt.targets = t.t_id"),
+                      static_cast<std::int64_t>(2));
     }
 
     // 3. Duplicate TID fails mid-transfer: everything (including the

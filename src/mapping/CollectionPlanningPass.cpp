@@ -197,6 +197,12 @@ void planCollectionProperty(PlannerState& state, TableMapping& parentTable,
     mapping.sequenceColumn =
         collectionTable->systemColumn(SystemColumnKind::Sequence);
     mapping.ordered = collection.ordered;
+    mapping.referenceValues =
+        std::get_if<model::ReferenceInfo>(&element.value) != nullptr;
+    if (mapping.referenceValues) {
+        mapping.externalReferenceValues =
+            std::get<model::ReferenceInfo>(element.value).external;
+    }
     out.push_back(mapping.id);
     state.propertyMappings.push_back(std::move(mapping));
 }

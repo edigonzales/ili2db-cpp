@@ -263,7 +263,9 @@
       "parentIdColumn": "ReferenceCollection.Objects.RefHolder.refs.refholder_refs",
       "valueColumn": "ReferenceCollection.Objects.RefHolder.refs.refs",
       "sequenceColumn": "ReferenceCollection.Objects.RefHolder.refs.t_seq",
-      "ordered": true
+      "ordered": true,
+      "referenceValues": true,
+      "externalReferenceValues": false
     },
     {
       "kind": "scalar",

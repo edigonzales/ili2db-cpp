@@ -11,6 +11,7 @@
 #include "ili2db/db/Connection.h"
 #include "ili2db/mapping/MappingCatalog.h"
 #include "ili2db/schema/SqlDialect.h"
+#include "ili2db/transfer/DeferredReferenceQueue.h"
 #include "ili2db/transfer/IdentityMap.h"
 #include "ili2db/transfer/ImportMetadataWriter.h"
 #include "ili2db/transfer/ImportTypes.h"
@@ -85,6 +86,7 @@ private:
     ImportReport report_;
     ImportContext context_;
     IdentityMap identities_;
+    DeferredReferenceQueue deferred_;
     StatementCache statements_;
 
     std::unique_ptr<db::Transaction> transaction_;

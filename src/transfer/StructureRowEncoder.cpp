@@ -94,10 +94,13 @@ iox::IomObject buildInstance(const iox::IomObject& owner,
 
 StructureRowEncoder::StructureRowEncoder(
     const mapping::MappingCatalog& catalog, const ValueCodec& codec,
-    IdGenerator& idGenerator)
+    IdGenerator& idGenerator, const IdentityMap& identities,
+    DeferredReferenceQueue& deferred)
     : catalog_(catalog),
       codec_(codec),
-      idGenerator_(idGenerator) {}
+      idGenerator_(idGenerator),
+      identities_(identities),
+      deferred_(deferred) {}
 
 void StructureRowEncoder::encode(
     const iox::IomObject& owner, const mapping::StructureMapping& mapping,
@@ -190,10 +193,35 @@ void StructureRowEncoder::encodeRow(
             if (lexical.has_value()) {
                 value = codec_.decodePrimitive(*lexical, *scalar);
             }
-        } else if (std::holds_alternative<mapping::ReferenceColumnSource>(
-                       source)) {
-            unsupported(structure, "reference columns in structures",
-                        "phase-6 sub-step 6g");
+        } else if (const auto* referenceSource =
+                       std::get_if<mapping::ReferenceColumnSource>(&source)) {
+            const mapping::ReferenceMapping* reference =
+                rowenc::findReferenceMapping(catalog_, mapping.table,
+                                             column.id);
+            if (reference == nullptr) {
+                transferError("reference column without reference "
+                              "mapping",
+                              structure);
+            }
+            const std::string name =
+                rowenc::propertyShortName(reference->property.value);
+            if (structure.valueCount(name) > 1) {
+                transferError("multi-valued value on reference property '" +
+                                  name + "'",
+                              structure);
+            }
+            if (structure.valueCount(name) == 1) {
+                const auto referenceObject = structure.object(name, 0);
+                if (!referenceObject.has_value() ||
+                    !referenceObject->isReference()) {
+                    transferError("reference value is not a reference "
+                                  "object",
+                                  structure);
+                }
+                value = rowenc::bindReference(
+                    *referenceObject, *reference, mapping.table, column.id,
+                    rowId, context, identities_, deferred_, structure);
+            }
         } else if (std::holds_alternative<mapping::GeometryColumnSource>(
                        source)) {
             unsupported(structure, "geometry columns in structures",
@@ -204,7 +232,8 @@ void StructureRowEncoder::encodeRow(
     out.push_back(std::move(mutation));
 
     // Nested structures and collections owned by this structure row.
-    const CollectionRowEncoder collections(catalog_, codec_, idGenerator_);
+    const CollectionRowEncoder collections(catalog_, codec_, idGenerator_,
+                                           identities_, deferred_);
     for (const mapping::PropertyMapping& property :
          catalog_.relationalModel().properties()) {
         if (const auto* nested =

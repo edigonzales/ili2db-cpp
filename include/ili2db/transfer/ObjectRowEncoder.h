@@ -3,9 +3,13 @@
 // ObjectRowEncoder — top-level IOM object -> RowMutations
 // (04 §9, 08 §G.48). The encoder is pure: no database access, no prepared
 // statements. It works exclusively from the MappingCatalog; sql ids for
-// structure/collection rows come from the injected IdGenerator.
+// structure/collection rows come from the injected IdGenerator. Internal
+// references resolve against the IdentityMap and are deferred through the
+// DeferredReferenceQueue when the target has not been imported yet.
 
+#include "ili2db/transfer/DeferredReferenceQueue.h"
 #include "ili2db/transfer/GeometryBridge.h"
+#include "ili2db/transfer/IdentityMap.h"
 #include "ili2db/transfer/ImportTypes.h"
 #include "ili2db/transfer/ValueCodec.h"
 
@@ -25,7 +29,9 @@ public:
     ObjectRowEncoder(const mapping::MappingCatalog& catalog,
                      const ValueCodec& codec,
                      GeometryBridge& geometryBridge,
-                     IdGenerator& idGenerator);
+                     IdGenerator& idGenerator,
+                     const IdentityMap& identities,
+                     DeferredReferenceQueue& deferred);
 
     /// Plans all rows of the inheritance table chain (root -> leaf, as FKs
     /// require, 04 §9) plus structure and collection rows for one
@@ -41,6 +47,8 @@ private:
     const ValueCodec& codec_;
     GeometryBridge& geometryBridge_;
     IdGenerator& idGenerator_;
+    const IdentityMap& identities_;
+    DeferredReferenceQueue& deferred_;
 };
 
 } // namespace transfer

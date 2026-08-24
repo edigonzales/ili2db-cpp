@@ -25,8 +25,12 @@ using mapping::ScalarMapping;
 using mapping::SystemColumnKind;
 using mapping::SystemColumnSource;
 using mapping::TableMapping;
+using rowenc::bindReference;
+using rowenc::findReferenceMapping;
+using rowenc::findReferenceMappingByOrderColumn;
 using rowenc::findScalarMapping;
 using rowenc::propertyIomName;
+using rowenc::propertyShortName;
 using rowenc::transferError;
 using rowenc::unsupported;
 
@@ -34,11 +38,14 @@ using rowenc::unsupported;
 
 ObjectRowEncoder::ObjectRowEncoder(
     const mapping::MappingCatalog& catalog, const ValueCodec& codec,
-    GeometryBridge& geometryBridge, IdGenerator& idGenerator)
+    GeometryBridge& geometryBridge, IdGenerator& idGenerator,
+    const IdentityMap& identities, DeferredReferenceQueue& deferred)
     : catalog_(catalog),
       codec_(codec),
       geometryBridge_(geometryBridge),
-      idGenerator_(idGenerator) {}
+      idGenerator_(idGenerator),
+      identities_(identities),
+      deferred_(deferred) {}
 
 std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
     const iox::IomObject& object, const ObjectIdentity& identity,
@@ -98,12 +105,38 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                 case SystemColumnKind::ParentId:
                 case SystemColumnKind::ParentAttribute:
                 case SystemColumnKind::ParentType:
-                case SystemColumnKind::ReferenceOrder:
                 case SystemColumnKind::DatasetName:
                     unsupported(object, "system column " +
                                             std::to_string(
                                                 static_cast<int>(system->kind)),
                                 "later phase-6 sub-steps");
+                case SystemColumnKind::ReferenceOrder: {
+                    // Ordered roles: the sequence column of an ordered
+                    // reference stores the order_pos of the reference.
+                    const mapping::ReferenceMapping* reference =
+                        rowenc::findReferenceMappingByOrderColumn(
+                            catalog_, tableId, column.id);
+                    if (reference == nullptr) {
+                        transferError("order column without reference "
+                                      "mapping",
+                                      object);
+                    }
+                    const std::string name = rowenc::propertyShortName(
+                        reference->property.value);
+                    if (object.valueCount(name) == 1) {
+                        const auto referenceObject =
+                            object.object(name, 0);
+                        if (referenceObject.has_value() &&
+                            referenceObject->isReference() &&
+                            referenceObject->reference().orderPosition
+                                .has_value()) {
+                            value = db::DbValue{static_cast<std::int64_t>(
+                                *referenceObject->reference()
+                                     .orderPosition)};
+                        }
+                    }
+                    break;
+                }
                 }
             } else if (const auto* propertySource =
                            std::get_if<PropertyColumnSource>(&source)) {
@@ -123,10 +156,37 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                 if (lexical.has_value()) {
                     value = codec_.decodePrimitive(*lexical, *scalar);
                 }
-            } else if (std::holds_alternative<
-                           mapping::ReferenceColumnSource>(source)) {
-                unsupported(object, "reference columns",
-                            "phase-6 sub-step 6g");
+            } else if (const auto* referenceSource =
+                           std::get_if<mapping::ReferenceColumnSource>(
+                               &source)) {
+                const mapping::ReferenceMapping* reference =
+                    rowenc::findReferenceMapping(catalog_, tableId,
+                                                 column.id);
+                if (reference == nullptr) {
+                    transferError("reference column without reference "
+                                  "mapping",
+                                  object);
+                }
+                const std::string name =
+                    rowenc::propertyShortName(reference->property.value);
+                if (object.valueCount(name) > 1) {
+                    transferError("multi-valued value on reference "
+                                  "property '" + name + "'",
+                                  object);
+                }
+                if (object.valueCount(name) == 1) {
+                    const auto referenceObject = object.object(name, 0);
+                    if (!referenceObject.has_value() ||
+                        !referenceObject->isReference()) {
+                        transferError("reference value is not a reference "
+                                      "object",
+                                      object);
+                    }
+                    value = rowenc::bindReference(
+                        *referenceObject, *reference, tableId, column.id,
+                        identity.sqlId, context, identities_, deferred_,
+                        object);
+                }
             } else if (std::holds_alternative<
                            mapping::GeometryColumnSource>(source)) {
                 unsupported(object, "geometry columns",
@@ -140,8 +200,10 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
 
     // Structures and collections of this object: parent links live in the
     // tables of the class's chain; nested instances recurse from there.
-    const StructureRowEncoder structures(catalog_, codec_, idGenerator_);
-    const CollectionRowEncoder collections(catalog_, codec_, idGenerator_);
+    const StructureRowEncoder structures(catalog_, codec_, idGenerator_,
+                                         identities_, deferred_);
+    const CollectionRowEncoder collections(catalog_, codec_, idGenerator_,
+                                           identities_, deferred_);
 
     std::set<std::string> chainTables;
     for (const mapping::TableId& tableId :

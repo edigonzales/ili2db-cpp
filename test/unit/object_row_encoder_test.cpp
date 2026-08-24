@@ -78,8 +78,11 @@ void testFlatEncoding(ili2db::test::TestContext& context) {
         MappingCatalog::fromRelationalModel(planned);
     const ValueCodec codec(catalog);
     GeometryBridge bridge;
+    ili2db::transfer::IdentityMap identities;
+    ili2db::transfer::DeferredReferenceQueue deferred;
     TestIdGenerator idGenerator;
-    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator);
+    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator,
+                                   identities, deferred);
 
     iox::IomObject object(iox::IomName("Flat.Objects.Sample"),
                           std::string("tid-1"));
@@ -147,8 +150,11 @@ void testMissingPropertyBindsNull(ili2db::test::TestContext& context) {
         MappingCatalog::fromRelationalModel(planned);
     const ValueCodec codec(catalog);
     GeometryBridge bridge;
+    ili2db::transfer::IdentityMap identities;
+    ili2db::transfer::DeferredReferenceQueue deferred;
     TestIdGenerator idGenerator;
-    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator);
+    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator,
+                                   identities, deferred);
 
     iox::IomObject object(iox::IomName("Flat.Objects.Sample"),
                           std::string("tid-2"));

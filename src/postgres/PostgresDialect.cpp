@@ -283,11 +283,22 @@ std::string PostgresDialect::renderInsert(
            ") VALUES (" + values + ")";
 }
 
-std::string PostgresDialect::renderDeferredReferenceUpdate(
-    const mapping::ReferenceMapping& reference) const {
-    (void)reference;
-    unsupported("PostgresDialect::renderDeferredReferenceUpdate is "
-                "implemented in phase 6 (PostgreSQL import)");
+std::string PostgresDialect::renderColumnUpdate(
+    const mapping::TableMapping& table,
+    const mapping::ColumnMapping& column) const {
+    // UPDATE <table> SET <column> = $1 WHERE <t_id> = $2 — patches a
+    // previously deferred internal reference (04 §13.2). The row is
+    // identified by its own T_Id.
+    const auto internalId =
+        table.systemColumn(mapping::SystemColumnKind::InternalId);
+    if (!internalId.has_value()) {
+        throw Ili2dbError(ErrorCode::MappingInvariantViolation,
+                          "reference source table has no T_Id column");
+    }
+    const mapping::ColumnMapping& idColumn = table.column(*internalId);
+    return "UPDATE " + quoteIdentifier(table.sqlName) + " SET " +
+           quoteIdentifier(column.sqlName) + " = $1 WHERE " +
+           quoteIdentifier(idColumn.sqlName) + " = $2";
 }
 
 } // namespace postgres

@@ -40,23 +40,20 @@ db::PreparedStatement& StatementCache::insert(mapping::TableId table) {
 }
 
 db::PreparedStatement& StatementCache::deferredReferenceUpdate(
-    mapping::PropertyMappingId referenceMapping) {
-    auto entry = updates_.find(referenceMapping.value);
+    mapping::TableId table, mapping::ColumnId column) {
+    const std::string key = table.value + ":" + column.value;
+    auto entry = updates_.find(key);
     if (entry != updates_.end()) {
         return *entry->second;
     }
-    const auto* reference = std::get_if<mapping::ReferenceMapping>(
-        &catalog_.relationalModel().propertyMapping(referenceMapping));
-    if (reference == nullptr) {
-        throw Ili2dbError(ErrorCode::MappingInvariantViolation,
-                          "deferred reference update for non-reference "
-                          "mapping");
-    }
+    const mapping::TableMapping& tableMapping = catalog_.table(table);
+    const mapping::ColumnMapping& columnMapping =
+        tableMapping.column(column);
     const std::string name = nextStatementName("ili2db_upd_");
     auto statement = connection_.prepare(
-        name, dialect_.renderDeferredReferenceUpdate(*reference));
+        name, dialect_.renderColumnUpdate(tableMapping, columnMapping));
     db::PreparedStatement& result = *statement;
-    updates_.emplace(referenceMapping.value, std::move(statement));
+    updates_.emplace(key, std::move(statement));
     return result;
 }
 

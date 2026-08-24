@@ -26,10 +26,13 @@ using rowenc::unsupported;
 
 CollectionRowEncoder::CollectionRowEncoder(
     const mapping::MappingCatalog& catalog, const ValueCodec& codec,
-    IdGenerator& idGenerator)
+    IdGenerator& idGenerator, const IdentityMap& identities,
+    DeferredReferenceQueue& deferred)
     : catalog_(catalog),
       codec_(codec),
-      idGenerator_(idGenerator) {}
+      idGenerator_(idGenerator),
+      identities_(identities),
+      deferred_(deferred) {}
 
 void CollectionRowEncoder::encode(
     const iox::IomObject& owner, const mapping::CollectionMapping& mapping,
@@ -69,9 +72,64 @@ void CollectionRowEncoder::encode(
                                 "not produced by the smart2-v1 profile");
                 }
             } else if (column.id == mapping.valueColumn) {
-                const auto lexical = owner.primitive(name, index);
-                if (lexical.has_value()) {
-                    value = codec_.decodeColumn(*lexical, column);
+                if (mapping.referenceValues) {
+                    // 2.4 LIST/BAG OF REFERENCE TO: the value is a
+                    // reference object.
+                    const auto referenceObject =
+                        owner.object(name, index);
+                    if (!referenceObject.has_value() ||
+                        !referenceObject->isReference()) {
+                        transferError("collection reference value is not "
+                                      "a reference object",
+                                      owner);
+                    }
+                    if (column.logicalKind ==
+                        mapping::LogicalColumnKind::Int64) {
+                        // Internal single-target: resolve TID -> sql id.
+                        if (mapping.externalReferenceValues) {
+                            unsupported(owner,
+                                        "external reference collections "
+                                        "stored as internal ids",
+                                        "a later profile revision");
+                        }
+                        const auto targetOid =
+                            referenceObject->reference().targetOid;
+                        if (!targetOid.has_value()) {
+                            transferError("collection reference without "
+                                          "TID",
+                                          owner);
+                        }
+                        IdentityKey key;
+                        key.basketId =
+                            referenceObject->reference().targetBasketId
+                                .has_value()
+                                ? referenceObject->reference().targetBasketId
+                                : std::optional<std::string>(
+                                      context.basketId);
+                        key.iliTid = *targetOid;
+                        const auto target = identities_.find(key);
+                        if (target.has_value()) {
+                            value = db::DbValue{target->sqlId};
+                        } else {
+                            DeferredReference pending;
+                            pending.table = mapping.table;
+                            pending.column = mapping.valueColumn;
+                            pending.sourceSqlId = rowId;
+                            pending.target = std::move(key);
+                            pending.referenceMapping = mapping.id;
+                            deferred_.add(std::move(pending));
+                        }
+                    } else {
+                        // Lexical TID storage (multi-target/external).
+                        value = db::DbValue{
+                            referenceObject->reference()
+                                .targetOid.value_or(std::string())};
+                    }
+                } else {
+                    const auto lexical = owner.primitive(name, index);
+                    if (lexical.has_value()) {
+                        value = codec_.decodeColumn(*lexical, column);
+                    }
                 }
             } else {
                 transferError("unexpected column in collection table",

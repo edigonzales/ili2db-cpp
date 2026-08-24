@@ -38,6 +38,15 @@ struct CollectionMapping final {
     ColumnId valueColumn;
     std::optional<ColumnId> sequenceColumn;
     bool ordered = false;
+    /// True when the collection elements are REFERENCE TO values (2.4):
+    /// single-target internal elements resolve to SQL ids, multi-target/
+    /// external elements store the referenced TID lexically.
+    bool referenceValues = false;
+    /// External reference elements (REFERENCE TO ... EXTERNAL): lexically
+    /// stored TIDs only; the single-target Int64 storage variant of the
+    /// planner is rejected fail-closed on import (cross-dataset external
+    /// collections are not in the MVP corpus).
+    bool externalReferenceValues = false;
 };
 
 struct StructureMapping final {

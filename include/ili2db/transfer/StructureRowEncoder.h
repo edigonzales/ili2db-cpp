@@ -3,11 +3,15 @@
 // StructureRowEncoder — structure instances to structure-table rows
 // (04 §11). Pure: works from the MappingCatalog; sql ids come from the
 // injected IdGenerator. Recursion follows the mapping (never the data),
-// so pathological model cycles fail closed.
+// so pathological model cycles fail closed. Internal references inside
+// structures resolve/defer like top-level references.
 
-#include "ili2db/mapping/MappingCatalog.h"
+#include "ili2db/transfer/DeferredReferenceQueue.h"
+#include "ili2db/transfer/IdentityMap.h"
 #include "ili2db/transfer/ImportTypes.h"
 #include "ili2db/transfer/ValueCodec.h"
+
+#include "ili2db/mapping/MappingCatalog.h"
 
 #include "iox/IomObject.h"
 
@@ -22,7 +26,9 @@ class StructureRowEncoder final {
 public:
     StructureRowEncoder(const mapping::MappingCatalog& catalog,
                         const ValueCodec& codec,
-                        IdGenerator& idGenerator);
+                        IdGenerator& idGenerator,
+                        const IdentityMap& identities,
+                        DeferredReferenceQueue& deferred);
 
     /// Encodes every instance of the structure attribute `mapping` of
     /// `owner` plus all nested structures/collections recursively. Rows
@@ -45,6 +51,8 @@ private:
     const mapping::MappingCatalog& catalog_;
     const ValueCodec& codec_;
     IdGenerator& idGenerator_;
+    const IdentityMap& identities_;
+    DeferredReferenceQueue& deferred_;
 };
 
 } // namespace transfer

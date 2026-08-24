@@ -32,8 +32,13 @@ public:
     /// must fail closed with UnsupportedFeature while unimplemented.
     virtual std::string renderInsert(
         const mapping::TableMapping& table) const = 0;
-    virtual std::string renderDeferredReferenceUpdate(
-        const mapping::ReferenceMapping& reference) const = 0;
+
+    /// UPDATE for a deferred internal reference: patches
+    /// SET <column> = $1 WHERE <t_id> = $2 (04 §13.2). Generalized over
+    /// the (table, column) pair so reference collections reuse it.
+    virtual std::string renderColumnUpdate(
+        const mapping::TableMapping& table,
+        const mapping::ColumnMapping& column) const = 0;
 
     virtual std::string quoteIdentifier(std::string_view identifier) const = 0;
 

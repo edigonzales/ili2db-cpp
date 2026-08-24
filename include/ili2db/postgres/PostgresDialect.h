@@ -20,8 +20,9 @@ public:
         const schema::Schema& schema) const override;
     std::string renderInsert(
         const mapping::TableMapping& table) const override;
-    std::string renderDeferredReferenceUpdate(
-        const mapping::ReferenceMapping& reference) const override;
+    std::string renderColumnUpdate(
+        const mapping::TableMapping& table,
+        const mapping::ColumnMapping& column) const override;
     std::string quoteIdentifier(std::string_view identifier) const override;
     std::string placeholder(std::size_t index) const override;
 

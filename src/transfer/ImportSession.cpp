@@ -35,6 +35,26 @@ std::string defaultDatasetName() {
     return "import-" + std::to_string(millis);
 }
 
+/// Executes deferred reference updates through the StatementCache.
+class SessionReferenceUpdater final : public ReferenceUpdater {
+public:
+    SessionReferenceUpdater(StatementCache& statements)
+        : statements_(statements) {}
+
+    void update(const DeferredReference& reference,
+                const ObjectIdentity& target) override {
+        std::vector<db::DbValue> params;
+        params.emplace_back(target.sqlId);
+        params.emplace_back(reference.sourceSqlId);
+        statements_.deferredReferenceUpdate(reference.table,
+                                            reference.column)
+            .execute(params);
+    }
+
+private:
+    StatementCache& statements_;
+};
+
 } // namespace
 
 ImportSession::ImportSession(db::Connection& connection,
@@ -151,7 +171,8 @@ void ImportSession::importObject(const iox::ObjectEvent& event) {
 
     const ValueCodec codec(catalog_);
     GeometryBridge bridge;
-    const ObjectRowEncoder encoder(catalog_, codec, bridge, idGenerator_);
+    const ObjectRowEncoder encoder(catalog_, codec, bridge, idGenerator_,
+                                   identities_, deferred_);
     const std::vector<RowMutation> mutations =
         encoder.encodeTopLevel(object, identity, context_);
     for (const RowMutation& mutation : mutations) {
@@ -183,6 +204,11 @@ void ImportSession::importObject(const iox::ObjectEvent& event) {
                         identity);
     }
     ++report_.objects;
+
+    // Patch every reference whose target arrived with this object.
+    SessionReferenceUpdater updater(statements_);
+    report_.deferredReferences +=
+        deferred_.resolveAvailable(identities_, updater);
 }
 
 void ImportSession::endBasket(const iox::EndBasketEvent& event) {
@@ -202,8 +228,9 @@ ImportReport ImportSession::finishTransfer(
     if (state_ != ImportState::InTransfer) {
         transferError("unexpected transfer end event");
     }
-    // Deferred references are resolved before commit (phase 6g); today
-    // none may exist because reference columns fail closed earlier.
+    // Every deferred reference must resolve before commit (04 §13.2).
+    SessionReferenceUpdater updater(statements_);
+    deferred_.resolveAllOrThrow(identities_, updater);
     statements_.flush();
     transaction_->commit();
     state_ = ImportState::Finished;

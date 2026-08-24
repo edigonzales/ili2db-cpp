@@ -290,7 +290,9 @@
       "parentIdColumn": "CollectionInStructure.Objects.Note.tags.note_tags",
       "valueColumn": "CollectionInStructure.Objects.Note.tags.tags",
       "sequenceColumn": "CollectionInStructure.Objects.Note.tags.t_seq",
-      "ordered": true
+      "ordered": true,
+      "referenceValues": false,
+      "externalReferenceValues": false
     },
     {
       "kind": "structure",

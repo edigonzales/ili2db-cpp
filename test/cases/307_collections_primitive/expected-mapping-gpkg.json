@@ -379,7 +379,9 @@
       "parentIdColumn": "CollectionsPrimitive.Objects.Sample.tags.sample_tags",
       "valueColumn": "CollectionsPrimitive.Objects.Sample.tags.tags",
       "sequenceColumn": "CollectionsPrimitive.Objects.Sample.tags.t_seq",
-      "ordered": true
+      "ordered": true,
+      "referenceValues": false,
+      "externalReferenceValues": false
     },
     {
       "kind": "collection",
@@ -390,7 +392,9 @@
       "parentIdColumn": "CollectionsPrimitive.Objects.Sample.values.sample_values",
       "valueColumn": "CollectionsPrimitive.Objects.Sample.values.avalues",
       "sequenceColumn": "CollectionsPrimitive.Objects.Sample.values.t_seq",
-      "ordered": false
+      "ordered": false,
+      "referenceValues": false,
+      "externalReferenceValues": false
     },
     {
       "kind": "collection",
@@ -401,7 +405,9 @@
       "parentIdColumn": "CollectionsPrimitive.Objects.Sample.colors.sample_colors",
       "valueColumn": "CollectionsPrimitive.Objects.Sample.colors.colors",
       "sequenceColumn": "CollectionsPrimitive.Objects.Sample.colors.t_seq",
-      "ordered": true
+      "ordered": true,
+      "referenceValues": false,
+      "externalReferenceValues": false
     }
   ],
   "metadataPlan": {

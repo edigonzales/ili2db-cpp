@@ -181,7 +181,9 @@
       "parentIdColumn": "UnsupportedCollection.Objects.Sample.tags.sample_tags",
       "valueColumn": "UnsupportedCollection.Objects.Sample.tags.tags",
       "sequenceColumn": "UnsupportedCollection.Objects.Sample.tags.t_seq",
-      "ordered": true
+      "ordered": true,
+      "referenceValues": false,
+      "externalReferenceValues": false
     }
   ],
   "metadataPlan": {
