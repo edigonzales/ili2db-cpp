@@ -76,7 +76,7 @@ void MappingValidator::validate(const RelationalModel& model) const {
             }
             hasPrimaryKey = hasPrimaryKey || column.primaryKey;
         }
-        // Every object-like data table carries T_Id as primary key.
+        // Every object-like data table carries t_id as primary key.
         if (table.kind != TableKind::Metadata && !hasPrimaryKey) {
             fail("table '" + table.sqlName + "' has no primary key",
                  table.sqlName);

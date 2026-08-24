@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.T_Id",
-          "sqlName": "T_Id",
+          "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.T_basket",
-          "sqlName": "T_basket",
+          "id": "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

@@ -241,7 +241,7 @@ void planStructureTable(PlannerState& state, TableMapping& parentTable,
     mapping.parent.parentTable = parentTableId;
     mapping.parent.ownerProperty = property.id;
     mapping.parent.parentIdColumn = parentColumnId;
-    // Re-locate to read the T_Seq column id.
+    // Re-locate to read the t_seq column id.
     for (const TableMapping& candidate : state.tables) {
         if (candidate.id == tableId) {
             mapping.parent.sequenceColumn =

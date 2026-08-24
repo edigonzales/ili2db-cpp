@@ -117,7 +117,7 @@ void addGeometryColumn(PlannerState& state, TableMapping& table,
 }
 
 /// Secondary geometry table (one geometry per feature table on backends
-/// without multiple geometry columns): T_Id is PK and FK to the main
+/// without multiple geometry columns): t_id is PK and FK to the main
 /// table (1:1), plus the geometry column.
 void addSecondaryGeometryTable(PlannerState& state, TableMapping& mainTable,
                                const ClassInfo& owner,

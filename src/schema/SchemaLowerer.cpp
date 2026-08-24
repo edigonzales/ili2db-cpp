@@ -141,7 +141,7 @@ Column lowerColumn(const TableMapping& table,
             schemaError("primary key column is not an integer type",
                         table.sqlName, column.sqlName);
         }
-        // System T_Id columns are auto-generated keys.
+        // System t_id columns are auto-generated keys.
         if (const auto* source =
                 std::get_if<mapping::SystemColumnSource>(&column.source)) {
             if (source->kind == mapping::SystemColumnKind::InternalId) {
@@ -329,6 +329,31 @@ Schema SchemaLowerer::lower(const mapping::RelationalModel& model) const {
         lowered.push_back(lowerTable(table, model));
     }
 
+    // Java-compatible shared t_id sequence (05 §4, ADR-0003): every
+    // object-like table.s t_id defaults to nextval('t_ili2db_seq'). The
+    // text literal resolves at runtime, so statement order does not
+    // matter. Metadata table ids are plain bigint (Java writes them
+    // explicitly).
+    bool needsSequence = false;
+    for (Table& table : lowered) {
+        if (!table.mappingId.has_value()) {
+            continue;
+        }
+        for (Column& column : table.columns) {
+            if (column.autoIncrement) {
+                column.defaultExpression =
+                    std::string("nextval('t_ili2db_seq')");
+                needsSequence = true;
+                break;
+            }
+        }
+    }
+    if (needsSequence) {
+        Sequence sequence;
+        sequence.name = SqlIdentifier("t_ili2db_seq");
+        schema.sequences.push_back(sequence);
+    }
+
     // Deterministic topological order by foreign key dependencies: the
     // referenced table must exist before the referencing one at CREATE
     // time in PostgreSQL (and SQLite behaves the same). Stable tie-break
@@ -468,7 +493,6 @@ std::vector<Table> metadataTableDefinitions() {
         table.name = SqlIdentifier("t_ili2db_dataset");
         table.columns = {column("t_id", bigint(), false),
                          column("datasetname", text(), false)};
-        table.columns[0].autoIncrement = true;
         PrimaryKey primaryKey;
         primaryKey.name = "t_ili2db_dataset_pkey";
         primaryKey.columns = {SqlIdentifier("t_id")};
@@ -488,7 +512,6 @@ std::vector<Table> metadataTableDefinitions() {
                          column("t_ili_tid", text()),
                          column("attachmentkey", text()),
                          column("domains", text())};
-        table.columns[0].autoIncrement = true;
         PrimaryKey primaryKey;
         primaryKey.name = "t_ili2db_basket_pkey";
         primaryKey.columns = {SqlIdentifier("t_id")};

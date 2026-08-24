@@ -1,9 +1,10 @@
-CREATE TABLE "geo" ("T_Id" bigserial NOT NULL, "T_basket" bigint NOT NULL, "apoint" geometry(POINT,21781), "point3" geometry(POINTZ,21781), "polyline" geometry(LINESTRING,21781), "arcpolyline" geometry(COMPOUNDCURVE,21781), "surface" geometry(POLYGON,21781), "area" geometry(POLYGON,21781), "multisurface" geometry(MULTIPOLYGON,21781), "multiarea" geometry(MULTIPOLYGON,21781), CONSTRAINT "geo_pkey" PRIMARY KEY ("T_Id"));
+CREATE SEQUENCE "t_ili2db_seq";
+CREATE TABLE "geo" ("t_id" bigint NOT NULL DEFAULT nextval('t_ili2db_seq'), "t_basket" bigint NOT NULL, "apoint" geometry(POINT,21781), "point3" geometry(POINTZ,21781), "polyline" geometry(LINESTRING,21781), "arcpolyline" geometry(COMPOUNDCURVE,21781), "surface" geometry(POLYGON,21781), "area" geometry(POLYGON,21781), "multisurface" geometry(MULTIPOLYGON,21781), "multiarea" geometry(MULTIPOLYGON,21781), CONSTRAINT "geo_pkey" PRIMARY KEY ("t_id"));
 CREATE TABLE "t_ili2db_attrname" ("iliname" text NOT NULL, "sqlname" text NOT NULL, "owner" text, "target" text, "colowner" text);
-CREATE TABLE "t_ili2db_basket" ("t_id" bigserial NOT NULL, "dataset" bigint NOT NULL, "topic" text, "t_ili_tid" text, "attachmentkey" text, "domains" text, CONSTRAINT "t_ili2db_basket_pkey" PRIMARY KEY ("t_id"));
+CREATE TABLE "t_ili2db_basket" ("t_id" bigint NOT NULL, "dataset" bigint NOT NULL, "topic" text, "t_ili_tid" text, "attachmentkey" text, "domains" text, CONSTRAINT "t_ili2db_basket_pkey" PRIMARY KEY ("t_id"));
 CREATE TABLE "t_ili2db_classname" ("iliname" text NOT NULL, "sqlname" text NOT NULL, "ignoremapping" text);
 CREATE TABLE "t_ili2db_column_prop" ("tablename" text NOT NULL, "columnname" text NOT NULL, "tag" text NOT NULL, "value" text);
-CREATE TABLE "t_ili2db_dataset" ("t_id" bigserial NOT NULL, "datasetname" text NOT NULL, CONSTRAINT "t_ili2db_dataset_pkey" PRIMARY KEY ("t_id"), CONSTRAINT "t_ili2db_dataset_name_key" UNIQUE ("datasetname"));
+CREATE TABLE "t_ili2db_dataset" ("t_id" bigint NOT NULL, "datasetname" text NOT NULL, CONSTRAINT "t_ili2db_dataset_pkey" PRIMARY KEY ("t_id"), CONSTRAINT "t_ili2db_dataset_name_key" UNIQUE ("datasetname"));
 CREATE TABLE "t_ili2db_inheritance" ("thisclass" text NOT NULL, "superclass" text NOT NULL);
 CREATE TABLE "t_ili2db_model" ("file" text NOT NULL, "iliversion" text, "modelname" text, "content" text, "importdate" text);
 CREATE TABLE "t_ili2db_settings" ("tag" text NOT NULL, "settingvalue" text, CONSTRAINT "t_ili2db_settings_pkey" PRIMARY KEY ("tag"));

@@ -142,6 +142,14 @@ std::vector<schema::SqlStatement> PostgresDialect::renderCreate(
     const schema::Schema& schema) const {
     std::vector<schema::SqlStatement> statements;
 
+    // Sequences first: DEFAULT nextval('t_ili2db_seq') expressions are
+    // coerced to regclass when the CREATE TABLE statement is parsed, so
+    // the sequence must already exist (Java emits it the same way).
+    for (const schema::Sequence& sequence : schema.sequences) {
+        statements.push_back(schema::SqlStatement{
+            "CREATE SEQUENCE " + quoteIdentifier(sequence.name.name())});
+    }
+
     for (const Table& table : schema.tables) {
         std::string sql = "CREATE TABLE " + quoteIdentifier(table.name.name()) +
                           " (";
@@ -152,15 +160,16 @@ std::vector<schema::SqlStatement> PostgresDialect::renderCreate(
             }
             body += quoteIdentifier(column.name.name());
             if (column.autoIncrement) {
-                // bigserial only when the type is bigint (T_Id); other
-                // autoincrement types are not produced by SchemaLowerer.
+                // Java-compatible: t_id is a plain bigint whose default is
+                // the shared nextval('t_ili2db_seq') expression set by the
+                // lowerer (05 §4, ADR-0003) — never bigserial.
                 const auto* integer =
                     std::get_if<schema::Int64Type>(&column.type);
                 if (integer == nullptr) {
                     unsupported("PostgresDialect: autoIncrement requires "
                                 "Int64 column");
                 }
-                body += " bigserial";
+                body += " bigint";
             } else {
                 body += " " + typeName(column.type);
             }
@@ -238,11 +247,6 @@ std::vector<schema::SqlStatement> PostgresDialect::renderCreate(
             sql += " (" + identifierList(index.columns, *this) + ")";
             statements.push_back(schema::SqlStatement{std::move(sql)});
         }
-    }
-
-    for (const schema::Sequence& sequence : schema.sequences) {
-        statements.push_back(schema::SqlStatement{
-            "CREATE SEQUENCE " + quoteIdentifier(sequence.name.name())});
     }
 
     return statements;

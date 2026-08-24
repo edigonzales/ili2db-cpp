@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "UnsupportedCollection.Objects.Sample.T_Id",
-          "sqlName": "T_Id",
+          "id": "UnsupportedCollection.Objects.Sample.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "UnsupportedCollection.Objects.Sample.T_basket",
-          "sqlName": "T_basket",
+          "id": "UnsupportedCollection.Objects.Sample.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "UnsupportedCollection.Objects.Sample.tags.T_Id",
-          "sqlName": "T_Id",
+          "id": "UnsupportedCollection.Objects.Sample.tags.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "UnsupportedCollection.Objects.Sample.tags.T_basket",
-          "sqlName": "T_basket",
+          "id": "UnsupportedCollection.Objects.Sample.tags.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "UnsupportedCollection.Objects.Sample.tags.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "UnsupportedCollection.Objects.Sample.tags.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -135,7 +135,7 @@
             "UnsupportedCollection.Objects.Sample.tags.sample_tags"
           ],
           "targetColumns": [
-            "UnsupportedCollection.Objects.Sample.T_Id"
+            "UnsupportedCollection.Objects.Sample.t_id"
           ]
         }
       ],
@@ -177,10 +177,10 @@
       "id": "UnsupportedCollection.Objects.Sample.tags@UnsupportedCollection.Objects.Sample.tags",
       "property": "UnsupportedCollection.Objects.Sample.tags",
       "table": "UnsupportedCollection.Objects.Sample.tags",
-      "rowIdColumn": "UnsupportedCollection.Objects.Sample.tags.T_Id",
+      "rowIdColumn": "UnsupportedCollection.Objects.Sample.tags.t_id",
       "parentIdColumn": "UnsupportedCollection.Objects.Sample.tags.sample_tags",
       "valueColumn": "UnsupportedCollection.Objects.Sample.tags.tags",
-      "sequenceColumn": "UnsupportedCollection.Objects.Sample.tags.T_Seq",
+      "sequenceColumn": "UnsupportedCollection.Objects.Sample.tags.t_seq",
       "ordered": true
     }
   ],

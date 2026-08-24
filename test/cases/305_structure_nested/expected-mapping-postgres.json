@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureNested.Objects.Site.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureNested.Objects.Site.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "StructureNested.Objects.Site.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureNested.Objects.Site.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureNested.Objects.Place.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureNested.Objects.Place.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "StructureNested.Objects.Place.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureNested.Objects.Place.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "StructureNested.Objects.Place.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "StructureNested.Objects.Place.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -135,7 +135,7 @@
             "StructureNested.Objects.Place.site_mainplace"
           ],
           "targetColumns": [
-            "StructureNested.Objects.Site.T_Id"
+            "StructureNested.Objects.Site.t_id"
           ]
         }
       ],
@@ -158,8 +158,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureNested.Objects.Geo.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureNested.Objects.Geo.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -171,8 +171,8 @@
           "geometry": null
         },
         {
-          "id": "StructureNested.Objects.Geo.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureNested.Objects.Geo.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -184,8 +184,8 @@
           "geometry": null
         },
         {
-          "id": "StructureNested.Objects.Geo.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "StructureNested.Objects.Geo.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -248,7 +248,7 @@
             "StructureNested.Objects.Geo.place_position"
           ],
           "targetColumns": [
-            "StructureNested.Objects.Place.T_Id"
+            "StructureNested.Objects.Place.t_id"
           ]
         }
       ],
@@ -327,7 +327,7 @@
       "parentIdColumn": "StructureNested.Objects.Geo.place_position",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureNested.Objects.Geo.T_Seq",
+      "sequenceColumn": "StructureNested.Objects.Geo.t_seq",
       "ordered": false
     },
     {
@@ -341,7 +341,7 @@
       "parentIdColumn": "StructureNested.Objects.Place.site_mainplace",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureNested.Objects.Place.T_Seq",
+      "sequenceColumn": "StructureNested.Objects.Place.t_seq",
       "ordered": false
     }
   ],

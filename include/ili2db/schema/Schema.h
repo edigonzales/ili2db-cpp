@@ -54,8 +54,9 @@ struct Column final {
     SqlIdentifier name;
     DataType type = TextType{};
     bool nullable = true;
-    /// Auto-generated integer key (rendered as serial/bigserial in
-    /// PostgreSQL, INTEGER PRIMARY KEY AUTOINCREMENT in SQLite).
+    /// Auto-generated integer key. PostgreSQL: bigint plus a default
+    /// nextval('t_ili2db_seq') (Java-compatible shared sequence, see
+    /// SchemaLowerer); SQLite/GeoPackage: INTEGER PRIMARY KEY AUTOINCREMENT.
     bool autoIncrement = false;
     std::optional<std::string> defaultExpression;
     std::optional<std::string> comment;

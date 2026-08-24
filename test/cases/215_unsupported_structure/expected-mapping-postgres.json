@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "UnsupportedStructure.Objects.Person.T_Id",
-          "sqlName": "T_Id",
+          "id": "UnsupportedStructure.Objects.Person.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "UnsupportedStructure.Objects.Person.T_basket",
-          "sqlName": "T_basket",
+          "id": "UnsupportedStructure.Objects.Person.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "UnsupportedStructure.Objects.Address.T_Id",
-          "sqlName": "T_Id",
+          "id": "UnsupportedStructure.Objects.Address.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "UnsupportedStructure.Objects.Address.T_basket",
-          "sqlName": "T_basket",
+          "id": "UnsupportedStructure.Objects.Address.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "UnsupportedStructure.Objects.Address.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "UnsupportedStructure.Objects.Address.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -135,7 +135,7 @@
             "UnsupportedStructure.Objects.Address.person_address"
           ],
           "targetColumns": [
-            "UnsupportedStructure.Objects.Person.T_Id"
+            "UnsupportedStructure.Objects.Person.t_id"
           ]
         }
       ],
@@ -193,7 +193,7 @@
       "parentIdColumn": "UnsupportedStructure.Objects.Address.person_address",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "UnsupportedStructure.Objects.Address.T_Seq",
+      "sequenceColumn": "UnsupportedStructure.Objects.Address.t_seq",
       "ordered": false
     }
   ],

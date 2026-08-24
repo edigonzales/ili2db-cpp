@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferenceInternal.Objects.Holder.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferenceInternal.Objects.Holder.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "ReferenceInternal.Objects.Holder.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferenceInternal.Objects.Holder.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -85,7 +85,7 @@
             "ReferenceInternal.Objects.Holder.reftotarget"
           ],
           "targetColumns": [
-            "ReferenceInternal.Objects.Target.T_Id"
+            "ReferenceInternal.Objects.Target.t_id"
           ]
         },
         {
@@ -95,7 +95,7 @@
             "ReferenceInternal.Objects.Holder.mandatoryref"
           ],
           "targetColumns": [
-            "ReferenceInternal.Objects.Target.T_Id"
+            "ReferenceInternal.Objects.Target.t_id"
           ]
         }
       ],
@@ -126,8 +126,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferenceInternal.Objects.Target.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferenceInternal.Objects.Target.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -139,8 +139,8 @@
           "geometry": null
         },
         {
-          "id": "ReferenceInternal.Objects.Target.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferenceInternal.Objects.Target.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

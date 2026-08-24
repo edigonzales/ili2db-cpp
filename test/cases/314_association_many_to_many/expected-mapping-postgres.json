@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationManyToMany.Objects.A.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationManyToMany.Objects.A.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationManyToMany.Objects.A.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationManyToMany.Objects.A.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationManyToMany.Objects.A_Many_B_Many.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationManyToMany.Objects.A_Many_B_Many.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationManyToMany.Objects.A_Many_B_Many.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationManyToMany.Objects.A_Many_B_Many.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -139,7 +139,7 @@
             "AssociationManyToMany.Objects.A_Many_B_Many.manya"
           ],
           "targetColumns": [
-            "AssociationManyToMany.Objects.A.T_Id"
+            "AssociationManyToMany.Objects.A.t_id"
           ]
         },
         {
@@ -149,7 +149,7 @@
             "AssociationManyToMany.Objects.A_Many_B_Many.manyb"
           ],
           "targetColumns": [
-            "AssociationManyToMany.Objects.B.T_Id"
+            "AssociationManyToMany.Objects.B.t_id"
           ]
         }
       ],
@@ -180,8 +180,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationManyToMany.Objects.B.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationManyToMany.Objects.B.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -193,8 +193,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationManyToMany.Objects.B.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationManyToMany.Objects.B.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

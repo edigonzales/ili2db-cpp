@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationWithAttr.Objects.A.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationWithAttr.Objects.A.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationWithAttr.Objects.A.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationWithAttr.Objects.A.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationWithAttr.Objects.A_B_Attr.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationWithAttr.Objects.A_B_Attr.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationWithAttr.Objects.A_B_Attr.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationWithAttr.Objects.A_B_Attr.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -154,7 +154,7 @@
             "AssociationWithAttr.Objects.A_B_Attr.aleft"
           ],
           "targetColumns": [
-            "AssociationWithAttr.Objects.A.T_Id"
+            "AssociationWithAttr.Objects.A.t_id"
           ]
         },
         {
@@ -164,7 +164,7 @@
             "AssociationWithAttr.Objects.A_B_Attr.aright"
           ],
           "targetColumns": [
-            "AssociationWithAttr.Objects.B.T_Id"
+            "AssociationWithAttr.Objects.B.t_id"
           ]
         }
       ],
@@ -195,8 +195,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationWithAttr.Objects.B.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationWithAttr.Objects.B.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -208,8 +208,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationWithAttr.Objects.B.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationWithAttr.Objects.B.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

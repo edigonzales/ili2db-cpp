@@ -34,10 +34,11 @@ Ab Phase 5 enthält `ili2db_oracle_compare` zusätzlich den Vergleich der
 **tatsächlich erzeugten** Schemata: `run-create-schema-oracle.sh` lässt
 C++ `ili2pg create-schema` und Java `ili2pg --schemaimport` denselben
 Mini-Fall (300) in getrennten Schemata anlegen und vergleicht die
-normalisierten Strukturen (`compare-created-schema.py`). Die C++
-Metadaten-Tabellen werden als Teilmenge des Java-Schemas geprüft, weil
-Java zusätzliche Import-Buchhaltungstabellen anlegt, die das MVP-Profil
-nicht unterstützt (09-feature-matrix.md §8, ADR-0003).
+normalisierten Strukturen (`compare-created-schema.py`), Spaltennamen
+case-sensitiv. Die gepinnte Java-Version erzeugt für PostgreSQL exakt
+die zehn Metadaten-Tabellen des Compatibility-Sets, daher gilt hier
+Mengengleichheit; für GeoPackage (Phase 8) bleibt die Subset-Regel
+(09-feature-matrix.md §8, ADR-0003).
 
 ## Pinning
 

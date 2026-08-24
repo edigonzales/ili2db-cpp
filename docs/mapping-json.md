@@ -125,10 +125,12 @@ Profile-Entscheide: `docs/decisions/ADR-0002-geometry-crs-profile.md`.
 
 ## 5. Phase-2-Semantik (gepinnte Baseline)
 
-- Systemspalten: `T_Id` (int64, PK, NOT NULL), `T_basket` (int64, NOT NULL,
-  nur bei `persistBasket`), `T_Ili_Tid` (nur bei `persistTransferIds` und
+- Systemspalten: `t_id` (int64, PK, NOT NULL), `t_basket` (int64, NOT NULL,
+  nur bei `persistBasket`), `t_ili_tid` (nur bei `persistTransferIds` und
   vorhandener Topic-OID; unbounded `string`, auf PostgreSQL bei UUIDOID
-  nativ `uuid`).
+  nativ `uuid`). Kleinschreibung ist seit Phase 5 die Java-Katalogform
+  (ADR-0003) — vorher dokumentierte Schreibweise `T_Id`/`T_basket`/
+  `T_Ili_Tid` entfällt.
 - Primitive Typen: Boolean→`boolean`; Integer→`int32`/`int64` nach
   Wertebereich; Decimal→`decimal(p,s)`; unbounded NUMERIC→`double`;
   TEXT/MTEXT/NAME→`string` (+`maxLength`); Enumeration→`string` (Code als
@@ -137,7 +139,7 @@ Profile-Entscheide: `docs/decisions/ADR-0002-geometry-crs-profile.md`.
   `string`.
 - Naming: lowercased, Kollisionen deterministisch über
   Topic-/FQN-Qualifikation und numerische Suffixe, Trunkierung auf das
-  Backend-Limit (63). Systemspaltennamen (`T_Id`, …) bleiben reserviert und
+  Backend-Limit (63). Systemspaltennamen (`t_id`, …) bleiben reserviert und
   werden nicht umbenannt.
 - Nicht unterstützte Konstrukte (Vererbung, Structures, Collections,
   Referenzen, Assoziationen, Views, Geometrien) scheitern geschlossen mit

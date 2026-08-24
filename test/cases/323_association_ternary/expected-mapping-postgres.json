@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationTernary.Objects.A.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationTernary.Objects.A.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationTernary.Objects.A.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationTernary.Objects.A.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationTernary.Objects.A_B_C.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationTernary.Objects.A_B_C.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationTernary.Objects.A_B_C.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationTernary.Objects.A_B_C.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -154,7 +154,7 @@
             "AssociationTernary.Objects.A_B_C.rolea"
           ],
           "targetColumns": [
-            "AssociationTernary.Objects.A.T_Id"
+            "AssociationTernary.Objects.A.t_id"
           ]
         },
         {
@@ -164,7 +164,7 @@
             "AssociationTernary.Objects.A_B_C.roleb"
           ],
           "targetColumns": [
-            "AssociationTernary.Objects.B.T_Id"
+            "AssociationTernary.Objects.B.t_id"
           ]
         },
         {
@@ -174,7 +174,7 @@
             "AssociationTernary.Objects.A_B_C.rolec"
           ],
           "targetColumns": [
-            "AssociationTernary.Objects.C.T_Id"
+            "AssociationTernary.Objects.C.t_id"
           ]
         }
       ],
@@ -213,8 +213,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationTernary.Objects.B.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationTernary.Objects.B.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -226,8 +226,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationTernary.Objects.B.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationTernary.Objects.B.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -267,8 +267,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationTernary.Objects.C.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationTernary.Objects.C.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -280,8 +280,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationTernary.Objects.C.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationTernary.Objects.C.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

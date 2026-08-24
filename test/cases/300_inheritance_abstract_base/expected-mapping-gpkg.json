@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "InheritanceAbstract.Objects.SubA.T_Id",
-          "sqlName": "T_Id",
+          "id": "InheritanceAbstract.Objects.SubA.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "InheritanceAbstract.Objects.SubA.T_basket",
-          "sqlName": "T_basket",
+          "id": "InheritanceAbstract.Objects.SubA.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -90,8 +90,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "InheritanceAbstract.Objects.SubB.T_Id",
-          "sqlName": "T_Id",
+          "id": "InheritanceAbstract.Objects.SubB.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -103,8 +103,8 @@
           "geometry": null
         },
         {
-          "id": "InheritanceAbstract.Objects.SubB.T_basket",
-          "sqlName": "T_basket",
+          "id": "InheritanceAbstract.Objects.SubB.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

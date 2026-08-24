@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "GeometryTwoAttrs.Objects.Geo.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryTwoAttrs.Objects.Geo.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryTwoAttrs.Objects.Geo.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryTwoAttrs.Objects.Geo.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -83,8 +83,8 @@
       "mainTable": "GeometryTwoAttrs.Objects.Geo",
       "columns": [
         {
-          "id": "GeometryTwoAttrs.Objects.Geo.refPoint.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryTwoAttrs.Objects.Geo.refPoint.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -96,8 +96,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryTwoAttrs.Objects.Geo.refPoint.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryTwoAttrs.Objects.Geo.refPoint.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -134,13 +134,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_refpoint_T_Id",
+          "stableName": "geo_refpoint_t_id",
           "targetTable": "GeometryTwoAttrs.Objects.Geo",
           "sourceColumns": [
-            "GeometryTwoAttrs.Objects.Geo.refPoint.T_Id"
+            "GeometryTwoAttrs.Objects.Geo.refPoint.t_id"
           ],
           "targetColumns": [
-            "GeometryTwoAttrs.Objects.Geo.T_Id"
+            "GeometryTwoAttrs.Objects.Geo.t_id"
           ]
         }
       ],

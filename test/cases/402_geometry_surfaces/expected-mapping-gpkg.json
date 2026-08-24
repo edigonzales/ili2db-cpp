@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "GeometrySurfaces.Objects.Geo.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometrySurfaces.Objects.Geo.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "GeometrySurfaces.Objects.Geo.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometrySurfaces.Objects.Geo.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -83,8 +83,8 @@
       "mainTable": "GeometrySurfaces.Objects.Geo",
       "columns": [
         {
-          "id": "GeometrySurfaces.Objects.Geo.curvedSurface.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometrySurfaces.Objects.Geo.curvedSurface.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -96,8 +96,8 @@
           "geometry": null
         },
         {
-          "id": "GeometrySurfaces.Objects.Geo.curvedSurface.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometrySurfaces.Objects.Geo.curvedSurface.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -134,13 +134,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_curvedsurface_T_Id",
+          "stableName": "geo_curvedsurface_t_id",
           "targetTable": "GeometrySurfaces.Objects.Geo",
           "sourceColumns": [
-            "GeometrySurfaces.Objects.Geo.curvedSurface.T_Id"
+            "GeometrySurfaces.Objects.Geo.curvedSurface.t_id"
           ],
           "targetColumns": [
-            "GeometrySurfaces.Objects.Geo.T_Id"
+            "GeometrySurfaces.Objects.Geo.t_id"
           ]
         }
       ],
@@ -155,8 +155,8 @@
       "mainTable": "GeometrySurfaces.Objects.Geo",
       "columns": [
         {
-          "id": "GeometrySurfaces.Objects.Geo.area.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometrySurfaces.Objects.Geo.area.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -168,8 +168,8 @@
           "geometry": null
         },
         {
-          "id": "GeometrySurfaces.Objects.Geo.area.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometrySurfaces.Objects.Geo.area.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -206,13 +206,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_area_T_Id",
+          "stableName": "geo_area_t_id",
           "targetTable": "GeometrySurfaces.Objects.Geo",
           "sourceColumns": [
-            "GeometrySurfaces.Objects.Geo.area.T_Id"
+            "GeometrySurfaces.Objects.Geo.area.t_id"
           ],
           "targetColumns": [
-            "GeometrySurfaces.Objects.Geo.T_Id"
+            "GeometrySurfaces.Objects.Geo.t_id"
           ]
         }
       ],
@@ -227,8 +227,8 @@
       "mainTable": "GeometrySurfaces.Objects.Geo",
       "columns": [
         {
-          "id": "GeometrySurfaces.Objects.Geo.multiSurface.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometrySurfaces.Objects.Geo.multiSurface.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -240,8 +240,8 @@
           "geometry": null
         },
         {
-          "id": "GeometrySurfaces.Objects.Geo.multiSurface.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometrySurfaces.Objects.Geo.multiSurface.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -278,13 +278,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_multisurface_T_Id",
+          "stableName": "geo_multisurface_t_id",
           "targetTable": "GeometrySurfaces.Objects.Geo",
           "sourceColumns": [
-            "GeometrySurfaces.Objects.Geo.multiSurface.T_Id"
+            "GeometrySurfaces.Objects.Geo.multiSurface.t_id"
           ],
           "targetColumns": [
-            "GeometrySurfaces.Objects.Geo.T_Id"
+            "GeometrySurfaces.Objects.Geo.t_id"
           ]
         }
       ],
@@ -299,8 +299,8 @@
       "mainTable": "GeometrySurfaces.Objects.Geo",
       "columns": [
         {
-          "id": "GeometrySurfaces.Objects.Geo.multiArea.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometrySurfaces.Objects.Geo.multiArea.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -312,8 +312,8 @@
           "geometry": null
         },
         {
-          "id": "GeometrySurfaces.Objects.Geo.multiArea.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometrySurfaces.Objects.Geo.multiArea.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -350,13 +350,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_multiarea_T_Id",
+          "stableName": "geo_multiarea_t_id",
           "targetTable": "GeometrySurfaces.Objects.Geo",
           "sourceColumns": [
-            "GeometrySurfaces.Objects.Geo.multiArea.T_Id"
+            "GeometrySurfaces.Objects.Geo.multiArea.t_id"
           ],
           "targetColumns": [
-            "GeometrySurfaces.Objects.Geo.T_Id"
+            "GeometrySurfaces.Objects.Geo.t_id"
           ]
         }
       ],

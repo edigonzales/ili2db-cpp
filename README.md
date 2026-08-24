@@ -116,7 +116,7 @@ Umgesetzt (Profile-Entscheide:
   libpq-Typen in Public Headern): `PgConnection` (RAII, Rollback im
   Transaction-Dtor, Driver-Fehler mit Servertext als Detail),
   `PostgresDialect` (DDL mit PostGIS-Typmods inkl. curved SQL/MM,
-  `bigserial`-T_Id), PostGIS-Verfügbarkeitscheck (Extension-Create nur
+  Java-kompatible geteilte `t_ili2db_seq` für `t_id`), PostGIS-Verfügbarkeitscheck (Extension-Create nur
   mit `--create-postgis-extension`), `PgSchemaInspector`
   (Katalog-Introspektion inkl. Geometry-Metadaten).
 - **`MappingCatalog`**: persistierbare Runtime-Sicht
@@ -214,7 +214,7 @@ Umgesetzt:
   Backend-Identifier-Limit (63), reservierte Systemspaltennamen.
 - `RelationalModel` (immutabel, nur über Builder/Planner konstruierbar),
   `TableMapping`/`ColumnMapping`/`ClassMapping` mit stabilen, von
-  SQL-Namen getrennten IDs, Systemspalten `T_Id`/`T_basket`/`T_Ili_Tid`,
+  SQL-Namen getrennten IDs, Systemspalten `t_id`/`t_basket`/`t_ili_tid`,
   primitive `ScalarMapping`s, Enum als Text, `MetadataPlan`,
   `MappingValidator` (alle anwendbaren Invarianten aus 03 §19 inkl.
   vorwärtskompatibler Checks für Phase 3/4), kanonischer JSON-Serializer

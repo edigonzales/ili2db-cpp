@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "OidInheritance.Objects.SubA.T_Id",
-          "sqlName": "T_Id",
+          "id": "OidInheritance.Objects.SubA.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "OidInheritance.Objects.SubA.T_basket",
-          "sqlName": "T_basket",
+          "id": "OidInheritance.Objects.SubA.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -47,8 +47,8 @@
           "geometry": null
         },
         {
-          "id": "OidInheritance.Objects.SubA.T_Ili_Tid",
-          "sqlName": "T_Ili_Tid",
+          "id": "OidInheritance.Objects.SubA.t_ili_tid",
+          "sqlName": "t_ili_tid",
           "logicalKind": "string",
           "source": {
             "system": "iliTid"
@@ -103,8 +103,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "OidInheritance.Objects.SubB.T_Id",
-          "sqlName": "T_Id",
+          "id": "OidInheritance.Objects.SubB.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -116,8 +116,8 @@
           "geometry": null
         },
         {
-          "id": "OidInheritance.Objects.SubB.T_basket",
-          "sqlName": "T_basket",
+          "id": "OidInheritance.Objects.SubB.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -129,8 +129,8 @@
           "geometry": null
         },
         {
-          "id": "OidInheritance.Objects.SubB.T_Ili_Tid",
-          "sqlName": "T_Ili_Tid",
+          "id": "OidInheritance.Objects.SubB.t_ili_tid",
+          "sqlName": "t_ili_tid",
           "logicalKind": "string",
           "source": {
             "system": "iliTid"
@@ -208,7 +208,7 @@
         "discriminatorValue": null
       },
       "oid": {
-        "column": "OidInheritance.Objects.SubA.T_Ili_Tid",
+        "column": "OidInheritance.Objects.SubA.t_ili_tid",
         "domain": "INTERLIS.STANDARDOID",
         "uuid": false
       },
@@ -231,7 +231,7 @@
         "discriminatorValue": null
       },
       "oid": {
-        "column": "OidInheritance.Objects.SubB.T_Ili_Tid",
+        "column": "OidInheritance.Objects.SubB.t_ili_tid",
         "domain": "INTERLIS.STANDARDOID",
         "uuid": false
       },

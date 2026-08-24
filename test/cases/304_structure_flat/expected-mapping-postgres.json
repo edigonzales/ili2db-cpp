@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureFlat.Objects.Person.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureFlat.Objects.Person.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "StructureFlat.Objects.Person.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureFlat.Objects.Person.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureFlat.Objects.Address.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureFlat.Objects.Address.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "StructureFlat.Objects.Address.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureFlat.Objects.Address.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "StructureFlat.Objects.Address.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "StructureFlat.Objects.Address.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -189,7 +189,7 @@
             "StructureFlat.Objects.Address.person_address"
           ],
           "targetColumns": [
-            "StructureFlat.Objects.Person.T_Id"
+            "StructureFlat.Objects.Person.t_id"
           ]
         },
         {
@@ -199,7 +199,7 @@
             "StructureFlat.Objects.Address.person_mandatoryaddress"
           ],
           "targetColumns": [
-            "StructureFlat.Objects.Person.T_Id"
+            "StructureFlat.Objects.Person.t_id"
           ]
         },
         {
@@ -209,7 +209,7 @@
             "StructureFlat.Objects.Address.person_pastaddresses"
           ],
           "targetColumns": [
-            "StructureFlat.Objects.Person.T_Id"
+            "StructureFlat.Objects.Person.t_id"
           ]
         },
         {
@@ -219,7 +219,7 @@
             "StructureFlat.Objects.Address.person_addressbag"
           ],
           "targetColumns": [
-            "StructureFlat.Objects.Person.T_Id"
+            "StructureFlat.Objects.Person.t_id"
           ]
         }
       ],
@@ -314,7 +314,7 @@
       "parentIdColumn": "StructureFlat.Objects.Address.person_address",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "sequenceColumn": "StructureFlat.Objects.Address.t_seq",
       "ordered": false
     },
     {
@@ -328,7 +328,7 @@
       "parentIdColumn": "StructureFlat.Objects.Address.person_mandatoryaddress",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "sequenceColumn": "StructureFlat.Objects.Address.t_seq",
       "ordered": false
     },
     {
@@ -342,7 +342,7 @@
       "parentIdColumn": "StructureFlat.Objects.Address.person_pastaddresses",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "sequenceColumn": "StructureFlat.Objects.Address.t_seq",
       "ordered": true
     },
     {
@@ -356,7 +356,7 @@
       "parentIdColumn": "StructureFlat.Objects.Address.person_addressbag",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureFlat.Objects.Address.T_Seq",
+      "sequenceColumn": "StructureFlat.Objects.Address.t_seq",
       "ordered": false
     }
   ],

@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CaseCollision.Objects.FOO.T_Id",
-          "sqlName": "T_Id",
+          "id": "CaseCollision.Objects.FOO.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "CaseCollision.Objects.FOO.T_basket",
-          "sqlName": "T_basket",
+          "id": "CaseCollision.Objects.FOO.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CaseCollision.Objects.Foo.T_Id",
-          "sqlName": "T_Id",
+          "id": "CaseCollision.Objects.Foo.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "CaseCollision.Objects.Foo.T_basket",
-          "sqlName": "T_basket",
+          "id": "CaseCollision.Objects.Foo.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

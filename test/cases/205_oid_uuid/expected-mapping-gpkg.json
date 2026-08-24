@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "OidUuid.Objects.Sample.T_Id",
-          "sqlName": "T_Id",
+          "id": "OidUuid.Objects.Sample.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "OidUuid.Objects.Sample.T_basket",
-          "sqlName": "T_basket",
+          "id": "OidUuid.Objects.Sample.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -47,8 +47,8 @@
           "geometry": null
         },
         {
-          "id": "OidUuid.Objects.Sample.T_Ili_Tid",
-          "sqlName": "T_Ili_Tid",
+          "id": "OidUuid.Objects.Sample.t_ili_tid",
+          "sqlName": "t_ili_tid",
           "logicalKind": "string",
           "source": {
             "system": "iliTid"
@@ -95,7 +95,7 @@
         "discriminatorValue": null
       },
       "oid": {
-        "column": "OidUuid.Objects.Sample.T_Ili_Tid",
+        "column": "OidUuid.Objects.Sample.t_ili_tid",
         "domain": "INTERLIS.UUIDOID",
         "uuid": true
       },

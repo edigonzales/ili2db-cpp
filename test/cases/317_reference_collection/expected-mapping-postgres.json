@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferenceCollection.Objects.RefHolder.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferenceCollection.Objects.RefHolder.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "ReferenceCollection.Objects.RefHolder.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferenceCollection.Objects.RefHolder.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferenceCollection.Objects.Target.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferenceCollection.Objects.Target.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "ReferenceCollection.Objects.Target.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferenceCollection.Objects.Target.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -114,8 +114,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferenceCollection.Objects.RefHolder.refs.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferenceCollection.Objects.RefHolder.refs.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -127,8 +127,8 @@
           "geometry": null
         },
         {
-          "id": "ReferenceCollection.Objects.RefHolder.refs.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferenceCollection.Objects.RefHolder.refs.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -140,8 +140,8 @@
           "geometry": null
         },
         {
-          "id": "ReferenceCollection.Objects.RefHolder.refs.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "ReferenceCollection.Objects.RefHolder.refs.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -189,7 +189,7 @@
             "ReferenceCollection.Objects.RefHolder.refs.refholder_refs"
           ],
           "targetColumns": [
-            "ReferenceCollection.Objects.RefHolder.T_Id"
+            "ReferenceCollection.Objects.RefHolder.t_id"
           ]
         },
         {
@@ -199,7 +199,7 @@
             "ReferenceCollection.Objects.RefHolder.refs.refs"
           ],
           "targetColumns": [
-            "ReferenceCollection.Objects.Target.T_Id"
+            "ReferenceCollection.Objects.Target.t_id"
           ]
         }
       ],
@@ -259,10 +259,10 @@
       "id": "ReferenceCollection.Objects.RefHolder.refs@ReferenceCollection.Objects.RefHolder.refs",
       "property": "ReferenceCollection.Objects.RefHolder.refs",
       "table": "ReferenceCollection.Objects.RefHolder.refs",
-      "rowIdColumn": "ReferenceCollection.Objects.RefHolder.refs.T_Id",
+      "rowIdColumn": "ReferenceCollection.Objects.RefHolder.refs.t_id",
       "parentIdColumn": "ReferenceCollection.Objects.RefHolder.refs.refholder_refs",
       "valueColumn": "ReferenceCollection.Objects.RefHolder.refs.refs",
-      "sequenceColumn": "ReferenceCollection.Objects.RefHolder.refs.T_Seq",
+      "sequenceColumn": "ReferenceCollection.Objects.RefHolder.refs.t_seq",
       "ordered": true
     },
     {

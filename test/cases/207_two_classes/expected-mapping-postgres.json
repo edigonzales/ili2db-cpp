@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "TwoClasses.Objects.First.T_Id",
-          "sqlName": "T_Id",
+          "id": "TwoClasses.Objects.First.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "TwoClasses.Objects.First.T_basket",
-          "sqlName": "T_basket",
+          "id": "TwoClasses.Objects.First.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "TwoClasses.Objects.Second.T_Id",
-          "sqlName": "T_Id",
+          "id": "TwoClasses.Objects.Second.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "TwoClasses.Objects.Second.T_basket",
-          "sqlName": "T_basket",
+          "id": "TwoClasses.Objects.Second.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

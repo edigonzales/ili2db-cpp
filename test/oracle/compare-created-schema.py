@@ -3,11 +3,10 @@
 the schema C++ ili2pg created against the schema Java ili2pg created for
 the same model (07-test-and-compatibility-strategy.md §8).
 
-Compared: data table names (t_ili2db_* excluded), column names, logical
-type families and nullability. The C++ metadata table set must be a subset
-of the Java one (Java additionally creates import-tracking tables the MVP
-profile does not support, 09-feature-matrix.md).
-Identifiers are compared lower case.
+Compared: data table names (t_ili2db_* excluded), column names
+(case-sensitively), logical type families and nullability; the metadata
+table name sets must match exactly (the pinned Java version creates
+exactly the compatibility set for PostgreSQL).
 """
 
 import json
@@ -26,7 +25,10 @@ def tables_of(description):
             continue
         columns = {}
         for column in table["columns"]:
-            columns[column["name"].lower()] = {
+            # Column names are compared case-sensitively: the C++ schema
+            # stores Java's catalog casing (lower-case system columns), so
+            # both descriptions must be byte-identical here (ADR-0003).
+            columns[column["name"]] = {
                 "type": column["type"],
                 "nullable": column["nullable"],
             }
@@ -69,18 +71,17 @@ def main():
                     f"C++ {cpp_tables[table][column]['nullable']} vs "
                     f"Java {oracle_tables[table][column]['nullable']}")
 
-    # Metadata table sets: the C++ compatibility set must be a subset of
-    # the Java schema. Java additionally creates tables the MVP profile
-    # does not support (t_ili2db_import*, t_ili2db_meta_attrs, ...;
-    # 09-feature-matrix.md: "nein" for the MVP writer).
+    # Metadata table sets must match: the pinned Java version creates
+    # exactly the ten tables of the compatibility set for PostgreSQL
+    # (09-feature-matrix.md §8, ADR-0003). A subset rule can be
+    # reintroduced for GeoPackage in phase 8 if Java adds extra tables
+    # there.
     cpp_meta = set(table.lower() for table in cpp["metadataTables"])
     oracle_meta = set(table.lower() for table in oracle["metadataTables"])
-    missing = sorted(cpp_meta - oracle_meta)
-    if missing:
+    if cpp_meta != oracle_meta:
         failures.append(
-            f"metadata tables missing in Java schema: {missing}")
-    if not cpp_meta:
-        failures.append("C++ created schema has no metadata tables")
+            f"metadata tables differ: C++ {sorted(cpp_meta)} vs "
+            f"Java {sorted(oracle_meta)}")
 
     if failures:
         print("created-schema oracle comparison FAILED:")

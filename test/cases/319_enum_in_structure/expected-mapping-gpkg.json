@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "EnumInStructure.Objects.Gallery.T_Id",
-          "sqlName": "T_Id",
+          "id": "EnumInStructure.Objects.Gallery.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "EnumInStructure.Objects.Gallery.T_basket",
-          "sqlName": "T_basket",
+          "id": "EnumInStructure.Objects.Gallery.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "EnumInStructure.Objects.Painting.T_Id",
-          "sqlName": "T_Id",
+          "id": "EnumInStructure.Objects.Painting.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "EnumInStructure.Objects.Painting.T_basket",
-          "sqlName": "T_basket",
+          "id": "EnumInStructure.Objects.Painting.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "EnumInStructure.Objects.Painting.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "EnumInStructure.Objects.Painting.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -150,7 +150,7 @@
             "EnumInStructure.Objects.Painting.gallery_painting"
           ],
           "targetColumns": [
-            "EnumInStructure.Objects.Gallery.T_Id"
+            "EnumInStructure.Objects.Gallery.t_id"
           ]
         }
       ],
@@ -218,7 +218,7 @@
       "parentIdColumn": "EnumInStructure.Objects.Painting.gallery_painting",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "EnumInStructure.Objects.Painting.T_Seq",
+      "sequenceColumn": "EnumInStructure.Objects.Painting.t_seq",
       "ordered": false
     }
   ],

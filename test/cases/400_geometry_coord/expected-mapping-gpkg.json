@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "GeometryCoord.Objects.Geo.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryCoord.Objects.Geo.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryCoord.Objects.Geo.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryCoord.Objects.Geo.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -83,8 +83,8 @@
       "mainTable": "GeometryCoord.Objects.Geo",
       "columns": [
         {
-          "id": "GeometryCoord.Objects.Geo.point3.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryCoord.Objects.Geo.point3.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -96,8 +96,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryCoord.Objects.Geo.point3.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryCoord.Objects.Geo.point3.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -134,13 +134,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_point3_T_Id",
+          "stableName": "geo_point3_t_id",
           "targetTable": "GeometryCoord.Objects.Geo",
           "sourceColumns": [
-            "GeometryCoord.Objects.Geo.point3.T_Id"
+            "GeometryCoord.Objects.Geo.point3.t_id"
           ],
           "targetColumns": [
-            "GeometryCoord.Objects.Geo.T_Id"
+            "GeometryCoord.Objects.Geo.t_id"
           ]
         }
       ],

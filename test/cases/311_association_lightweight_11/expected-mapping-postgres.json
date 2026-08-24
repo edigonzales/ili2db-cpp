@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationLightweight11.Objects.A.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationLightweight11.Objects.A.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationLightweight11.Objects.A.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationLightweight11.Objects.A.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationLightweight11.Objects.B.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationLightweight11.Objects.B.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationLightweight11.Objects.B.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationLightweight11.Objects.B.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -139,7 +139,7 @@
             "AssociationLightweight11.Objects.B.rolea"
           ],
           "targetColumns": [
-            "AssociationLightweight11.Objects.A.T_Id"
+            "AssociationLightweight11.Objects.A.t_id"
           ]
         }
       ],

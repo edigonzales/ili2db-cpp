@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "FlatScalars.Objects.Sample.T_Id",
-          "sqlName": "T_Id",
+          "id": "FlatScalars.Objects.Sample.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "FlatScalars.Objects.Sample.T_basket",
-          "sqlName": "T_basket",
+          "id": "FlatScalars.Objects.Sample.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

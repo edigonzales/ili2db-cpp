@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "DeepStructureChain.Objects.Root.T_Id",
-          "sqlName": "T_Id",
+          "id": "DeepStructureChain.Objects.Root.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "DeepStructureChain.Objects.Root.T_basket",
-          "sqlName": "T_basket",
+          "id": "DeepStructureChain.Objects.Root.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "DeepStructureChain.Objects.LevelA.T_Id",
-          "sqlName": "T_Id",
+          "id": "DeepStructureChain.Objects.LevelA.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "DeepStructureChain.Objects.LevelA.T_basket",
-          "sqlName": "T_basket",
+          "id": "DeepStructureChain.Objects.LevelA.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "DeepStructureChain.Objects.LevelA.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "DeepStructureChain.Objects.LevelA.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -135,7 +135,7 @@
             "DeepStructureChain.Objects.LevelA.root_levela"
           ],
           "targetColumns": [
-            "DeepStructureChain.Objects.Root.T_Id"
+            "DeepStructureChain.Objects.Root.t_id"
           ]
         }
       ],
@@ -158,8 +158,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "DeepStructureChain.Objects.LevelB.T_Id",
-          "sqlName": "T_Id",
+          "id": "DeepStructureChain.Objects.LevelB.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -171,8 +171,8 @@
           "geometry": null
         },
         {
-          "id": "DeepStructureChain.Objects.LevelB.T_basket",
-          "sqlName": "T_basket",
+          "id": "DeepStructureChain.Objects.LevelB.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -184,8 +184,8 @@
           "geometry": null
         },
         {
-          "id": "DeepStructureChain.Objects.LevelB.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "DeepStructureChain.Objects.LevelB.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -233,7 +233,7 @@
             "DeepStructureChain.Objects.LevelB.levela_levelb"
           ],
           "targetColumns": [
-            "DeepStructureChain.Objects.LevelA.T_Id"
+            "DeepStructureChain.Objects.LevelA.t_id"
           ]
         }
       ],
@@ -256,8 +256,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "DeepStructureChain.Objects.LevelC.T_Id",
-          "sqlName": "T_Id",
+          "id": "DeepStructureChain.Objects.LevelC.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -269,8 +269,8 @@
           "geometry": null
         },
         {
-          "id": "DeepStructureChain.Objects.LevelC.T_basket",
-          "sqlName": "T_basket",
+          "id": "DeepStructureChain.Objects.LevelC.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -282,8 +282,8 @@
           "geometry": null
         },
         {
-          "id": "DeepStructureChain.Objects.LevelC.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "DeepStructureChain.Objects.LevelC.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -331,7 +331,7 @@
             "DeepStructureChain.Objects.LevelC.levelb_levelc"
           ],
           "targetColumns": [
-            "DeepStructureChain.Objects.LevelB.T_Id"
+            "DeepStructureChain.Objects.LevelB.t_id"
           ]
         }
       ],
@@ -411,7 +411,7 @@
       "parentIdColumn": "DeepStructureChain.Objects.LevelC.levelb_levelc",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "DeepStructureChain.Objects.LevelC.T_Seq",
+      "sequenceColumn": "DeepStructureChain.Objects.LevelC.t_seq",
       "ordered": false
     },
     {
@@ -425,7 +425,7 @@
       "parentIdColumn": "DeepStructureChain.Objects.LevelB.levela_levelb",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "DeepStructureChain.Objects.LevelB.T_Seq",
+      "sequenceColumn": "DeepStructureChain.Objects.LevelB.t_seq",
       "ordered": false
     },
     {
@@ -439,7 +439,7 @@
       "parentIdColumn": "DeepStructureChain.Objects.LevelA.root_levela",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "DeepStructureChain.Objects.LevelA.T_Seq",
+      "sequenceColumn": "DeepStructureChain.Objects.LevelA.t_seq",
       "ordered": false
     }
   ],

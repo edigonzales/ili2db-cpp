@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureInheritance.Objects.Site.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureInheritance.Objects.Site.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "StructureInheritance.Objects.Site.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureInheritance.Objects.Site.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureInheritance.Objects.Building.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureInheritance.Objects.Building.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "StructureInheritance.Objects.Building.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureInheritance.Objects.Building.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "StructureInheritance.Objects.Building.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "StructureInheritance.Objects.Building.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -153,7 +153,7 @@
             "StructureInheritance.Objects.Building.site_building"
           ],
           "targetColumns": [
-            "StructureInheritance.Objects.Site.T_Id"
+            "StructureInheritance.Objects.Site.t_id"
           ]
         }
       ],
@@ -221,7 +221,7 @@
       "parentIdColumn": "StructureInheritance.Objects.Building.site_building",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureInheritance.Objects.Building.T_Seq",
+      "sequenceColumn": "StructureInheritance.Objects.Building.t_seq",
       "ordered": false
     }
   ],

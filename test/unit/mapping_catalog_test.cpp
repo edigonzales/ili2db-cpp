@@ -55,7 +55,7 @@ void testLookups(ili2db::test::TestContext& context) {
     const auto& table = catalog.table(byId.mainTable);
     TEST_CHECK_EQ(context, table.sqlName, std::string("item"));
 
-    // Properties: T_Id/T_basket are system columns (not property mappings),
+    // Properties: t_id/t_basket are system columns (not property mappings),
     // so the class has exactly the two scalar property mappings.
     TEST_CHECK_EQ(context, catalog.properties(byId.classId).size(), 2U);
 

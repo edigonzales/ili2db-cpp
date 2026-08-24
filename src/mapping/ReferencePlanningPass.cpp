@@ -72,7 +72,7 @@ ColumnId addExternalColumn(PlannerState& state, TableMapping& table,
     return columnId;
 }
 
-/// T_Id of a target table (the shared-id primary key all object tables use).
+/// t_id of a target table (the shared-id primary key all object tables use).
 ColumnId targetPrimaryKey(const ReferenceTarget& target) {
     return ColumnId(
         columnIdValue(target.table.value, std::string(kColumnInternalId)));
@@ -116,7 +116,7 @@ std::vector<PropertyMappingId> planReferenceInto(
         if (strongness.has_value()) {
             mapping.strongness = *strongness;
         }
-        // Ordered roles carry a sequence column "<role>_T_Seq" when the
+        // Ordered roles carry a sequence column "<role>_t_seq" when the
         // opposite role is ordered (Java rule).
         if (oppositeOrdered) {
             const std::string orderName =

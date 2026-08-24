@@ -44,7 +44,7 @@ void ClassTablePlanningPass::run(PlannerState& state) {
         if (plan.multipleTypes) {
             addTypeDiscriminatorColumn(state, table);
         }
-        // T_Ili_Tid on object tables (not associations) with a topic OID.
+        // t_ili_tid on object tables (not associations) with a topic OID.
         if (plan.info.kind == model::ClassKind::Class &&
             state.options.persistTransferIds) {
             const model::OidInfo oid =

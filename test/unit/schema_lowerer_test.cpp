@@ -95,17 +95,23 @@ void testFlatScalarTable(ili2db::test::TestContext& context) {
     }
     TEST_CHECK_EQ(context, sample->columns.size(), 9U);
 
-    const Column* tId = findColumn(*sample, "T_Id");
+    const Column* tId = findColumn(*sample, "t_id");
     TEST_CHECK(context, tId != nullptr);
     if (tId != nullptr) {
         TEST_CHECK(context, std::holds_alternative<
                                  ili2db::schema::Int64Type>(tId->type));
         TEST_CHECK(context, !tId->nullable);
         TEST_CHECK(context, tId->autoIncrement);
+        // Java-compatible shared sequence default (ADR-0003).
+        TEST_CHECK(context, tId->defaultExpression.has_value());
+        if (tId->defaultExpression.has_value()) {
+            TEST_CHECK_EQ(context, *tId->defaultExpression,
+                          std::string("nextval('t_ili2db_seq')"));
+        }
     }
     TEST_CHECK(context, !sample->primaryKey.columns.empty());
     TEST_CHECK_EQ(context, sample->primaryKey.columns[0].name(),
-                  std::string("T_Id"));
+                  std::string("t_id"));
     TEST_CHECK_EQ(context, sample->primaryKey.name.value_or(""),
                   std::string("sample_pkey"));
 
@@ -203,13 +209,23 @@ void testMetadataTables(ili2db::test::TestContext& context) {
         const Column* tId = findColumn(*dataset, "t_id");
         TEST_CHECK(context, tId != nullptr);
         if (tId != nullptr) {
-            TEST_CHECK(context, tId->autoIncrement);
+            // Metadata ids are plain bigint without default: Java writes
+            // them explicitly (ADR-0003).
+            TEST_CHECK(context, !tId->autoIncrement);
+            TEST_CHECK(context, !tId->defaultExpression.has_value());
         }
         const Column* datasetName = findColumn(*dataset, "datasetname");
         TEST_CHECK(context, datasetName != nullptr);
         if (datasetName != nullptr) {
             TEST_CHECK(context, !datasetName->nullable);
         }
+    }
+
+    // One schema-wide Java-compatible sequence for the object T_Id.
+    TEST_CHECK_EQ(context, schema.sequences.size(), 1U);
+    if (schema.sequences.size() == 1) {
+        TEST_CHECK_EQ(context, schema.sequences[0].name.name(),
+                      std::string("t_ili2db_seq"));
     }
 }
 
@@ -309,7 +325,7 @@ void testStructureForeignKeys(ili2db::test::TestContext& context) {
     const Schema schema = SchemaLowerer(Backend::Postgres).lower(planned);
 
     // The structure class Address gets its own table ("address"); the
-    // parent link column "holder_address" references the parent T_Id.
+    // parent link column "holder_address" references the parent t_id.
     const Table* holder = findTable(schema, "holder");
     const Table* address = findTable(schema, "address");
     TEST_CHECK(context, holder != nullptr);
@@ -325,7 +341,7 @@ void testStructureForeignKeys(ili2db::test::TestContext& context) {
                       std::string("holder"));
         TEST_CHECK_EQ(context,
                       address->foreignKeys[0].referencedColumns[0].name(),
-                      std::string("T_Id"));
+                      std::string("t_id"));
         TEST_CHECK_EQ(context, address->foreignKeys[0].columns[0].name(),
                       std::string("holder_address"));
     }

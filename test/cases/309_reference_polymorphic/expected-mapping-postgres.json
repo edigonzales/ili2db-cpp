@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferencePolymorphic.Objects.Alpha.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferencePolymorphic.Objects.Alpha.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "ReferencePolymorphic.Objects.Alpha.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferencePolymorphic.Objects.Alpha.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -90,8 +90,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferencePolymorphic.Objects.Beta.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferencePolymorphic.Objects.Beta.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -103,8 +103,8 @@
           "geometry": null
         },
         {
-          "id": "ReferencePolymorphic.Objects.Beta.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferencePolymorphic.Objects.Beta.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -159,8 +159,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "ReferencePolymorphic.Objects.Holder.T_Id",
-          "sqlName": "T_Id",
+          "id": "ReferencePolymorphic.Objects.Holder.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -172,8 +172,8 @@
           "geometry": null
         },
         {
-          "id": "ReferencePolymorphic.Objects.Holder.T_basket",
-          "sqlName": "T_basket",
+          "id": "ReferencePolymorphic.Objects.Holder.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -223,7 +223,7 @@
             "ReferencePolymorphic.Objects.Holder.reftonode_alpha"
           ],
           "targetColumns": [
-            "ReferencePolymorphic.Objects.Alpha.T_Id"
+            "ReferencePolymorphic.Objects.Alpha.t_id"
           ]
         },
         {
@@ -233,7 +233,7 @@
             "ReferencePolymorphic.Objects.Holder.reftonode_beta"
           ],
           "targetColumns": [
-            "ReferencePolymorphic.Objects.Beta.T_Id"
+            "ReferencePolymorphic.Objects.Beta.t_id"
           ]
         }
       ],

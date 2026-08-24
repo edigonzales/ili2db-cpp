@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureTwoOwners.Objects.Company.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureTwoOwners.Objects.Company.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "StructureTwoOwners.Objects.Company.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureTwoOwners.Objects.Company.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureTwoOwners.Objects.Person.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureTwoOwners.Objects.Person.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "StructureTwoOwners.Objects.Person.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureTwoOwners.Objects.Person.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -99,8 +99,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "StructureTwoOwners.Objects.Address.T_Id",
-          "sqlName": "T_Id",
+          "id": "StructureTwoOwners.Objects.Address.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -112,8 +112,8 @@
           "geometry": null
         },
         {
-          "id": "StructureTwoOwners.Objects.Address.T_basket",
-          "sqlName": "T_basket",
+          "id": "StructureTwoOwners.Objects.Address.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -125,8 +125,8 @@
           "geometry": null
         },
         {
-          "id": "StructureTwoOwners.Objects.Address.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "StructureTwoOwners.Objects.Address.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -187,7 +187,7 @@
             "StructureTwoOwners.Objects.Address.company_headoffice"
           ],
           "targetColumns": [
-            "StructureTwoOwners.Objects.Company.T_Id"
+            "StructureTwoOwners.Objects.Company.t_id"
           ]
         },
         {
@@ -197,7 +197,7 @@
             "StructureTwoOwners.Objects.Address.person_home"
           ],
           "targetColumns": [
-            "StructureTwoOwners.Objects.Person.T_Id"
+            "StructureTwoOwners.Objects.Person.t_id"
           ]
         }
       ],
@@ -281,7 +281,7 @@
       "parentIdColumn": "StructureTwoOwners.Objects.Address.company_headoffice",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureTwoOwners.Objects.Address.T_Seq",
+      "sequenceColumn": "StructureTwoOwners.Objects.Address.t_seq",
       "ordered": false
     },
     {
@@ -295,7 +295,7 @@
       "parentIdColumn": "StructureTwoOwners.Objects.Address.person_home",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "StructureTwoOwners.Objects.Address.T_Seq",
+      "sequenceColumn": "StructureTwoOwners.Objects.Address.t_seq",
       "ordered": false
     }
   ],

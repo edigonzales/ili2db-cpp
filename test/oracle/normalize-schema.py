@@ -66,7 +66,10 @@ def main():
     for row in read_tsv(columns_path):
         table, column, data_type, nullable, ordinal = row[0], row[1], row[2], row[3], row[4]
         columns.setdefault(table, []).append({
-            "name": column.lower(),
+            # Case preserved: the phase-5 created-schema comparison checks
+            # exact catalog casing (Java: lower-case system columns);
+            # phase-3 plan comparisons lower-case on their side.
+            "name": column,
             "type": normalize_type(data_type),
             "nullable": nullable == "YES",
             "ordinal": int(ordinal),

@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CollectionsPrimitive.Objects.Sample.T_Id",
-          "sqlName": "T_Id",
+          "id": "CollectionsPrimitive.Objects.Sample.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionsPrimitive.Objects.Sample.T_basket",
-          "sqlName": "T_basket",
+          "id": "CollectionsPrimitive.Objects.Sample.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CollectionsPrimitive.Objects.Sample.tags.T_Id",
-          "sqlName": "T_Id",
+          "id": "CollectionsPrimitive.Objects.Sample.tags.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionsPrimitive.Objects.Sample.tags.T_basket",
-          "sqlName": "T_basket",
+          "id": "CollectionsPrimitive.Objects.Sample.tags.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionsPrimitive.Objects.Sample.tags.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "CollectionsPrimitive.Objects.Sample.tags.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -135,7 +135,7 @@
             "CollectionsPrimitive.Objects.Sample.tags.sample_tags"
           ],
           "targetColumns": [
-            "CollectionsPrimitive.Objects.Sample.T_Id"
+            "CollectionsPrimitive.Objects.Sample.t_id"
           ]
         }
       ],
@@ -158,8 +158,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CollectionsPrimitive.Objects.Sample.values.T_Id",
-          "sqlName": "T_Id",
+          "id": "CollectionsPrimitive.Objects.Sample.values.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -171,8 +171,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionsPrimitive.Objects.Sample.values.T_basket",
-          "sqlName": "T_basket",
+          "id": "CollectionsPrimitive.Objects.Sample.values.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -184,8 +184,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionsPrimitive.Objects.Sample.values.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "CollectionsPrimitive.Objects.Sample.values.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -233,7 +233,7 @@
             "CollectionsPrimitive.Objects.Sample.values.sample_values"
           ],
           "targetColumns": [
-            "CollectionsPrimitive.Objects.Sample.T_Id"
+            "CollectionsPrimitive.Objects.Sample.t_id"
           ]
         }
       ],
@@ -256,8 +256,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CollectionsPrimitive.Objects.Sample.colors.T_Id",
-          "sqlName": "T_Id",
+          "id": "CollectionsPrimitive.Objects.Sample.colors.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -269,8 +269,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionsPrimitive.Objects.Sample.colors.T_basket",
-          "sqlName": "T_basket",
+          "id": "CollectionsPrimitive.Objects.Sample.colors.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -282,8 +282,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionsPrimitive.Objects.Sample.colors.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "CollectionsPrimitive.Objects.Sample.colors.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -331,7 +331,7 @@
             "CollectionsPrimitive.Objects.Sample.colors.sample_colors"
           ],
           "targetColumns": [
-            "CollectionsPrimitive.Objects.Sample.T_Id"
+            "CollectionsPrimitive.Objects.Sample.t_id"
           ]
         }
       ],
@@ -375,10 +375,10 @@
       "id": "CollectionsPrimitive.Objects.Sample.tags@CollectionsPrimitive.Objects.Sample.tags",
       "property": "CollectionsPrimitive.Objects.Sample.tags",
       "table": "CollectionsPrimitive.Objects.Sample.tags",
-      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.tags.T_Id",
+      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.tags.t_id",
       "parentIdColumn": "CollectionsPrimitive.Objects.Sample.tags.sample_tags",
       "valueColumn": "CollectionsPrimitive.Objects.Sample.tags.tags",
-      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.tags.T_Seq",
+      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.tags.t_seq",
       "ordered": true
     },
     {
@@ -386,10 +386,10 @@
       "id": "CollectionsPrimitive.Objects.Sample.values@CollectionsPrimitive.Objects.Sample.values",
       "property": "CollectionsPrimitive.Objects.Sample.values",
       "table": "CollectionsPrimitive.Objects.Sample.values",
-      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.values.T_Id",
+      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.values.t_id",
       "parentIdColumn": "CollectionsPrimitive.Objects.Sample.values.sample_values",
       "valueColumn": "CollectionsPrimitive.Objects.Sample.values.avalues",
-      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.values.T_Seq",
+      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.values.t_seq",
       "ordered": false
     },
     {
@@ -397,10 +397,10 @@
       "id": "CollectionsPrimitive.Objects.Sample.colors@CollectionsPrimitive.Objects.Sample.colors",
       "property": "CollectionsPrimitive.Objects.Sample.colors",
       "table": "CollectionsPrimitive.Objects.Sample.colors",
-      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.colors.T_Id",
+      "rowIdColumn": "CollectionsPrimitive.Objects.Sample.colors.t_id",
       "parentIdColumn": "CollectionsPrimitive.Objects.Sample.colors.sample_colors",
       "valueColumn": "CollectionsPrimitive.Objects.Sample.colors.colors",
-      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.colors.T_Seq",
+      "sequenceColumn": "CollectionsPrimitive.Objects.Sample.colors.t_seq",
       "ordered": true
     }
   ],

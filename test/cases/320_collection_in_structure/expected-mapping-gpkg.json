@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CollectionInStructure.Objects.Item.T_Id",
-          "sqlName": "T_Id",
+          "id": "CollectionInStructure.Objects.Item.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionInStructure.Objects.Item.T_basket",
-          "sqlName": "T_basket",
+          "id": "CollectionInStructure.Objects.Item.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -60,8 +60,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CollectionInStructure.Objects.Note.T_Id",
-          "sqlName": "T_Id",
+          "id": "CollectionInStructure.Objects.Note.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -73,8 +73,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionInStructure.Objects.Note.T_basket",
-          "sqlName": "T_basket",
+          "id": "CollectionInStructure.Objects.Note.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -86,8 +86,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionInStructure.Objects.Note.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "CollectionInStructure.Objects.Note.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -135,7 +135,7 @@
             "CollectionInStructure.Objects.Note.item_note"
           ],
           "targetColumns": [
-            "CollectionInStructure.Objects.Item.T_Id"
+            "CollectionInStructure.Objects.Item.t_id"
           ]
         }
       ],
@@ -158,8 +158,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "CollectionInStructure.Objects.Note.tags.T_Id",
-          "sqlName": "T_Id",
+          "id": "CollectionInStructure.Objects.Note.tags.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -171,8 +171,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionInStructure.Objects.Note.tags.T_basket",
-          "sqlName": "T_basket",
+          "id": "CollectionInStructure.Objects.Note.tags.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -184,8 +184,8 @@
           "geometry": null
         },
         {
-          "id": "CollectionInStructure.Objects.Note.tags.T_Seq",
-          "sqlName": "T_Seq",
+          "id": "CollectionInStructure.Objects.Note.tags.t_seq",
+          "sqlName": "t_seq",
           "logicalKind": "int64",
           "source": {
             "system": "sequence"
@@ -233,7 +233,7 @@
             "CollectionInStructure.Objects.Note.tags.note_tags"
           ],
           "targetColumns": [
-            "CollectionInStructure.Objects.Note.T_Id"
+            "CollectionInStructure.Objects.Note.t_id"
           ]
         }
       ],
@@ -286,10 +286,10 @@
       "id": "CollectionInStructure.Objects.Note.tags@CollectionInStructure.Objects.Note.tags",
       "property": "CollectionInStructure.Objects.Note.tags",
       "table": "CollectionInStructure.Objects.Note.tags",
-      "rowIdColumn": "CollectionInStructure.Objects.Note.tags.T_Id",
+      "rowIdColumn": "CollectionInStructure.Objects.Note.tags.t_id",
       "parentIdColumn": "CollectionInStructure.Objects.Note.tags.note_tags",
       "valueColumn": "CollectionInStructure.Objects.Note.tags.tags",
-      "sequenceColumn": "CollectionInStructure.Objects.Note.tags.T_Seq",
+      "sequenceColumn": "CollectionInStructure.Objects.Note.tags.t_seq",
       "ordered": true
     },
     {
@@ -303,7 +303,7 @@
       "parentIdColumn": "CollectionInStructure.Objects.Note.item_note",
       "parentAttributeColumn": null,
       "parentTypeColumn": null,
-      "sequenceColumn": "CollectionInStructure.Objects.Note.T_Seq",
+      "sequenceColumn": "CollectionInStructure.Objects.Note.t_seq",
       "ordered": false
     }
   ],

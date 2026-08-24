@@ -35,12 +35,12 @@ enum class LogicalColumnKind {
 };
 
 enum class SystemColumnKind {
-    InternalId,        // T_Id
-    IliTid,            // T_Ili_Tid
-    TypeDiscriminator, // T_Type
-    BasketId,          // T_basket
+    InternalId,        // t_id
+    IliTid,            // t_ili_tid
+    TypeDiscriminator, // t_type
+    BasketId,          // t_basket
     DatasetName,       // T_datasetname
-    Sequence,          // T_Seq
+    Sequence,          // t_seq
     ParentId,          // T_ParentId
     ParentAttribute,   // T_ParentAttr
     ParentType,        // T_ParentType

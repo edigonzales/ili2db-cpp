@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationStrongness.Objects.Group.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationStrongness.Objects.Group.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationStrongness.Objects.Group.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationStrongness.Objects.Group.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "AssociationStrongness.Objects.Member.T_Id",
-          "sqlName": "T_Id",
+          "id": "AssociationStrongness.Objects.Member.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "AssociationStrongness.Objects.Member.T_basket",
-          "sqlName": "T_basket",
+          "id": "AssociationStrongness.Objects.Member.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -154,7 +154,7 @@
             "AssociationStrongness.Objects.Member.agroup"
           ],
           "targetColumns": [
-            "AssociationStrongness.Objects.Group.T_Id"
+            "AssociationStrongness.Objects.Group.t_id"
           ]
         },
         {
@@ -164,7 +164,7 @@
             "AssociationStrongness.Objects.Member.aowner"
           ],
           "targetColumns": [
-            "AssociationStrongness.Objects.Group.T_Id"
+            "AssociationStrongness.Objects.Group.t_id"
           ]
         }
       ],

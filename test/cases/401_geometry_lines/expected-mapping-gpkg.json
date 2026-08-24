@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "GeometryLines.Objects.Geo.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryLines.Objects.Geo.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryLines.Objects.Geo.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryLines.Objects.Geo.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -83,8 +83,8 @@
       "mainTable": "GeometryLines.Objects.Geo",
       "columns": [
         {
-          "id": "GeometryLines.Objects.Geo.curved.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryLines.Objects.Geo.curved.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -96,8 +96,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryLines.Objects.Geo.curved.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryLines.Objects.Geo.curved.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -134,13 +134,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_curved_T_Id",
+          "stableName": "geo_curved_t_id",
           "targetTable": "GeometryLines.Objects.Geo",
           "sourceColumns": [
-            "GeometryLines.Objects.Geo.curved.T_Id"
+            "GeometryLines.Objects.Geo.curved.t_id"
           ],
           "targetColumns": [
-            "GeometryLines.Objects.Geo.T_Id"
+            "GeometryLines.Objects.Geo.t_id"
           ]
         }
       ],
@@ -155,8 +155,8 @@
       "mainTable": "GeometryLines.Objects.Geo",
       "columns": [
         {
-          "id": "GeometryLines.Objects.Geo.multiStraight.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryLines.Objects.Geo.multiStraight.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -168,8 +168,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryLines.Objects.Geo.multiStraight.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryLines.Objects.Geo.multiStraight.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -206,13 +206,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_multistraight_T_Id",
+          "stableName": "geo_multistraight_t_id",
           "targetTable": "GeometryLines.Objects.Geo",
           "sourceColumns": [
-            "GeometryLines.Objects.Geo.multiStraight.T_Id"
+            "GeometryLines.Objects.Geo.multiStraight.t_id"
           ],
           "targetColumns": [
-            "GeometryLines.Objects.Geo.T_Id"
+            "GeometryLines.Objects.Geo.t_id"
           ]
         }
       ],
@@ -227,8 +227,8 @@
       "mainTable": "GeometryLines.Objects.Geo",
       "columns": [
         {
-          "id": "GeometryLines.Objects.Geo.multiCurved.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryLines.Objects.Geo.multiCurved.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -240,8 +240,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryLines.Objects.Geo.multiCurved.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryLines.Objects.Geo.multiCurved.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -278,13 +278,13 @@
       ],
       "foreignKeys": [
         {
-          "stableName": "geo_multicurved_T_Id",
+          "stableName": "geo_multicurved_t_id",
           "targetTable": "GeometryLines.Objects.Geo",
           "sourceColumns": [
-            "GeometryLines.Objects.Geo.multiCurved.T_Id"
+            "GeometryLines.Objects.Geo.multiCurved.t_id"
           ],
           "targetColumns": [
-            "GeometryLines.Objects.Geo.T_Id"
+            "GeometryLines.Objects.Geo.t_id"
           ]
         }
       ],

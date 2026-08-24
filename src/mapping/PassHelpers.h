@@ -9,13 +9,13 @@
 namespace ili2db {
 namespace mapping {
 
-/// T_Id + T_basket on every data table.
+/// t_id + t_basket on every data table.
 void addSystemColumns(PlannerState& state, TableMapping& table);
-/// T_Seq (nullable) on structure and collection tables.
+/// t_seq (nullable) on structure and collection tables.
 void addSequenceColumn(PlannerState& state, TableMapping& table);
-/// T_Type (not null) when a table stores several concrete types.
+/// t_type (not null) when a table stores several concrete types.
 void addTypeDiscriminatorColumn(PlannerState& state, TableMapping& table);
-/// T_Ili_Tid on object tables with an OID.
+/// t_ili_tid on object tables with an OID.
 void addIliTidColumn(PlannerState& state, TableMapping& table,
                      const model::OidInfo& oid);
 /// Appends the ClassMapping for a class.
@@ -50,7 +50,7 @@ std::vector<ReferenceTarget> resolveReferenceTargets(
     const PlannerState& state,
     const std::vector<model::ClassId>& declaredTargets);
 
-/// Java rule for ordered roles: a role column carries "<role>_T_Seq" when
+/// Java rule for ordered roles: a role column carries "<role>_t_seq" when
 /// the opposite role of the association is ordered.
 bool oppositeRoleOrdered(const PlannerState& state,
                          const model::PropertyInfo& role);

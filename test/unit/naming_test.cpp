@@ -161,13 +161,13 @@ int main() {
     }
 
     // System column names are reserved through the registry: a property
-    // named T_Id collides with the reserved system column.
+    // named t_id collides with the reserved system column.
     {
         NameRegistry registry(options, postgres);
         const TableId table("demo");
         const std::string system =
-            registry.allocateColumn(table, "T_Id", "system");
-        TEST_CHECK_EQ(context, system, std::string("T_Id"));
+            registry.allocateColumn(table, "t_id", "system");
+        TEST_CHECK_EQ(context, system, std::string("t_id"));
         const std::string property =
             registry.allocateColumn(table, "t_id", "property");
         TEST_CHECK_EQ(context, property, std::string("t_id_1"));

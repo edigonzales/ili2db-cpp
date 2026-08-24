@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "TopicCollision.TopicA.Thing.T_Id",
-          "sqlName": "T_Id",
+          "id": "TopicCollision.TopicA.Thing.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "TopicCollision.TopicA.Thing.T_basket",
-          "sqlName": "T_basket",
+          "id": "TopicCollision.TopicA.Thing.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -75,8 +75,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "TopicCollision.TopicB.Thing.T_Id",
-          "sqlName": "T_Id",
+          "id": "TopicCollision.TopicB.Thing.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -88,8 +88,8 @@
           "geometry": null
         },
         {
-          "id": "TopicCollision.TopicB.Thing.T_basket",
-          "sqlName": "T_basket",
+          "id": "TopicCollision.TopicB.Thing.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

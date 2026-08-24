@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "InheritanceThreeLevels.Objects.Level3.T_Id",
-          "sqlName": "T_Id",
+          "id": "InheritanceThreeLevels.Objects.Level3.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "InheritanceThreeLevels.Objects.Level3.T_basket",
-          "sqlName": "T_basket",
+          "id": "InheritanceThreeLevels.Objects.Level3.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

@@ -32,11 +32,11 @@ namespace mapping {
 constexpr const char* kImplicitBaseModel = "INTERLIS";
 constexpr const char* kSupportedProfile = "ili2db-smart2-v1";
 
-constexpr const char* kColumnInternalId = "T_Id";
-constexpr const char* kColumnIliTid = "T_Ili_Tid";
-constexpr const char* kColumnBasket = "T_basket";
-constexpr const char* kColumnSequence = "T_Seq";
-constexpr const char* kColumnTypeDiscriminator = "T_Type";
+constexpr const char* kColumnInternalId = "t_id";
+constexpr const char* kColumnIliTid = "t_ili_tid";
+constexpr const char* kColumnBasket = "t_basket";
+constexpr const char* kColumnSequence = "t_seq";
+constexpr const char* kColumnTypeDiscriminator = "t_type";
 
 /// Per-class planning classification.
 struct ClassPlan final {
@@ -46,7 +46,7 @@ struct ClassPlan final {
     std::optional<TableId> table;           // own table (nullopt: none)
     std::vector<model::ClassId> concreteDescendants;
     bool lightweightAssociation = false;    // embedded, no table
-    std::optional<OidMapping> oid;          // set when T_Ili_Tid exists
+    std::optional<OidMapping> oid;          // set when t_ili_tid exists
     /// Lightweight associations: the single embedded role (the first role
     /// with maximum cardinality 1, Java rule) and the container class
     /// (the opposite role's destination).

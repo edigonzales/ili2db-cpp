@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "GeometryCoord.Objects.Geo.T_Id",
-          "sqlName": "T_Id",
+          "id": "GeometryCoord.Objects.Geo.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "GeometryCoord.Objects.Geo.T_basket",
-          "sqlName": "T_basket",
+          "id": "GeometryCoord.Objects.Geo.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"

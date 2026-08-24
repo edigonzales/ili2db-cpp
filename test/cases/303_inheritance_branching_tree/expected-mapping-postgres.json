@@ -21,8 +21,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "InheritanceTree.Objects.BranchB.T_Id",
-          "sqlName": "T_Id",
+          "id": "InheritanceTree.Objects.BranchB.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -34,8 +34,8 @@
           "geometry": null
         },
         {
-          "id": "InheritanceTree.Objects.BranchB.T_basket",
-          "sqlName": "T_basket",
+          "id": "InheritanceTree.Objects.BranchB.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -90,8 +90,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "InheritanceTree.Objects.LeafA1.T_Id",
-          "sqlName": "T_Id",
+          "id": "InheritanceTree.Objects.LeafA1.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -103,8 +103,8 @@
           "geometry": null
         },
         {
-          "id": "InheritanceTree.Objects.LeafA1.T_basket",
-          "sqlName": "T_basket",
+          "id": "InheritanceTree.Objects.LeafA1.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
@@ -174,8 +174,8 @@
       "mainTable": null,
       "columns": [
         {
-          "id": "InheritanceTree.Objects.LeafA2.T_Id",
-          "sqlName": "T_Id",
+          "id": "InheritanceTree.Objects.LeafA2.t_id",
+          "sqlName": "t_id",
           "logicalKind": "int64",
           "source": {
             "system": "internalId"
@@ -187,8 +187,8 @@
           "geometry": null
         },
         {
-          "id": "InheritanceTree.Objects.LeafA2.T_basket",
-          "sqlName": "T_basket",
+          "id": "InheritanceTree.Objects.LeafA2.t_basket",
+          "sqlName": "t_basket",
           "logicalKind": "int64",
           "source": {
             "system": "basketId"
