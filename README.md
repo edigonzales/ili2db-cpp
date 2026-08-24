@@ -91,12 +91,45 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-24, **Phasen 0–6 abgeschlossen** (Repository, Build,
+Stand: 2026-08-24, **Phasen 0–7 abgeschlossen** (Repository, Build,
 Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für
 flache Klassen, vollständiger Mapping-Kern des smart2-v1-Profils,
 Geometrie und CRS im Mapping-Core, Schema-IR/Metadaten-Writer und
-PostgreSQL-Schemaerzeugung, PostgreSQL-Import). Phasenplan:
-`06-implementation-phases.md`.
+PostgreSQL-Schemaerzeugung, PostgreSQL-Import, PostgreSQL-Export mit
+erstem vollständigen Roundtrip). Phasenplan: `06-implementation-phases.md`.
+
+### Phase 7 – PostgreSQL Export und erster vollständiger Roundtrip
+
+Umgesetzt (Profile-Entscheide:
+`docs/decisions/ADR-0005-export-pipeline-phase7.md`):
+
+- **Export-Pipeline**: `ClassReadPlanBuilder` (explizite
+  Spaltenbindings, keine `SELECT *`, Chain-Joins über `t_id`,
+  Geometrie via `ST_AsEWKB`), `ExportLookup` (SQL-ID→TID,
+  Structure-/Collection-Zeilen nach `t_seq, t_id`, embedded
+  Association-Zeilen), `ObjectAssembler` (Property-Mapping-Visitor:
+  Skalare, Referenzen mit Cross-Basket-BID, rekursive Structures/
+  Collections, Geometrien via WKB-Decoder, embedded Assoziationen),
+  `ExportSession` (topologische Klassenreihenfolge, deterministische
+  `t_id`-Ordnung).
+- **Export ohne Mappingflags**: Modellinhalte aus
+  `t_ili2db_model.content`, Re-Planning mit gespeicherten Settings,
+  `MetadataRepository::verifyMapping` (Subset-Semantik, toleriert
+  Zusatzzeilen fremder Werkzeuge).
+- **`ili2pg export`** mit Dataset-Auswahl, XTF-2.3/2.4 (automatisch
+  nach Modellversion) und Streaming-Ausgabe.
+- **Metadaten-Layouts exakt nach gepinnter Java-Version korrigiert**
+  (settings/trafo/classname/attrname/inheritance/model/table_prop/
+  column_prop/basket — ADR-0005); DDL-Goldens regeneriert.
+- **Java-Cross-Matrix grün** (B: Java create/import → C++ export →
+  C++ re-import; C: C++ create/import → Java export → Java re-import;
+  D: Java create → C++ import → C++ export) für das deklarierte
+  Cross-Modell; Assoziationen wegen Toolchain-Konflikt ausgenommen
+  (iox-Writer verlangt TIDs, Javas Validator verbietet sie dort;
+  dokumentiert).
+- Tests: `pg_roundtrip_test` (create+import+export+re-import mit
+  semantischem DB-Zustandsvergleich inkl. Arc-Geometrie),
+  CLI-Export-Roundtrip-Smoke, Cross-Tests in der Oracle-Suite.
 
 ### Phase 6 – PostgreSQL Import
 
@@ -338,7 +371,7 @@ Umgesetzt:
   findbar (`test/consumer/`).
 
 Noch nicht umgesetzt (bewusst, folgt in späteren Phasen):
-PostgreSQL-Export/Roundtrip (Phase 7), GeoPackage-Runtime (Phase 8–9).
+GeoPackage-Runtime (Phase 8–9).
 
 ## Entwicklung: lokale CLI und Docker-PostGIS (ab Phase 5)
 

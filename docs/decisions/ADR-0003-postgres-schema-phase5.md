@@ -35,7 +35,10 @@ interoperabilitätsrelevant?“).
    `t_ili2db_*`-Spalten unquoted (CamelCase im DDL-Text, Kleinbuchstaben
    im Katalog); C++ schreibt die katalog-identische Kleinschreibung
    direkt. Beide Richtungen lesen mit unquoted Namen ⇒ identischer
-   Katalogzustand.
+   Katalogzustand. **Korrektur in ADR-0005**: die exakten
+   Spaltenlayouts der gepinnten Java-Version wurden per Cross-Tests
+   abgeglichen und übernommen (u. a. `setting` statt `settingValue`,
+   `colowner` statt `owner`, `baseclass` statt `superclass`).
 4. **Settings-Tags unter `ch.interlis.ili2db.cpp.*`**. Das MVP schreibt
    nur diesen Namensraum plus den Profil-Eintrag; Java toleriert
    unbekannte Settings-Rows beim Lesen (Beweis: Phase-7-Cross-Tests).

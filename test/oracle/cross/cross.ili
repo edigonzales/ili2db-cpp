@@ -1,0 +1,37 @@
+INTERLIS 2.3;
+
+MODEL Cross (en)
+  AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
+
+  TOPIC Objects =
+    OID AS INTERLIS.STANDARDOID;
+
+    CLASS Base (ABSTRACT) =
+      baseAttr : MANDATORY TEXT*20;
+    END Base;
+
+    CLASS SubA EXTENDS Base =
+      aAttr : TEXT*10;
+    END SubA;
+
+    CLASS SubB EXTENDS Base =
+      bAttr : TEXT*10;
+    END SubB;
+
+    STRUCTURE Address =
+      street : TEXT*40;
+      number : 0 .. 9999;
+    END Address;
+
+    CLASS Holder =
+      name : TEXT*20;
+      address : Address;
+    END Holder;
+
+    CLASS Item =
+      label : TEXT*20;
+    END Item;
+
+  END Objects;
+
+END Cross.

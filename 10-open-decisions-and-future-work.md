@@ -167,6 +167,21 @@ Kürzung in `NameRegistry`/`MappingValidationPass`, Phase 10
 Hardening); bis dahin gilt: kein fachlicher Datenverlust, nur
 Server-seitige Namenskürzung.
 
+## 14b. Eingebettete Assoziationen: Java-Reader-Formen (Phase-7-Befund)
+
+Die gepinnte Java-Version akzeptiert für 2.3-XTF eingebettete
+Assoziationen mit Attributen nur in Formen, die weder der iox-Writer
+noch die naheliegenden Shapes exakt erzeugen (getestet: FQN/Kurzname ×
+direkte/gewrappte Attribute — alle abgelehnt). Die C++-eigenen Formen
+roundtrippen korrekt; die Java-Interoperabilität für embedded
+Assoziationen mit Attributen ist deshalb als nicht unterstützt
+deklariert (ADR-0005). Zusätzlich verlangt der gepinnte iox-2.3-Writer
+TIDs für alle Top-Level-Objekte, während Javas Validator sie bei
+Assoziationen verbietet — standalone Assoziationen sind daher ebenfalls
+aus der Java-Cross-Matrix ausgenommen. Ein Upstream-Erweiterungsvorschlag
+für iox (optionale TID-Unterdrückung) ist der Weg für eine spätere
+Harmonisierung.
+
 ## 15. Weitere DB-Backends
 
 Der Architekturtest für eine neue DB lautet:

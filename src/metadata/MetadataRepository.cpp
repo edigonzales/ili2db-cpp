@@ -100,7 +100,7 @@ void MetadataRepository::writeMapping(
         auto statement = connection.prepare(
             "md_settings_insert",
             "INSERT INTO " + qualified("t_ili2db_settings") +
-                " (tag, settingvalue) VALUES ($1, $2)");
+                " (tag, setting) VALUES ($1, $2)");
         for (const auto& setting : settings) {
             statement->execute({DbValue{kSettingPrefix + setting.first},
                                 DbValue{setting.second}});
@@ -124,7 +124,7 @@ void MetadataRepository::writeMapping(
         auto statement = connection.prepare(
             "md_attrname_insert",
             "INSERT INTO " + qualified("t_ili2db_attrname") +
-                " (iliname, sqlname, owner) VALUES ($1, $2, $3)");
+                " (iliname, sqlname, colowner) VALUES ($1, $2, $3)");
         for (const auto& entry : plan.attributeNames) {
             statement->execute({DbValue{entry.iliName},
                                 DbValue{entry.sqlName},
@@ -137,7 +137,7 @@ void MetadataRepository::writeMapping(
         auto statement = connection.prepare(
             "md_inheritance_insert",
             "INSERT INTO " + qualified("t_ili2db_inheritance") +
-                " (thisclass, superclass) VALUES ($1, $2)");
+                " (thisclass, baseclass) VALUES ($1, $2)");
         for (const auto& entry : plan.inheritance) {
             if (!entry.baseClass.has_value()) {
                 continue;
@@ -152,7 +152,7 @@ void MetadataRepository::writeMapping(
         auto statement = connection.prepare(
             "md_table_prop_insert",
             "INSERT INTO " + qualified("t_ili2db_table_prop") +
-                " (tablename, tag, value) VALUES ($1, $2, $3)");
+                " (tablename, tag, setting) VALUES ($1, $2, $3)");
         for (const mapping::TableMapping& table :
              catalog.relationalModel().tables()) {
             const auto tag = javaTableKindTag(table.kind);
@@ -172,7 +172,7 @@ void MetadataRepository::writeMapping(
         auto statement = connection.prepare(
             "md_model_insert",
             "INSERT INTO " + qualified("t_ili2db_model") +
-                " (file, iliversion, modelname, content) "
+                " (filename, iliversion, modelname, content) "
                 "VALUES ($1, $2, $3, $4)");
         for (const StoredModelSource& model : models) {
             statement->execute(
@@ -186,7 +186,7 @@ std::vector<SettingRecord> MetadataRepository::readSettings(
     db::Connection& connection) const {
     std::vector<SettingRecord> records;
     auto cursor = connection.query(
-        "SELECT tag, settingvalue FROM " + qualified("t_ili2db_settings") +
+        "SELECT tag, setting FROM " + qualified("t_ili2db_settings") +
             " ORDER BY tag",
         {});
     while (cursor->next()) {
@@ -218,9 +218,9 @@ std::vector<AttributeNameRecord> MetadataRepository::readAttributeNames(
     db::Connection& connection) const {
     std::vector<AttributeNameRecord> records;
     auto cursor = connection.query(
-        "SELECT iliname, owner, sqlname FROM " +
+        "SELECT iliname, colowner, sqlname FROM " +
             qualified("t_ili2db_attrname") +
-            " ORDER BY iliname, owner, sqlname",
+            " ORDER BY iliname, colowner, sqlname",
         {});
     while (cursor->next()) {
         AttributeNameRecord record;
@@ -236,9 +236,9 @@ std::vector<InheritanceRecord> MetadataRepository::readInheritance(
     db::Connection& connection) const {
     std::vector<InheritanceRecord> records;
     auto cursor = connection.query(
-        "SELECT thisclass, superclass FROM " +
+        "SELECT thisclass, baseclass FROM " +
             qualified("t_ili2db_inheritance") +
-            " ORDER BY thisclass, superclass",
+            " ORDER BY thisclass, baseclass",
         {});
     while (cursor->next()) {
         InheritanceRecord record;
@@ -253,7 +253,7 @@ std::vector<TablePropertyRecord> MetadataRepository::readTableProperties(
     db::Connection& connection) const {
     std::vector<TablePropertyRecord> records;
     auto cursor = connection.query(
-        "SELECT tablename, tag, value FROM " +
+        "SELECT tablename, tag, setting FROM " +
             qualified("t_ili2db_table_prop") +
             " ORDER BY tablename, tag",
         {});
@@ -271,8 +271,8 @@ std::vector<StoredModelSource> MetadataRepository::readModels(
     db::Connection& connection) const {
     std::vector<StoredModelSource> records;
     auto cursor = connection.query(
-        "SELECT file, iliversion, modelname, content FROM " +
-            qualified("t_ili2db_model") + " ORDER BY file",
+        "SELECT filename, iliversion, modelname, content FROM " +
+            qualified("t_ili2db_model") + " ORDER BY filename",
         {});
     while (cursor->next()) {
         StoredModelSource record;
@@ -290,8 +290,9 @@ void MetadataRepository::verifyMapping(
     const mapping::MappingCatalog& catalog) const {
     const mapping::MetadataPlan& plan = catalog.metadataPlan();
 
-    // Settings: the profile must match; the stored settings must cover
-    // the planned ones (extra rows from other tools are tolerated).
+    // Settings: the profile must match when our writer recorded it; Java
+    // schemas do not store the cpp profile tag, so the class/attribute/
+    // inheritance records below are the compatibility check there.
     {
         std::map<std::string, std::string> settings;
         for (const SettingRecord& record : readSettings(connection)) {
@@ -299,18 +300,18 @@ void MetadataRepository::verifyMapping(
         }
         const std::string profileKey =
             std::string(kSettingPrefix) + "profile";
-        if (settings.count(profileKey) == 0 ||
+        if (settings.count(profileKey) != 0 &&
             settings[profileKey] != catalog.profile()) {
             throw Ili2dbError(
                 ErrorCode::MetadataMismatch,
                 "stored profile does not match the planned mapping: '" +
-                    (settings.count(profileKey) != 0 ? settings[profileKey]
-                                                     : std::string("<none>")) +
-                    "' vs '" + catalog.profile() + "'");
+                    settings[profileKey] + "' vs '" + catalog.profile() +
+                    "'");
         }
     }
 
-    // Class names.
+    // Class names: every planned entry must be stored identically; extra
+    // rows from other tools (e.g. abstract classes) are tolerated.
     {
         std::set<std::string> expected;
         for (const auto& entry : plan.classNames) {
@@ -320,16 +321,21 @@ void MetadataRepository::verifyMapping(
         for (const ClassNameRecord& record : readClassNames(connection)) {
             actual.insert(record.iliName + "=" + record.sqlName);
         }
-        if (actual != expected) {
+        std::vector<std::string> missing;
+        for (const std::string& entry : expected) {
+            if (actual.count(entry) == 0) {
+                missing.push_back(entry);
+            }
+        }
+        if (!missing.empty()) {
             throw Ili2dbError(
                 ErrorCode::MetadataMismatch,
-                "stored class names differ from the planned mapping "
-                "(" + std::to_string(actual.size()) + " stored, " +
-                    std::to_string(expected.size()) + " planned)");
+                "stored class names are missing mapping entries: " +
+                    missing.front());
         }
     }
 
-    // Attribute names.
+    // Attribute names: subset semantics, as above.
     {
         std::set<std::string> expected;
         for (const auto& entry : plan.attributeNames) {
@@ -342,16 +348,21 @@ void MetadataRepository::verifyMapping(
             actual.insert(record.iliName + "|" + record.ownerSqlTable +
                           "|" + record.sqlName);
         }
-        if (actual != expected) {
+        std::vector<std::string> missing;
+        for (const std::string& entry : expected) {
+            if (actual.count(entry) == 0) {
+                missing.push_back(entry);
+            }
+        }
+        if (!missing.empty()) {
             throw Ili2dbError(
                 ErrorCode::MetadataMismatch,
-                "stored attribute names differ from the planned mapping "
-                "(" + std::to_string(actual.size()) + " stored, " +
-                    std::to_string(expected.size()) + " planned)");
+                "stored attribute names are missing mapping entries: " +
+                    missing.front());
         }
     }
 
-    // Inheritance edges.
+    // Inheritance edges: subset semantics, as above.
     {
         std::set<std::string> expected;
         for (const auto& entry : plan.inheritance) {
@@ -365,12 +376,17 @@ void MetadataRepository::verifyMapping(
              readInheritance(connection)) {
             actual.insert(record.thisClass + "<" + record.superClass);
         }
-        if (actual != expected) {
+        std::vector<std::string> missing;
+        for (const std::string& entry : expected) {
+            if (actual.count(entry) == 0) {
+                missing.push_back(entry);
+            }
+        }
+        if (!missing.empty()) {
             throw Ili2dbError(
                 ErrorCode::MetadataMismatch,
-                "stored inheritance edges differ from the planned "
-                "mapping (" + std::to_string(actual.size()) + " stored, " +
-                    std::to_string(expected.size()) + " planned)");
+                "stored inheritance is missing mapping entries: " +
+                    missing.front());
         }
     }
 }
@@ -417,6 +433,11 @@ std::vector<BasketRecord> MetadataRepository::readBaskets(
         record.basketId = expectText(*cursor, 1);
         record.topic = expectText(*cursor, 2);
         record.datasetSqlId = datasetSqlId;
+        // Java does not always persist the BID; synthesize a stable one
+        // from the basket's SQL id so exports stay deterministic.
+        if (record.basketId.empty()) {
+            record.basketId = "b" + std::to_string(record.sqlId);
+        }
         records.push_back(std::move(record));
     }
     return records;
@@ -468,11 +489,12 @@ BasketRecord MetadataRepository::createBasket(
     auto statement = connection.prepare(
         "md_basket_insert",
         "INSERT INTO " + qualified("t_ili2db_basket") +
-            " (t_id, dataset, topic, t_ili_tid, domains) "
-            "VALUES ($1, $2, $3, $4, $5)");
+            " (t_id, dataset, topic, t_ili_tid, attachmentkey, domains) "
+            "VALUES ($1, $2, $3, $4, $5, $6)");
     statement->execute(
         {DbValue{sqlId}, DbValue{dataset.sqlId},
          DbValue{std::string(topic)}, DbValue{std::string(basketId)},
+         DbValue{std::string("")},
          domainText.empty() ? db::DbValue{db::Null{}}
                             : db::DbValue{domainText}});
     BasketRecord record;

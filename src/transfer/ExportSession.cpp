@@ -101,7 +101,8 @@ void ExportSession::exportBasket(iox::Writer& writer,
         }
         const mapping::TableMapping& table =
             catalog_.table(classMapping.mainTable);
-        if (table.kind == mapping::TableKind::Association) {
+        if (table.kind == mapping::TableKind::Association &&
+            classMapping.embeddedRole.has_value()) {
             continue;  // exported embedded in their container
         }
         ClassEntry entry;

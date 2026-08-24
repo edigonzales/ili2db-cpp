@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3">
+<HEADERSECTION SENDER="ili2db-cpp-cross-test" VERSION="2.3">
+<MODELS>
+<MODEL NAME="Cross" VERSION="2026-08-23" URI="cross.ili"/>
+</MODELS>
+</HEADERSECTION>
+<DATASECTION>
+<Cross.Objects BID="bx1">
+<Cross.Objects.SubA TID="suba000000000001"><baseAttr>shared-a</baseAttr><aAttr>aa</aAttr></Cross.Objects.SubA>
+<Cross.Objects.SubB TID="subb000000000001"><baseAttr>shared-b</baseAttr><bAttr>bb</bAttr></Cross.Objects.SubB>
+<Cross.Objects.Holder TID="hold000000000001">
+<name>holder-a</name>
+<address><Cross.Objects.Address><street>Main Street</street><number>42</number></Cross.Objects.Address></address>
+</Cross.Objects.Holder>
+<Cross.Objects.Item TID="item000000000001"><label>item-a</label></Cross.Objects.Item>
+</Cross.Objects>
+</DATASECTION>
+</TRANSFER>

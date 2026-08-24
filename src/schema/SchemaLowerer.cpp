@@ -437,7 +437,7 @@ std::vector<Table> metadataTableDefinitions() {
         Table table;
         table.name = SqlIdentifier("t_ili2db_settings");
         table.columns = {column("tag", text(), false),
-                         column("settingvalue", text())};
+                         column("setting", text())};
         PrimaryKey primaryKey;
         primaryKey.name = "t_ili2db_settings_pkey";
         primaryKey.columns = {SqlIdentifier("tag")};
@@ -447,18 +447,16 @@ std::vector<Table> metadataTableDefinitions() {
     {
         Table table;
         table.name = SqlIdentifier("t_ili2db_trafo");
-        table.columns = {column("iliklassname", text(), false),
-                         column("iliattributename", text(), false),
-                         column("tagname", text(), false),
-                         column("tagvalue", text())};
+        table.columns = {column("iliname", text(), false),
+                         column("tag", text(), false),
+                         column("setting", text())};
         tables.push_back(std::move(table));
     }
     {
         Table table;
         table.name = SqlIdentifier("t_ili2db_classname");
         table.columns = {column("iliname", text(), false),
-                         column("sqlname", text(), false),
-                         column("ignoremapping", text())};
+                         column("sqlname", text(), false)};
         tables.push_back(std::move(table));
     }
     {
@@ -466,22 +464,21 @@ std::vector<Table> metadataTableDefinitions() {
         table.name = SqlIdentifier("t_ili2db_attrname");
         table.columns = {column("iliname", text(), false),
                          column("sqlname", text(), false),
-                         column("owner", text()),
-                         column("target", text()),
-                         column("colowner", text())};
+                         column("colowner", text()),
+                         column("target", text())};
         tables.push_back(std::move(table));
     }
     {
         Table table;
         table.name = SqlIdentifier("t_ili2db_inheritance");
         table.columns = {column("thisclass", text(), false),
-                         column("superclass", text(), false)};
+                         column("baseclass", text(), false)};
         tables.push_back(std::move(table));
     }
     {
         Table table;
         table.name = SqlIdentifier("t_ili2db_model");
-        table.columns = {column("file", text(), false),
+        table.columns = {column("filename", text(), false),
                          column("iliversion", text()),
                          column("modelname", text()),
                          column("content", text()),
@@ -497,20 +494,16 @@ std::vector<Table> metadataTableDefinitions() {
         primaryKey.name = "t_ili2db_dataset_pkey";
         primaryKey.columns = {SqlIdentifier("t_id")};
         table.primaryKey = std::move(primaryKey);
-        UniqueConstraint unique;
-        unique.name = "t_ili2db_dataset_name_key";
-        unique.columns = {SqlIdentifier("datasetname")};
-        table.uniques.push_back(std::move(unique));
         tables.push_back(std::move(table));
     }
     {
         Table table;
         table.name = SqlIdentifier("t_ili2db_basket");
         table.columns = {column("t_id", bigint(), false),
-                         column("dataset", bigint(), false),
-                         column("topic", text()),
+                         column("dataset", bigint()),
+                         column("topic", text(), false),
                          column("t_ili_tid", text()),
-                         column("attachmentkey", text()),
+                         column("attachmentkey", text(), false),
                          column("domains", text())};
         PrimaryKey primaryKey;
         primaryKey.name = "t_ili2db_basket_pkey";
@@ -523,16 +516,17 @@ std::vector<Table> metadataTableDefinitions() {
         table.name = SqlIdentifier("t_ili2db_table_prop");
         table.columns = {column("tablename", text(), false),
                          column("tag", text(), false),
-                         column("value", text())};
+                         column("setting", text())};
         tables.push_back(std::move(table));
     }
     {
         Table table;
         table.name = SqlIdentifier("t_ili2db_column_prop");
         table.columns = {column("tablename", text(), false),
+                         column("subtype", text()),
                          column("columnname", text(), false),
                          column("tag", text(), false),
-                         column("value", text())};
+                         column("setting", text())};
         tables.push_back(std::move(table));
     }
 

@@ -65,6 +65,19 @@ void StructureRowEncoder::encode(
     if (count == 0) {
         return;
     }
+    // Instance-shaped single structure (writer shape: the value object
+    // is tagged with the structure class and carries the members).
+    if (count == 1) {
+        const auto instance = owner.object(name, 0);
+        if (instance.has_value() &&
+            (instance->tag().interlisName() == mapping.structureClass.value ||
+             instance->tag().interlisName() ==
+                 propertyShortName(mapping.structureClass.value))) {
+            encodeRow(*instance, mapping, parentSqlId, std::nullopt,
+                      context, out);
+            return;
+        }
+    }
     // Single structure: reassemble the one instance from the member list.
     const iox::IomObject instance = rowenc::buildInstance(
         owner, name, mapping.structureClass.value);

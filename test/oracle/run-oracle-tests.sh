@@ -78,5 +78,9 @@ echo "oracle differential tests: ${COUNT} cases, ${FAILURES} failures"
 "${SCRIPT_DIR}/run-create-schema-oracle.sh" "${ILI2DB_DIST}" \
     "${CASES_DIR}" "${BINARY}" || FAILURES=$((FAILURES + 1))
 
+# Phase 7: Java cross-implementation matrix (B/C/D).
+"${SCRIPT_DIR}/run-cross-tests.sh" "${ILI2DB_DIST}" "${BINARY}" \
+    || FAILURES=$((FAILURES + 1))
+
 [ "${FAILURES}" -eq 0 ] || exit 1
 exit 0
