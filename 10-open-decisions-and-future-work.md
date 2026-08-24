@@ -24,6 +24,9 @@ Keine Interpretation allein anhand des Java-Quellcodes, wenn Verhalten ausführb
 
 Das IR behandelt Sequenz zunächst als Integer ohne Annahme über Startwert.
 
+**Entschieden in Phase 6** (ADR-0004): LIST-Positionen sind 0-basiert
+(`T_Seq` = 0..n-1), im Integrationstest fixiert.
+
 ## 4. Structure Parent-Storage
 
 Java ili2db hat historisch mehrere Parent-/Attribute-Muster. Der C++-IR modelliert abstrakt `ParentLinkMapping`.
@@ -152,6 +155,17 @@ Später:
 - no optimization.
 
 Jeder neue Naming Profile braucht eigene Metadata-/Cross-Tests.
+
+## 14a. Constraint-/Index-Namenlängen (Phase-6-Befund)
+
+FK-/Index-`stableName`s werden aus stabilen IDs (FQN + Spaltenname)
+gebildet und können das PostgreSQL-Identifier-Limit (63 Byte)
+überschreiten — beobachtet bei Referenz-Collections. PostgreSQL kürzt
+dann still (NOTICE); kollidierende Kürzungen wären ein
+Korrektheitsrisiko. Fix gehört in die Naming-Schicht (deterministische
+Kürzung in `NameRegistry`/`MappingValidationPass`, Phase 10
+Hardening); bis dahin gilt: kein fachlicher Datenverlust, nur
+Server-seitige Namenskürzung.
 
 ## 15. Weitere DB-Backends
 

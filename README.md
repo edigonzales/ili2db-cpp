@@ -91,11 +91,51 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-24, **Phasen 0–5 abgeschlossen** (Repository, Build,
+Stand: 2026-08-24, **Phasen 0–6 abgeschlossen** (Repository, Build,
 Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für
 flache Klassen, vollständiger Mapping-Kern des smart2-v1-Profils,
 Geometrie und CRS im Mapping-Core, Schema-IR/Metadaten-Writer und
-PostgreSQL-Schemaerzeugung). Phasenplan: `06-implementation-phases.md`.
+PostgreSQL-Schemaerzeugung, PostgreSQL-Import). Phasenplan:
+`06-implementation-phases.md`.
+
+### Phase 6 – PostgreSQL Import
+
+Umgesetzt (Profile-Entscheide:
+`docs/decisions/ADR-0004-import-pipeline-phase6.md`):
+
+- **Import-Pipeline** (`ili2db::transfer`): `ImportSession`
+  (Zustandsmaschine, eine Transaktion pro Transfer, Commit am Ende,
+  Rollback bei Fehler), `EventImporter`, `ObjectRowEncoder`/
+  `StructureRowEncoder`/`CollectionRowEncoder`/`AssociationRowEncoder`
+  (rein, nur MappingCatalog), `ValueCodec` (strikte Booleans,
+  Overflow-Prüfung, verlustfreie Decimals, UUID-Normalisierung,
+  Base64-BLACKBOX), `IdentityMap` (Basket-gescopte TIDs, doppelte TID =
+  Fehler), `DeferredReferenceQueue` (Forward-Refs: NULL-Insert +
+  UPDATE-Patch, unaufgelöst = `ReferenceResolutionError`),
+  `StatementCache` (ein Prepared Statement pro Tabelle),
+  `GeometryBridge` (verlustfreies SQL/MM-WKB).
+- **T_Id-Vergabe** über `nextval('t_ili2db_seq')`; Dataset/Basket über
+  das `ImportMetadataWriter`-Interface (Metadata-Repository-Adapter im
+  Postgres-Backend).
+- **Reader-Vertrag** (`IlicXtfReader`): Klassen/Topics strikt,
+  Properties lenient (eingebettete Assoziationsattribute sind für die
+  Baseline keine Modell-Properties) — das Fail-Closed übernimmt der
+  Encoder (unbekannte Attribute → `TransferError` mit XTF-Position).
+  IOM-Shape-Adapter für die flachen Member-Listen der Baseline
+  (0..1-Structures, Embedded-Assoziationen); Geometrie-Objekte bleiben
+  opaque.
+- **`ili2pg import`**: chunked Streaming (64-KB-Feed), Dataset-Option,
+  Report mit Laufzeit/Zählern.
+- **Mapping-Core-Korrektur**: Assoziationen mit eigenen Attributen
+  erhalten immer eine eigene Tabelle (Java-Oracle verifiziert; der
+  Planner embeddede sie zuvor und liess Attribute weg).
+- Tests: ValueCodec-/Encoder-Unit-Tests; Integrationstest mit flachen
+  Klassen, UUIDOID, smart2-Vererbung, Structures, Collections,
+  internen/Forward-Referenzen, Referenz-Collections, Assoziationen
+  (standalone, embedded leichtgewichtig, embedded mit Attributen) und
+  Geometrien **inkl. verlustfreiem Arc-Roundtrip** (Kontrollpunkt
+  bleibt exakt erhalten, `COMPOUNDCURVE`/SRID in `geometry_columns`);
+  Rollback-Fall (doppelte TID); Streaming-Fall mit 20000 Objekten.
 
 ### Phase 5 – Schema-IR, Metadata-IR und PostgreSQL-Schemaerzeugung
 
@@ -297,9 +337,8 @@ Umgesetzt:
 - Installierbares CMake-Package `ili2db`, von einem separaten Consumer-Projekt
   findbar (`test/consumer/`).
 
-Noch nicht umgesetzt (bewusst, folgt in späteren Phasen): PostgreSQL-Import
-(Phase 6), PostgreSQL-Export/Roundtrip (Phase 7), GeoPackage-Runtime
-(Phase 8–9).
+Noch nicht umgesetzt (bewusst, folgt in späteren Phasen):
+PostgreSQL-Export/Roundtrip (Phase 7), GeoPackage-Runtime (Phase 8–9).
 
 ## Entwicklung: lokale CLI und Docker-PostGIS (ab Phase 5)
 
