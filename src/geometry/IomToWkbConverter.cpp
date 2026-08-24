@@ -3,9 +3,10 @@
 #include "ili2db/core/Error.h"
 
 #include <algorithm>
-#include <charconv>
+#include <cerrno>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <optional>
 #include <string>
@@ -79,14 +80,21 @@ double parseNumber(const IomObject& object, std::string_view name,
         }
         return 0.0;
     }
-    double result = 0.0;
-    const auto [ptr, error] =
-        std::from_chars(value->data(), value->data() + value->size(), result);
-    if (error != std::errc{} || ptr != value->data() + value->size()) {
-        geometryError("IOM coordinate value is not numeric: " +
-                      std::string(*value));
+    // NOTE: std::from_chars for floating point is not available on Apple
+    // libc++, so coordinates are parsed via std::strtod with strict
+    // full-string validation.
+    std::string text(*value);
+    if (text.empty()) {
+        geometryError("IOM coordinate value is empty: " + std::string(name));
     }
-    return result;
+    errno = 0;
+    char* end = nullptr;
+    const double parsed = std::strtod(text.c_str(), &end);
+    if (errno == ERANGE || end != text.c_str() + text.size() ||
+        *end != '\0') {
+        geometryError("IOM coordinate value is not numeric: " + text);
+    }
+    return parsed;
 }
 
 void requireTag(const IomObject& object,
