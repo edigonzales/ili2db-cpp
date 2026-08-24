@@ -1,6 +1,7 @@
 #include "ili2db/postgres/PostgresDialect.h"
 
 #include "ili2db/core/Error.h"
+#include "ili2db/postgres/PostgisGeometryBinder.h"
 #include "ili2db/schema/DataType.h"
 
 #include <cstdint>
@@ -254,9 +255,32 @@ std::vector<schema::SqlStatement> PostgresDialect::renderCreate(
 
 std::string PostgresDialect::renderInsert(
     const mapping::TableMapping& table) const {
-    (void)table;
-    unsupported("PostgresDialect::renderInsert is implemented in phase 6 "
-                "(PostgreSQL import)");
+    // Parameter order follows TableMapping.columns (04 §16); geometry
+    // columns consume exactly one binary parameter through the PostGIS
+    // function expression with the mapped SRID (05 §5.5).
+    const PostgisGeometryBinder binder;
+    std::string columns;
+    std::string values;
+    std::size_t parameter = 1;
+    for (const mapping::ColumnMapping& column : table.columns) {
+        if (!columns.empty()) {
+            columns += ", ";
+            values += ", ";
+        }
+        columns += quoteIdentifier(column.sqlName);
+        if (column.logicalKind == mapping::LogicalColumnKind::Geometry) {
+            int srid = 0;
+            if (column.geometry.has_value()) {
+                srid = column.geometry->crs.code;
+            }
+            values += binder.insertExpression(parameter, srid);
+        } else {
+            values += placeholder(parameter);
+        }
+        ++parameter;
+    }
+    return "INSERT INTO " + quoteIdentifier(table.sqlName) + " (" + columns +
+           ") VALUES (" + values + ")";
 }
 
 std::string PostgresDialect::renderDeferredReferenceUpdate(

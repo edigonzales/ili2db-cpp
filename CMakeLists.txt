@@ -309,6 +309,9 @@ ili2db_set_warnings(ili2db-metadata)
 # functions) stays in the backend modules.
 # ---------------------------------------------------------------------------
 add_library(ili2db-transfer STATIC
+    src/transfer/GeometryBridge.cpp
+    src/transfer/ObjectRowEncoder.cpp
+    src/transfer/StatementCache.cpp
     src/transfer/ValueCodec.cpp
 )
 add_library(ili2db::transfer ALIAS ili2db-transfer)
@@ -320,6 +323,7 @@ target_include_directories(ili2db-transfer PUBLIC
 target_link_libraries(ili2db-transfer PUBLIC
     ili2db::mapping
     ili2db::db
+    ili2db::geometry
     iox::core
 )
 ili2db_set_warnings(ili2db-transfer)
@@ -334,7 +338,9 @@ ili2db_set_warnings(ili2db-transfer)
 if(ILI2DB_ENABLE_POSTGRES)
     add_library(ili2db-postgres STATIC
         src/postgres/PgConnection.cpp
+        src/postgres/PgIdGenerator.cpp
         src/postgres/PostgresDialect.cpp
+        src/postgres/PostgisGeometryBinder.cpp
         src/postgres/PostgisSupport.cpp
         src/postgres/PgSchemaInspector.cpp
     )
@@ -347,6 +353,7 @@ if(ILI2DB_ENABLE_POSTGRES)
     target_link_libraries(ili2db-postgres PUBLIC
         ili2db::schema
         ili2db::db
+        ili2db::transfer
     )
     target_link_libraries(ili2db-postgres PRIVATE
         PostgreSQL::PostgreSQL

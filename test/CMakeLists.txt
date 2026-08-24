@@ -300,3 +300,17 @@ target_include_directories(ili2db_value_codec_test PRIVATE
 ili2db_set_warnings(ili2db_value_codec_test)
 add_test(NAME ili2db_value_codec COMMAND ili2db_value_codec_test)
 set_tests_properties(ili2db_value_codec PROPERTIES LABELS "unit")
+
+add_executable(ili2db_object_row_encoder_test unit/object_row_encoder_test.cpp)
+target_link_libraries(ili2db_object_row_encoder_test PRIVATE
+    ili2db::transfer)
+target_include_directories(ili2db_object_row_encoder_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_object_row_encoder_test)
+add_test(NAME ili2db_object_row_encoder COMMAND ili2db_object_row_encoder_test)
+set_tests_properties(ili2db_object_row_encoder PROPERTIES LABELS "unit")
+
+if(ILI2DB_ENABLE_POSTGRES)
+    target_link_libraries(ili2db_object_row_encoder_test PRIVATE
+        ili2db::postgres)
+endif()

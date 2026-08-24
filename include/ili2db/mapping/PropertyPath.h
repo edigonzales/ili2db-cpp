@@ -36,6 +36,26 @@ struct PropertyPath final {
     /// Canonical, stable serialization key, e.g. "p:Model.Topic.Class.attr"
     /// or "p:Model.Topic.Class.list:e:p:Model.Topic.Class.attr".
     std::string canonicalKey() const;
+
+    friend bool operator==(const PropertyPath& left,
+                           const PropertyPath& right) {
+        if (left.segments.size() != right.segments.size()) {
+            return false;
+        }
+        for (std::size_t index = 0; index < left.segments.size(); ++index) {
+            const PropertyPathSegment& a = left.segments[index];
+            const PropertyPathSegment& b = right.segments[index];
+            if (a.kind != b.kind || a.property != b.property ||
+                a.index != b.index) {
+                return false;
+            }
+        }
+        return true;
+    }
+    friend bool operator!=(const PropertyPath& left,
+                           const PropertyPath& right) {
+        return !(left == right);
+    }
 };
 
 } // namespace mapping
