@@ -1,17 +1,18 @@
 #!/bin/bash
-# Phase 5 PostgreSQL integration tests (12-local-cli-and-docker-development.md
-# §4/§5.2): the C++ test binary and the local ili2pg executable run on the
+# Phase 5/6 PostgreSQL integration tests (12-local-cli-and-docker-development.md
+# §4/§5.2): the C++ test binaries and the local ili2pg executable run on the
 # HOST and connect to the pinned Docker-PostGIS instance over TCP.
 #
-# Usage: run-pg-integration.sh <test-binary> <ili2pg-binary>
+# Usage: run-pg-integration.sh <create-schema-test> <import-test> <ili2pg-binary>
 #
 # Skips itself (exit 77) when the Docker-PostGIS instance is not reachable so
 # that developer machines without Docker stay green
 # (12-local-cli-and-docker-development.md §5.2).
 set -uo pipefail
 
-TEST_BINARY="${1:?test binary required}"
-ILI2PG_BINARY="${2:?ili2pg binary required}"
+CREATE_TEST="${1:?create-schema test binary required}"
+IMPORT_TEST="${2:?import test binary required}"
+ILI2PG_BINARY="${3:?ili2pg binary required}"
 
 REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 PORT="${ILI2DB_PG_PORT:-55432}"
@@ -28,14 +29,22 @@ FAILURES=0
 # 2. API-level integration test: create schema, introspect, metadata
 #    read-back, error case.
 echo "== pg_create_schema_test =="
-if ! "${TEST_BINARY}"; then
+if ! "${CREATE_TEST}"; then
     echo "FAIL: pg_create_schema_test"
     FAILURES=1
 fi
 
-# 3. CLI happy path (12-local-cli-and-docker-development.md §4):
-#    ili2pg create-schema against the same database.
-echo "== ili2pg create-schema (CLI) =="
+# 3. API-level import test: create schema, import XTF, verify rows,
+#    rollback on error.
+echo "== pg_import_test =="
+if ! "${IMPORT_TEST}"; then
+    echo "FAIL: pg_import_test"
+    FAILURES=1
+fi
+
+# 4. CLI happy path (12-local-cli-and-docker-development.md §4):
+#    ili2pg create-schema + ili2pg import against the same database.
+echo "== ili2pg create-schema + import (CLI) =="
 CLI_SCHEMA="ili2db_cli_${PORT}"
 docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
     psql -U ili2db -d ili2db_test -q \
@@ -64,7 +73,46 @@ else
     echo "CLI schema ${CLI_SCHEMA}: 12 tables"
 fi
 
-# 4. CLI error case: unreachable port must fail with a clear diagnostic and
+# CLI import smoke: 200_flat_scalars has a matching minimal XTF fixture.
+if [ -f "${REPO_DIR}/test/cases/200_flat_scalars/data.xtf" ]; then
+    CLI_IMP_SCHEMA="ili2db_cli_imp_${PORT}"
+    docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+        psql -U ili2db -d ili2db_test -q \
+        -c "DROP SCHEMA IF EXISTS ${CLI_IMP_SCHEMA} CASCADE" >/dev/null 2>&1
+    "${ILI2PG_BINARY}" create-schema \
+        --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+        --dbhost localhost --dbport "${PORT}" \
+        --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+        --dbschema "${CLI_IMP_SCHEMA}" >/dev/null 2>&1
+    if ! "${ILI2PG_BINARY}" import \
+            --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+            --dbhost localhost --dbport "${PORT}" \
+            --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+            --dbschema "${CLI_IMP_SCHEMA}" \
+            --dataset cli-dataset \
+            "${REPO_DIR}/test/cases/200_flat_scalars/data.xtf" \
+            >/tmp/ili2db_cli_import.out 2>/tmp/ili2db_cli_import.err; then
+        echo "FAIL: ili2pg import returned non-zero"
+        cat /tmp/ili2db_cli_import.err
+        FAILURES=1
+    else
+        cat /tmp/ili2db_cli_import.out
+        ROW_COUNT="$(docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+            psql -U ili2db -d ili2db_test -t -A \
+            -c "SELECT count(*) FROM ${CLI_IMP_SCHEMA}.sample;")"
+        if [ "${ROW_COUNT}" != "2" ]; then
+            echo "FAIL: expected 2 imported rows, found ${ROW_COUNT}"
+            FAILURES=1
+        else
+            echo "CLI import ${CLI_IMP_SCHEMA}: 2 rows"
+        fi
+    fi
+    docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+        psql -U ili2db -d ili2db_test -q \
+        -c "DROP SCHEMA IF EXISTS ${CLI_IMP_SCHEMA} CASCADE" >/dev/null 2>&1
+fi
+
+# 5. CLI error case: unreachable port must fail with a clear diagnostic and
 #    exit code 1 (never hang or dump).
 if "${ILI2PG_BINARY}" create-schema \
         --model "${REPO_DIR}/test/cases/100_scalar_basics/model.ili" \

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3">
+<HEADERSECTION SENDER="ili2db-cpp-test" VERSION="2.3">
+<MODELS>
+<MODEL NAME="FlatScalars" VERSION="2026-08-23" URI="FlatScalars.ili"/>
+</MODELS>
+</HEADERSECTION>
+<DATASECTION>
+<FlatScalars.Objects BID="b1">
+<FlatScalars.Objects.Sample TID="f1">
+<boolAttr>true</boolAttr>
+<mandatoryText>first</mandatoryText>
+<textAttr>optional</textAttr>
+<mtextAttr>multi line</mtextAttr>
+<nameAttr>SampleOne</nameAttr>
+<enumAttr>FlatScalars.Color.red</enumAttr>
+<inlineEnum>two</inlineEnum>
+<xmlAttr><SomeXml>value</SomeXml></xmlAttr>
+<binAttr>AQID</binAttr>
+</FlatScalars.Objects.Sample>
+<FlatScalars.Objects.Sample TID="f2">
+<boolAttr>false</boolAttr>
+<mandatoryText>second</mandatoryText>
+<enumAttr>FlatScalars.Color.green</enumAttr>
+<inlineEnum>three</inlineEnum>
+</FlatScalars.Objects.Sample>
+</FlatScalars.Objects>
+</DATASECTION>
+</TRANSFER>

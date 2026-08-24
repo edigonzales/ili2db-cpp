@@ -107,6 +107,22 @@ public:
     std::vector<StoredModelSource> readModels(
         db::Connection& connection) const;
 
+    /// Finds or creates the dataset row (04 §5.1); reuses an existing
+    /// dataset with the same name so repeated imports stay deterministic.
+    DatasetRecord ensureDataset(db::Connection& connection,
+                                std::int64_t sqlId,
+                                std::string_view name) const;
+
+    /// Inserts one basket row (04 §5.2). Plain values instead of
+    /// iox::StartBasketEvent keep the metadata module free of iox types
+    /// (02-architecture.md §3.1); the session extracts the fields.
+    BasketRecord createBasket(db::Connection& connection,
+                              std::int64_t sqlId,
+                              const DatasetRecord& dataset,
+                              std::string_view basketId,
+                              std::string_view topic,
+                              const std::vector<std::string>& domains) const;
+
 private:
     /// Schema-qualified, dialect-quoted table reference.
     std::string qualified(std::string_view table) const;

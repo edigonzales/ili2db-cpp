@@ -278,11 +278,26 @@ if(ILI2DB_ENABLE_POSTGRES)
         "${CMAKE_CURRENT_SOURCE_DIR}/support")
     ili2db_set_warnings(ili2db_pg_create_schema_test)
 
+    add_executable(ili2db_pg_import_test integration/pg_import_test.cpp)
+    target_link_libraries(ili2db_pg_import_test PRIVATE
+        ili2db::postgres
+        ili2db::metadata
+        ili2db::schema
+        ili2db::transfer
+        ili2db::mapping
+        ili2db::model
+        iox::ilic
+        iox::xtf)
+    target_include_directories(ili2db_pg_import_test PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/support")
+    ili2db_set_warnings(ili2db_pg_import_test)
+
     if(ILI2DB_BUILD_CLI)
         add_test(
             NAME ili2db_pg_integration
             COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/integration/run-pg-integration.sh"
                 "$<TARGET_FILE:ili2db_pg_create_schema_test>"
+                "$<TARGET_FILE:ili2db_pg_import_test>"
                 "$<TARGET_FILE:ili2pg>"
         )
         set_tests_properties(ili2db_pg_integration PROPERTIES

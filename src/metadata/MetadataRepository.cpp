@@ -283,5 +283,66 @@ std::vector<StoredModelSource> MetadataRepository::readModels(
     return records;
 }
 
+DatasetRecord MetadataRepository::ensureDataset(
+    db::Connection& connection, std::int64_t sqlId,
+    std::string_view name) const {
+    auto cursor = connection.query(
+        "SELECT t_id FROM " + qualified("t_ili2db_dataset") +
+            " WHERE datasetname = $1",
+        {DbValue{std::string(name)}});
+    if (cursor->next() && !cursor->isNull(0)) {
+        const db::DbValue value = cursor->value(0);
+        const auto* existing = std::get_if<std::int64_t>(&value);
+        if (existing == nullptr) {
+            metadataError("t_ili2db_dataset.t_id is not an integer");
+        }
+        DatasetRecord record;
+        record.sqlId = *existing;
+        record.name = std::string(name);
+        return record;
+    }
+
+    auto statement = connection.prepare(
+        "md_dataset_insert",
+        "INSERT INTO " + qualified("t_ili2db_dataset") +
+            " (t_id, datasetname) VALUES ($1, $2)");
+    statement->execute(
+        {DbValue{sqlId}, DbValue{std::string(name)}});
+    DatasetRecord record;
+    record.sqlId = sqlId;
+    record.name = std::string(name);
+    return record;
+}
+
+BasketRecord MetadataRepository::createBasket(
+    db::Connection& connection, std::int64_t sqlId,
+    const DatasetRecord& dataset, std::string_view basketId,
+    std::string_view topic,
+    const std::vector<std::string>& domains) const {
+    std::string domainText;
+    for (const std::string& domain : domains) {
+        if (!domainText.empty()) {
+            domainText += ",";
+        }
+        domainText += domain;
+    }
+    auto statement = connection.prepare(
+        "md_basket_insert",
+        "INSERT INTO " + qualified("t_ili2db_basket") +
+            " (t_id, dataset, topic, t_ili_tid, domains) "
+            "VALUES ($1, $2, $3, $4, $5)");
+    statement->execute(
+        {DbValue{sqlId}, DbValue{dataset.sqlId},
+         DbValue{std::string(topic)}, DbValue{std::string(basketId)},
+         domainText.empty() ? db::DbValue{db::Null{}}
+                            : db::DbValue{domainText}});
+    BasketRecord record;
+    record.sqlId = sqlId;
+    record.basketId = std::string(basketId);
+    record.topic = std::string(topic);
+    record.datasetSqlId = dataset.sqlId;
+    return record;
+}
+
 } // namespace metadata
 } // namespace ili2db

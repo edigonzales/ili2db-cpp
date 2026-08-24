@@ -309,7 +309,10 @@ ili2db_set_warnings(ili2db-metadata)
 # functions) stays in the backend modules.
 # ---------------------------------------------------------------------------
 add_library(ili2db-transfer STATIC
+    src/transfer/EventImporter.cpp
     src/transfer/GeometryBridge.cpp
+    src/transfer/IdentityMap.cpp
+    src/transfer/ImportSession.cpp
     src/transfer/ObjectRowEncoder.cpp
     src/transfer/StatementCache.cpp
     src/transfer/ValueCodec.cpp
@@ -383,7 +386,10 @@ if(ILI2DB_BUILD_CLI)
         target_link_libraries(ili2db-cli-common PRIVATE
             ili2db::schema
             ili2db::postgres
-            ili2db::metadata)
+            ili2db::metadata
+            ili2db::transfer
+            iox::ilic
+            iox::xtf)
     endif()
     ili2db_set_warnings(ili2db-cli-common)
 
