@@ -445,7 +445,7 @@ Dasselbe Mapping und dieselbe Importlogik auf GeoPackage bringen.
 
 ### Implementieren
 
-- `SqliteConnection`.
+- `SqliteConnection` (öffnet die DB ausschliesslich über die sqlite3-C-API/VFS, keine `std::filesystem`-Pfade; WASM-Tür-offen-Halter, 10-open-decisions §19).
 - `GeoPackageInitializer`.
 - `GeoPackageDialect`.
 - `GeoPackageCatalogWriter`.

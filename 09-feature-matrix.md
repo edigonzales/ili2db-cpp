@@ -197,6 +197,6 @@ Mappingkritische unbekannte Tags führen zu fail closed.
 | Linux/macOS/Windows native build | MVP |
 | vcpkg | SHOULD bis 1.0 |
 | Homebrew package | optional |
-| WASM | Out initial |
+| WASM | Out initial; Post-1.0-Track für gpkg/duckdb vorbereitet (10-open-decisions §19), PG-WASM out |
 | C API | Post-MVP nur bei konkretem Bedarf |
 

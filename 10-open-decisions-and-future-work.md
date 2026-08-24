@@ -183,3 +183,21 @@ Entwicklungsregel:
 - keine mechanische Zeile-für-Zeile-Übersetzung von LGPL-Java-Klassen.
 
 Die vorliegende Spezifikation beschreibt Verhalten und Architektur, nicht kopierten Quellcode.
+
+## 19. WASM-Browser-Builds (gpkg / duckdb)
+
+Nach 1.0 ist ein WASM-Track für die dateibasierten Backends realistisch:
+
+- GeoPackage: sqlite3-Amalgam mit Emscripten bzw. offizielles `sqlite3.wasm` (OPFS), unter derselben sqlite3-C-API.
+- DuckDB: offizielles `@duckdb/duckdb-wasm` (OPFS/FileSystem).
+- ilic-fork läuft bereits als WASM (`@ilic/compiler-wasm`); das WASM-ABI wird durch ili2db-cpp nicht angefasst (00 §5.1).
+- Die WASM-API liegt auf Engine-Level (analog §17): XTF-Content rein, Datei-Blob raus. Ein Browser-Roundtrip-Test prüft die erzeugte Datei zusätzlich mit GDAL/ogrinfo oder Java-Oracle.
+
+Der Track braucht keinen Umbau des Mapping-Kerns: nur WASM-Varianten der `Connection`-Implementierungen hinter der db-Naht (02 §8) und eine dünne Engine-Fassade. iox-cpp-WASM-Portierbarkeit ist erwartbar, aber unverifiziert; falls nötig, eigener additiver Upstream-Track (AGENTS.md §9).
+
+Tür-offen-Halter, im MVP ohne Zusatzaufwand erfüllbar:
+
+- MUST ab Phase 8: `SqliteConnection` öffnet die DB ausschliesslich über die sqlite3-C-API (VFS-Name), nicht über `std::filesystem`-Pfade. OPFS-/In-Memory-VFS ist dann später ein Konfigurationswechsel, kein Codeumbau.
+- bereits MUST: keine globalen Statics/Caches (00 §7), XTF-Streaming über `std::istream`/`std::ostream` (02 §9).
+
+Nicht Teil dieses Tracks: PostgreSQL im Browser (libpq bräuchte einen WebSocket-Tunnel).
