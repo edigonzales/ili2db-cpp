@@ -117,7 +117,8 @@
         "GeometryTwoAttrs.Objects.Geo.position@GeometryTwoAttrs.Objects.Geo",
         "GeometryTwoAttrs.Objects.Geo.refPoint@GeometryTwoAttrs.Objects.Geo"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

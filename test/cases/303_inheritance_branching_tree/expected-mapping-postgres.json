@@ -266,7 +266,8 @@
       "oid": null,
       "properties": [
       ],
-      "topLevelTransferable": false
+      "topLevelTransferable": false,
+      "embeddedRole": null
     },
     {
       "classId": "InheritanceTree.Objects.BranchB",
@@ -285,7 +286,8 @@
         "InheritanceTree.Objects.BranchB.bAttr@InheritanceTree.Objects.BranchB",
         "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.BranchB"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "InheritanceTree.Objects.LeafA1",
@@ -305,7 +307,8 @@
         "InheritanceTree.Objects.BranchA.aAttr@InheritanceTree.Objects.LeafA1",
         "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.LeafA1"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "InheritanceTree.Objects.LeafA2",
@@ -325,7 +328,8 @@
         "InheritanceTree.Objects.BranchA.aAttr@InheritanceTree.Objects.LeafA2",
         "InheritanceTree.Objects.Root.rootAttr@InheritanceTree.Objects.LeafA2"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "InheritanceTree.Objects.Root",
@@ -341,7 +345,8 @@
       "oid": null,
       "properties": [
       ],
-      "topLevelTransferable": false
+      "topLevelTransferable": false,
+      "embeddedRole": null
     }
   ],
   "properties": [

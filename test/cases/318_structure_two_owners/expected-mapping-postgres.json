@@ -239,7 +239,8 @@
         "StructureTwoOwners.Objects.Address.street@StructureTwoOwners.Objects.Address",
         "StructureTwoOwners.Objects.Company.headOffice@StructureTwoOwners.Objects.Address"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "StructureTwoOwners.Objects.Person",
@@ -257,7 +258,8 @@
       "properties": [
         "StructureTwoOwners.Objects.Person.home@StructureTwoOwners.Objects.Address"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

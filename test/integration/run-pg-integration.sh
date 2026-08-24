@@ -3,7 +3,7 @@
 # §4/§5.2): the C++ test binaries and the local ili2pg executable run on the
 # HOST and connect to the pinned Docker-PostGIS instance over TCP.
 #
-# Usage: run-pg-integration.sh <create-schema-test> <import-test> <ili2pg-binary>
+# Usage: run-pg-integration.sh <create-schema-test> <import-test> <roundtrip-test> <ili2pg-binary>
 #
 # Skips itself (exit 77) when the Docker-PostGIS instance is not reachable so
 # that developer machines without Docker stay green
@@ -12,7 +12,8 @@ set -uo pipefail
 
 CREATE_TEST="${1:?create-schema test binary required}"
 IMPORT_TEST="${2:?import test binary required}"
-ILI2PG_BINARY="${3:?ili2pg binary required}"
+ROUNDTRIP_TEST="${3:?roundtrip test binary required}"
+ILI2PG_BINARY="${4:?ili2pg binary required}"
 
 REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 PORT="${ILI2DB_PG_PORT:-55432}"
@@ -42,7 +43,15 @@ if ! "${IMPORT_TEST}"; then
     FAILURES=1
 fi
 
-# 4. CLI happy path (12-local-cli-and-docker-development.md §4):
+# 4. API-level roundtrip test (phase 7): create + import + export +
+#    re-import with semantic equality of both database states.
+echo "== pg_roundtrip_test =="
+if ! "${ROUNDTRIP_TEST}"; then
+    echo "FAIL: pg_roundtrip_test"
+    FAILURES=1
+fi
+
+# 5. CLI happy path (12-local-cli-and-docker-development.md §4):
 #    ili2pg create-schema + ili2pg import against the same database.
 echo "== ili2pg create-schema + import (CLI) =="
 CLI_SCHEMA="ili2db_cli_${PORT}"
@@ -112,7 +121,78 @@ if [ -f "${REPO_DIR}/test/cases/200_flat_scalars/data.xtf" ]; then
         -c "DROP SCHEMA IF EXISTS ${CLI_IMP_SCHEMA} CASCADE" >/dev/null 2>&1
 fi
 
-# 5. CLI error case: unreachable port must fail with a clear diagnostic and
+# 6. CLI export smoke: export the CLI-imported dataset without --model
+#    (stored model content) and re-import it into a fresh schema.
+if [ -f "${REPO_DIR}/test/cases/200_flat_scalars/data.xtf" ]; then
+    CLI_EXP_SCHEMA="ili2db_cli_exp_${PORT}"
+    docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+        psql -U ili2db -d ili2db_test -q \
+        -c "DROP SCHEMA IF EXISTS ${CLI_EXP_SCHEMA} CASCADE" >/dev/null 2>&1
+    "${ILI2PG_BINARY}" create-schema \
+        --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+        --dbhost localhost --dbport "${PORT}" \
+        --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+        --dbschema "${CLI_EXP_SCHEMA}" >/dev/null 2>&1
+    "${ILI2PG_BINARY}" import \
+        --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+        --dbhost localhost --dbport "${PORT}" \
+        --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+        --dbschema "${CLI_EXP_SCHEMA}" \
+        --dataset cli-export-dataset \
+        "${REPO_DIR}/test/cases/200_flat_scalars/data.xtf" >/dev/null 2>&1
+    if ! "${ILI2PG_BINARY}" export \
+            --dbhost localhost --dbport "${PORT}" \
+            --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+            --dbschema "${CLI_EXP_SCHEMA}" \
+            --dataset cli-export-dataset \
+            /tmp/ili2db_cli_export.xtf \
+            >/tmp/ili2db_cli_export.out 2>/tmp/ili2db_cli_export.err; then
+        echo "FAIL: ili2pg export returned non-zero"
+        cat /tmp/ili2db_cli_export.err
+        FAILURES=1
+    else
+        cat /tmp/ili2db_cli_export.out
+        # Re-import the exported file into a second schema.
+        CLI_RE_SCHEMA="ili2db_cli_re_${PORT}"
+        docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+            psql -U ili2db -d ili2db_test -q \
+            -c "DROP SCHEMA IF EXISTS ${CLI_RE_SCHEMA} CASCADE" >/dev/null 2>&1
+        "${ILI2PG_BINARY}" create-schema \
+            --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+            --dbhost localhost --dbport "${PORT}" \
+            --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+            --dbschema "${CLI_RE_SCHEMA}" >/dev/null 2>&1
+        if ! "${ILI2PG_BINARY}" import \
+                --model "${REPO_DIR}/test/cases/200_flat_scalars/model.ili" \
+                --dbhost localhost --dbport "${PORT}" \
+                --dbdatabase ili2db_test --dbusr ili2db --dbpwd ili2db \
+                --dbschema "${CLI_RE_SCHEMA}" \
+                --dataset cli-reexport-dataset \
+                /tmp/ili2db_cli_export.xtf >/dev/null 2>&1; then
+            echo "FAIL: re-import of CLI export returned non-zero"
+            FAILURES=1
+        else
+            RE_COUNT="$(docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+                psql -U ili2db -d ili2db_test -t -A \
+                -c "SELECT count(*) FROM ${CLI_RE_SCHEMA}.sample;")"
+            if [ "${RE_COUNT}" != "2" ]; then
+                echo "FAIL: expected 2 re-imported rows, found ${RE_COUNT}"
+                FAILURES=1
+            else
+                echo "CLI export roundtrip ${CLI_RE_SCHEMA}: 2 rows"
+            fi
+        fi
+        docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+            psql -U ili2db -d ili2db_test -q \
+            -c "DROP SCHEMA IF EXISTS ${CLI_RE_SCHEMA} CASCADE" >/dev/null 2>&1
+    fi
+    docker compose -f "${REPO_DIR}/docker/compose.yml" exec -T postgis \
+        psql -U ili2db -d ili2db_test -q \
+        -c "DROP SCHEMA IF EXISTS ${CLI_EXP_SCHEMA} CASCADE" >/dev/null 2>&1
+    rm -f /tmp/ili2db_cli_export.xtf
+fi
+
+# 7. CLI error case: unreachable port must fail with a clear diagnostic and
 #    exit code 1 (never hang or dump).
 if "${ILI2PG_BINARY}" create-schema \
         --model "${REPO_DIR}/test/cases/100_scalar_basics/model.ili" \
@@ -129,7 +209,7 @@ else
     echo "unreachable port rejected with clear error"
 fi
 
-# 6. Streaming: a larger transfer (20000 objects) imports via the chunked
+# 8. Streaming: a larger transfer (20000 objects) imports via the chunked
 #    CLI feed; the identity map is the only O(n) structure (controlled
 #    memory growth, 04 §11/§27; no strict RSS assertion on the host).
 echo "== ili2pg import streaming (20000 objects) =="

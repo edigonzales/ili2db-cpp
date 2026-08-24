@@ -171,7 +171,8 @@
         "NumericRanges.Objects.Sample.largeDecimal@NumericRanges.Objects.Sample",
         "NumericRanges.Objects.Sample.unboundedAttr@NumericRanges.Objects.Sample"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

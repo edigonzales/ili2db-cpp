@@ -172,7 +172,8 @@
       "properties": [
         "UnsupportedAssociation.Objects.A.aAttr@UnsupportedAssociation.Objects.A"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "UnsupportedAssociation.Objects.B",
@@ -191,7 +192,8 @@
         "UnsupportedAssociation.Objects.B.bAttr@UnsupportedAssociation.Objects.B",
         "UnsupportedAssociation.Objects.A_B.roleA@UnsupportedAssociation.Objects.B"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

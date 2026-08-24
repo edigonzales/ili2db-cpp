@@ -285,7 +285,8 @@
         "StructureNested.Objects.Place.position@StructureNested.Objects.Geo",
         "StructureNested.Objects.Site.mainPlace@StructureNested.Objects.Place"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

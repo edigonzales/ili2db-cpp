@@ -133,7 +133,8 @@
         "FormattedDates.Objects.Sample.aDateTime@FormattedDates.Objects.Sample",
         "FormattedDates.Objects.Sample.customCode@FormattedDates.Objects.Sample"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

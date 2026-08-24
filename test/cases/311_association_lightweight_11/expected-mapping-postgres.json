@@ -172,7 +172,8 @@
       "properties": [
         "AssociationLightweight11.Objects.A.aAttr@AssociationLightweight11.Objects.A"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationLightweight11.Objects.B",
@@ -191,7 +192,8 @@
         "AssociationLightweight11.Objects.B.bAttr@AssociationLightweight11.Objects.B",
         "AssociationLightweight11.Objects.A_B.roleA@AssociationLightweight11.Objects.B"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

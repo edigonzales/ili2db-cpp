@@ -85,7 +85,8 @@
       "properties": [
         "NoOidModel.Objects.Sample.name@NoOidModel.Objects.Sample"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

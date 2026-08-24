@@ -193,7 +193,8 @@
       "oid": null,
       "properties": [
       ],
-      "topLevelTransferable": false
+      "topLevelTransferable": false,
+      "embeddedRole": null
     },
     {
       "classId": "OidInheritance.Objects.SubA",
@@ -216,7 +217,8 @@
         "OidInheritance.Objects.SubA.aAttr@OidInheritance.Objects.SubA",
         "OidInheritance.Objects.Base.baseAttr@OidInheritance.Objects.SubA"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "OidInheritance.Objects.SubB",
@@ -239,7 +241,8 @@
         "OidInheritance.Objects.SubB.bAttr@OidInheritance.Objects.SubB",
         "OidInheritance.Objects.Base.baseAttr@OidInheritance.Objects.SubB"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

@@ -107,6 +107,22 @@ public:
     std::vector<StoredModelSource> readModels(
         db::Connection& connection) const;
 
+    /// Verifies the persisted mapping metadata against a freshly planned
+    /// catalog (02 §4.3: DB metadata + model -> catalog; the catalog is
+    /// re-planned from the stored model content and the DB must match).
+    /// Throws MetadataMismatch with a precise diff on divergence.
+    void verifyMapping(db::Connection& connection,
+                       const mapping::MappingCatalog& catalog) const;
+
+    /// All datasets, ordered by t_id.
+    std::vector<DatasetRecord> readDatasets(
+        db::Connection& connection) const;
+
+    /// All baskets of one dataset, ordered by t_id (deterministic export
+    /// order, 04 §20).
+    std::vector<BasketRecord> readBaskets(
+        db::Connection& connection, std::int64_t datasetSqlId) const;
+
     /// Finds or creates the dataset row (04 §5.1); reuses an existing
     /// dataset with the same name so repeated imports stay deterministic.
     DatasetRecord ensureDataset(db::Connection& connection,

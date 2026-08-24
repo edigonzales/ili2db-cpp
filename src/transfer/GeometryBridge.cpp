@@ -34,10 +34,9 @@ GeometryValue GeometryBridge::toDatabaseGeometry(
 iox::IomObject GeometryBridge::toIomGeometry(
     const db::GeometryDbValue& value,
     const mapping::GeometryMapping& mapping) const {
-    (void)value;
     (void)mapping;
-    geometryError("GeometryBridge::toIomGeometry is implemented with the "
-                  "export pipeline in phase 7");
+    const ili2db::geometry::WkbToIomDecoder decoder;
+    return decoder.decode(value.bytes);
 }
 
 } // namespace transfer

@@ -154,7 +154,8 @@
       "properties": [
         "InheritanceConcrete.Objects.Base.baseAttr@InheritanceConcrete.Objects.Base"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "InheritanceConcrete.Objects.Sub",
@@ -173,7 +174,8 @@
         "InheritanceConcrete.Objects.Sub.subAttr@InheritanceConcrete.Objects.Sub",
         "InheritanceConcrete.Objects.Base.baseAttr@InheritanceConcrete.Objects.Sub"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

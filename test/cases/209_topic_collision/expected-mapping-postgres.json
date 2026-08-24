@@ -139,7 +139,8 @@
       "properties": [
         "TopicCollision.TopicA.Thing.aValue@TopicCollision.TopicA.Thing"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "TopicCollision.TopicB.Thing",
@@ -157,7 +158,8 @@
       "properties": [
         "TopicCollision.TopicB.Thing.bValue@TopicCollision.TopicB.Thing"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

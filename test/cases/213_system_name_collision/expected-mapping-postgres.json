@@ -117,7 +117,8 @@
         "SystemNameCollision.Objects.Sample.t_basket@SystemNameCollision.Objects.Sample",
         "SystemNameCollision.Objects.Sample.normal@SystemNameCollision.Objects.Sample"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

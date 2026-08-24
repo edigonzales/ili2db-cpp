@@ -5,6 +5,8 @@
 #include "ili2db/mapping/Table.h"
 
 #include <algorithm>
+#include <map>
+#include <set>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -278,6 +280,143 @@ std::vector<StoredModelSource> MetadataRepository::readModels(
         record.iliVersion = expectText(*cursor, 1);
         record.modelName = expectText(*cursor, 2);
         record.content = expectText(*cursor, 3);
+        records.push_back(std::move(record));
+    }
+    return records;
+}
+
+void MetadataRepository::verifyMapping(
+    db::Connection& connection,
+    const mapping::MappingCatalog& catalog) const {
+    const mapping::MetadataPlan& plan = catalog.metadataPlan();
+
+    // Settings: the profile must match; the stored settings must cover
+    // the planned ones (extra rows from other tools are tolerated).
+    {
+        std::map<std::string, std::string> settings;
+        for (const SettingRecord& record : readSettings(connection)) {
+            settings[record.key] = record.value;
+        }
+        const std::string profileKey =
+            std::string(kSettingPrefix) + "profile";
+        if (settings.count(profileKey) == 0 ||
+            settings[profileKey] != catalog.profile()) {
+            throw Ili2dbError(
+                ErrorCode::MetadataMismatch,
+                "stored profile does not match the planned mapping: '" +
+                    (settings.count(profileKey) != 0 ? settings[profileKey]
+                                                     : std::string("<none>")) +
+                    "' vs '" + catalog.profile() + "'");
+        }
+    }
+
+    // Class names.
+    {
+        std::set<std::string> expected;
+        for (const auto& entry : plan.classNames) {
+            expected.insert(entry.iliName + "=" + entry.sqlName);
+        }
+        std::set<std::string> actual;
+        for (const ClassNameRecord& record : readClassNames(connection)) {
+            actual.insert(record.iliName + "=" + record.sqlName);
+        }
+        if (actual != expected) {
+            throw Ili2dbError(
+                ErrorCode::MetadataMismatch,
+                "stored class names differ from the planned mapping "
+                "(" + std::to_string(actual.size()) + " stored, " +
+                    std::to_string(expected.size()) + " planned)");
+        }
+    }
+
+    // Attribute names.
+    {
+        std::set<std::string> expected;
+        for (const auto& entry : plan.attributeNames) {
+            expected.insert(entry.iliName + "|" + entry.ownerSqlTable + "|" +
+                            entry.sqlName);
+        }
+        std::set<std::string> actual;
+        for (const AttributeNameRecord& record :
+             readAttributeNames(connection)) {
+            actual.insert(record.iliName + "|" + record.ownerSqlTable +
+                          "|" + record.sqlName);
+        }
+        if (actual != expected) {
+            throw Ili2dbError(
+                ErrorCode::MetadataMismatch,
+                "stored attribute names differ from the planned mapping "
+                "(" + std::to_string(actual.size()) + " stored, " +
+                    std::to_string(expected.size()) + " planned)");
+        }
+    }
+
+    // Inheritance edges.
+    {
+        std::set<std::string> expected;
+        for (const auto& entry : plan.inheritance) {
+            if (entry.baseClass.has_value()) {
+                expected.insert(entry.classIliName + "<" +
+                                *entry.baseClass);
+            }
+        }
+        std::set<std::string> actual;
+        for (const InheritanceRecord& record :
+             readInheritance(connection)) {
+            actual.insert(record.thisClass + "<" + record.superClass);
+        }
+        if (actual != expected) {
+            throw Ili2dbError(
+                ErrorCode::MetadataMismatch,
+                "stored inheritance edges differ from the planned "
+                "mapping (" + std::to_string(actual.size()) + " stored, " +
+                    std::to_string(expected.size()) + " planned)");
+        }
+    }
+}
+
+std::vector<DatasetRecord> MetadataRepository::readDatasets(
+    db::Connection& connection) const {
+    std::vector<DatasetRecord> records;
+    auto cursor = connection.query(
+        "SELECT t_id, datasetname FROM " +
+            qualified("t_ili2db_dataset") + " ORDER BY t_id",
+        {});
+    while (cursor->next()) {
+        DatasetRecord record;
+        const db::DbValue idValue = cursor->value(0);
+        if (const auto* id = std::get_if<std::int64_t>(&idValue)) {
+            record.sqlId = *id;
+        } else if (const auto* id =
+                       std::get_if<std::int32_t>(&idValue)) {
+            record.sqlId = *id;
+        }
+        record.name = expectText(*cursor, 1);
+        records.push_back(std::move(record));
+    }
+    return records;
+}
+
+std::vector<BasketRecord> MetadataRepository::readBaskets(
+    db::Connection& connection, std::int64_t datasetSqlId) const {
+    std::vector<BasketRecord> records;
+    auto cursor = connection.query(
+        "SELECT t_id, t_ili_tid, topic FROM " +
+            qualified("t_ili2db_basket") +
+            " WHERE dataset = $1 ORDER BY t_id",
+        {db::DbValue{datasetSqlId}});
+    while (cursor->next()) {
+        BasketRecord record;
+        const db::DbValue idValue = cursor->value(0);
+        if (const auto* id = std::get_if<std::int64_t>(&idValue)) {
+            record.sqlId = *id;
+        } else if (const auto* id =
+                       std::get_if<std::int32_t>(&idValue)) {
+            record.sqlId = *id;
+        }
+        record.basketId = expectText(*cursor, 1);
+        record.topic = expectText(*cursor, 2);
+        record.datasetSqlId = datasetSqlId;
         records.push_back(std::move(record));
     }
     return records;

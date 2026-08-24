@@ -275,7 +275,8 @@
         "ReferencePolymorphic.Objects.Alpha.aAttr@ReferencePolymorphic.Objects.Alpha",
         "ReferencePolymorphic.Objects.Node.name@ReferencePolymorphic.Objects.Alpha"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "ReferencePolymorphic.Objects.Beta",
@@ -294,7 +295,8 @@
         "ReferencePolymorphic.Objects.Beta.bAttr@ReferencePolymorphic.Objects.Beta",
         "ReferencePolymorphic.Objects.Node.name@ReferencePolymorphic.Objects.Beta"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "ReferencePolymorphic.Objects.Holder",
@@ -313,7 +315,8 @@
         "ReferencePolymorphic.Objects.Holder.refToNode@ReferencePolymorphic.Objects.Holder+ReferencePolymorphic.Objects.Alpha",
         "ReferencePolymorphic.Objects.Holder.refToNode@ReferencePolymorphic.Objects.Holder+ReferencePolymorphic.Objects.Beta"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "ReferencePolymorphic.Objects.Node",
@@ -329,7 +332,8 @@
       "oid": null,
       "properties": [
       ],
-      "topLevelTransferable": false
+      "topLevelTransferable": false,
+      "embeddedRole": null
     }
   ],
   "properties": [

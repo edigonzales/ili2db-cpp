@@ -47,6 +47,19 @@
           "geometry": null
         },
         {
+          "id": "FlatScalars.Objects.Sample.t_ili_tid",
+          "sqlName": "t_ili_tid",
+          "logicalKind": "string",
+          "source": {
+            "system": "iliTid"
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "maxLength": null,
+          "decimal": null,
+          "geometry": null
+        },
+        {
           "id": "FlatScalars.Objects.Sample.boolattr",
           "sqlName": "boolattr",
           "logicalKind": "boolean",
@@ -201,7 +214,11 @@
         ],
         "discriminatorValue": null
       },
-      "oid": null,
+      "oid": {
+        "column": "FlatScalars.Objects.Sample.t_ili_tid",
+        "domain": "INTERLIS.STANDARDOID",
+        "uuid": false
+      },
       "properties": [
         "FlatScalars.Objects.Sample.boolAttr@FlatScalars.Objects.Sample",
         "FlatScalars.Objects.Sample.mandatoryText@FlatScalars.Objects.Sample",
@@ -213,7 +230,8 @@
         "FlatScalars.Objects.Sample.xmlAttr@FlatScalars.Objects.Sample",
         "FlatScalars.Objects.Sample.binAttr@FlatScalars.Objects.Sample"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

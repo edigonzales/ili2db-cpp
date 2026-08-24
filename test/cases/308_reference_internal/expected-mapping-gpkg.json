@@ -191,7 +191,8 @@
         "ReferenceInternal.Objects.Holder.refToTarget@ReferenceInternal.Objects.Holder",
         "ReferenceInternal.Objects.Holder.mandatoryRef@ReferenceInternal.Objects.Holder"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "ReferenceInternal.Objects.Target",
@@ -209,7 +210,8 @@
       "properties": [
         "ReferenceInternal.Objects.Target.id@ReferenceInternal.Objects.Target"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

@@ -66,19 +66,37 @@ void AssociationRowEncoder::encode(
     if (container.valueCount(attribute) == 0) {
         return;
     }
-    // The payload arrives member-flattened (pinned reader baseline): the
-    // first member object carries the reference, members carry their
-    // value in "text" or nested members. The embedded role (max 1)
-    // allows at most one payload per container.
     const auto firstMember = container.object(attribute, 0);
-    if (!firstMember.has_value() || !firstMember->isReference()) {
-        transferError("embedded association value must carry a "
-                      "REF attribute",
-                      container);
+    if (!firstMember.has_value()) {
+        return;
     }
-    const iox::ReferenceInfo payloadReference = firstMember->reference();
-    const iox::IomObject payload = rowenc::buildInstance(
-        container, attribute, association.classId.value);
+    // Two payload shapes exist (pinned reader baseline):
+    //  - instance-shaped: one object tagged with the association class,
+    //    carrying the reference and the attributes (writer shape)
+    //  - member-flattened: one object per member, the first carrying the
+    //    reference and its value in "text"
+    iox::IomObject payload;
+    iox::ReferenceInfo payloadReference;
+    const std::string firstTag = firstMember->tag().interlisName();
+    const bool instanceShaped =
+        container.valueCount(attribute) == 1 &&
+        (firstTag == association.classId.value ||
+         firstTag == propertyShortName(association.classId.value));
+    if (instanceShaped) {
+        payload = *firstMember;
+        if (firstMember->isReference()) {
+            payloadReference = firstMember->reference();
+        }
+    } else {
+        if (!firstMember->isReference()) {
+            transferError("embedded association value must carry a "
+                          "REF attribute",
+                          container);
+        }
+        payloadReference = firstMember->reference();
+        payload = rowenc::buildInstance(container, attribute,
+                                        association.classId.value);
+    }
     const std::int64_t rowId = idGenerator_.nextId();
 
     RowMutation mutation;

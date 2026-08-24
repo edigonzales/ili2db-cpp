@@ -193,7 +193,8 @@
         "GeometryInStructure.Objects.Location.name@GeometryInStructure.Objects.Location",
         "GeometryInStructure.Objects.Site.location@GeometryInStructure.Objects.Location"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

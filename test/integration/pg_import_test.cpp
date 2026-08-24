@@ -56,6 +56,8 @@ MODEL FlatImp (en)
       1045000.000 .. 1310000.000 [m];
 
   TOPIC Objects =
+    OID AS INTERLIS.STANDARDOID;
+
     CLASS Sample =
       flag : BOOLEAN;
       count : 0 .. 2147483647;

@@ -166,7 +166,8 @@
         "GeometryCoord.Objects.Geo.point@GeometryCoord.Objects.Geo",
         "GeometryCoord.Objects.Geo.point3@GeometryCoord.Objects.Geo.point3"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

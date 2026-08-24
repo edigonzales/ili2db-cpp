@@ -10,6 +10,8 @@
 
 #include "ili2db/model/Ids.h"
 
+#include "iox/Events.h"
+
 #include <chrono>
 #include <cstdint>
 #include <optional>
@@ -67,6 +69,9 @@ struct RowMutation final {
 struct TransferIdentity final {
     std::string iliTid;
     model::ClassId classId;
+    /// Basket of the target object; set when known (references across
+    /// baskets carry an explicit BID in the transfer).
+    std::optional<std::string> basketId;
 };
 
 struct ImportOptions final {
@@ -81,6 +86,17 @@ struct ImportReport final {
     std::uint64_t collectionRows = 0;
     std::uint64_t associationRows = 0;
     std::uint64_t deferredReferences = 0;
+    std::chrono::milliseconds duration{0};
+};
+
+struct ExportOptions final {
+    std::optional<std::string> datasetName;
+    iox::XtfVersion xtfVersion = iox::XtfVersion::V23;
+};
+
+struct ExportReport final {
+    std::uint64_t baskets = 0;
+    std::uint64_t objects = 0;
     std::chrono::milliseconds duration{0};
 };
 

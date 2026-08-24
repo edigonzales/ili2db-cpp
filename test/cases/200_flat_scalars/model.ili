@@ -7,6 +7,8 @@ MODEL FlatScalars (en)
     Color = (red, green, blue);
 
   TOPIC Objects =
+    OID AS INTERLIS.STANDARDOID;
+
     CLASS Sample =
       boolAttr : BOOLEAN;
       mandatoryText : MANDATORY TEXT*40;

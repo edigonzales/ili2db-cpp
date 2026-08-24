@@ -205,7 +205,8 @@
       "properties": [
         "AssociationStrongness.Objects.Group.name@AssociationStrongness.Objects.Group"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationStrongness.Objects.Member",
@@ -225,7 +226,8 @@
         "AssociationStrongness.Objects.GroupMembers.group@AssociationStrongness.Objects.Member",
         "AssociationStrongness.Objects.Ownership.owner@AssociationStrongness.Objects.Member"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

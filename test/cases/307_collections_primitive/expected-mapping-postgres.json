@@ -366,7 +366,8 @@
         "CollectionsPrimitive.Objects.Sample.values@CollectionsPrimitive.Objects.Sample.values",
         "CollectionsPrimitive.Objects.Sample.colors@CollectionsPrimitive.Objects.Sample.colors"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

@@ -185,7 +185,8 @@
       "properties": [
         "AssociationOrderedRole.Objects.A.aAttr@AssociationOrderedRole.Objects.A"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationOrderedRole.Objects.B",
@@ -204,7 +205,8 @@
         "AssociationOrderedRole.Objects.B.bAttr@AssociationOrderedRole.Objects.B",
         "AssociationOrderedRole.Objects.A_OrderedB.theA@AssociationOrderedRole.Objects.B"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

@@ -154,7 +154,8 @@
       "properties": [
         "UnsupportedInheritance.Objects.Base.baseAttr@UnsupportedInheritance.Objects.Base"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "UnsupportedInheritance.Objects.Sub",
@@ -173,7 +174,8 @@
         "UnsupportedInheritance.Objects.Sub.subAttr@UnsupportedInheritance.Objects.Sub",
         "UnsupportedInheritance.Objects.Base.baseAttr@UnsupportedInheritance.Objects.Sub"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

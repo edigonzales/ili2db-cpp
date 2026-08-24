@@ -168,7 +168,8 @@
       "properties": [
         "UnsupportedCollection.Objects.Sample.tags@UnsupportedCollection.Objects.Sample.tags"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

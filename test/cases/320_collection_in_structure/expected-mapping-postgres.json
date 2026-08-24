@@ -268,7 +268,8 @@
         "CollectionInStructure.Objects.Note.tags@CollectionInStructure.Objects.Note.tags",
         "CollectionInStructure.Objects.Item.note@CollectionInStructure.Objects.Note"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

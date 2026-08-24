@@ -157,7 +157,8 @@
       "properties": [
         "UnsupportedReference.Objects.Holder.ref@UnsupportedReference.Objects.Holder"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "UnsupportedReference.Objects.Target",
@@ -175,7 +176,8 @@
       "properties": [
         "UnsupportedReference.Objects.Target.name@UnsupportedReference.Objects.Target"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

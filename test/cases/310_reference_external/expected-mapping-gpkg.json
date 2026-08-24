@@ -139,7 +139,8 @@
       "properties": [
         "ReferenceExternal.Objects.Holder.extRef@ReferenceExternal.Objects.Holder"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "ReferenceExternal.Objects.Target",
@@ -157,7 +158,8 @@
       "properties": [
         "ReferenceExternal.Objects.Target.id@ReferenceExternal.Objects.Target"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

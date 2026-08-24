@@ -165,7 +165,8 @@
         "GeometryLines.Objects.Geo.multiStraight@GeometryLines.Objects.Geo",
         "GeometryLines.Objects.Geo.multiCurved@GeometryLines.Objects.Geo"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

@@ -244,7 +244,8 @@
       "properties": [
         "AssociationManyToMany.Objects.A.aAttr@AssociationManyToMany.Objects.A"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationManyToMany.Objects.A_Many_B_Many",
@@ -263,7 +264,8 @@
         "AssociationManyToMany.Objects.A_Many_B_Many.manyA@AssociationManyToMany.Objects.A_Many_B_Many",
         "AssociationManyToMany.Objects.A_Many_B_Many.manyB@AssociationManyToMany.Objects.A_Many_B_Many"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationManyToMany.Objects.B",
@@ -281,7 +283,8 @@
       "properties": [
         "AssociationManyToMany.Objects.B.bAttr@AssociationManyToMany.Objects.B"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

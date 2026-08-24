@@ -166,7 +166,8 @@
         "GeometryMulti.Objects.Geo.points@GeometryMulti.Objects.Geo",
         "GeometryMulti.Objects.Geo.lineSet@GeometryMulti.Objects.Geo.lineSet"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

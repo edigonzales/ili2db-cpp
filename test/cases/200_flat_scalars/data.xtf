@@ -13,7 +13,7 @@
 <textAttr>optional</textAttr>
 <mtextAttr>multi line</mtextAttr>
 <nameAttr>SampleOne</nameAttr>
-<enumAttr>FlatScalars.Color.red</enumAttr>
+<enumAttr>red</enumAttr>
 <inlineEnum>two</inlineEnum>
 <xmlAttr><SomeXml>value</SomeXml></xmlAttr>
 <binAttr>AQID</binAttr>
@@ -21,7 +21,7 @@
 <FlatScalars.Objects.Sample TID="f2">
 <boolAttr>false</boolAttr>
 <mandatoryText>second</mandatoryText>
-<enumAttr>FlatScalars.Color.green</enumAttr>
+<enumAttr>green</enumAttr>
 <inlineEnum>three</inlineEnum>
 </FlatScalars.Objects.Sample>
 </FlatScalars.Objects>

@@ -80,46 +80,46 @@ void classify(PlannerState& state, const ClassId& id) {
     plan.info = info;
 
     if (info.kind == ClassKind::Association) {
+        // Java rule (transfer-side): exactly one role is embedded — the
+        // first role (declaration order) with maximum cardinality 1 —
+        // into the class of the opposite role. Applies to lightweight
+        // associations and to associations with attributes alike.
+        for (const PropertyId& propertyId :
+             state.view.declaredProperties(id)) {
+            const PropertyInfo property =
+                state.view.propertyInfo(propertyId);
+            if (property.kind != PropertyKind::Role) {
+                continue;
+            }
+            const bool maxOne = property.multiplicity.max.has_value() &&
+                                *property.multiplicity.max <= 1;
+            if (!maxOne) {
+                continue;
+            }
+            plan.embeddedRole = property.id;
+            // Opposite role: the other role of this binary association.
+            for (const PropertyId& otherId :
+                 state.view.declaredProperties(id)) {
+                if (otherId == property.id) {
+                    continue;
+                }
+                const PropertyInfo other =
+                    state.view.propertyInfo(otherId);
+                if (other.kind != PropertyKind::Role) {
+                    continue;
+                }
+                const auto* otherType = std::get_if<model::ReferenceInfo>(
+                    &other.type.value);
+                if (otherType != nullptr &&
+                    !otherType->targetClasses.empty()) {
+                    plan.embeddedRoleContainer =
+                        otherType->targetClasses.front();
+                }
+            }
+            break;
+        }
         if (isLightweightAssociation(state, id)) {
             plan.lightweightAssociation = true;
-            // Java rule: exactly one role is embedded — the first role
-            // (declaration order) with maximum cardinality 1 — into the
-            // class of the opposite role.
-            for (const PropertyId& propertyId :
-                 state.view.declaredProperties(id)) {
-                const PropertyInfo property =
-                    state.view.propertyInfo(propertyId);
-                if (property.kind != PropertyKind::Role) {
-                    continue;
-                }
-                const bool maxOne =
-                    property.multiplicity.max.has_value() &&
-                    *property.multiplicity.max <= 1;
-                if (!maxOne) {
-                    continue;
-                }
-                plan.embeddedRole = property.id;
-                // Opposite role: the other role of this binary association.
-                for (const PropertyId& otherId :
-                     state.view.declaredProperties(id)) {
-                    if (otherId == property.id) {
-                        continue;
-                    }
-                    const PropertyInfo other =
-                        state.view.propertyInfo(otherId);
-                    if (other.kind != PropertyKind::Role) {
-                        continue;
-                    }
-                    const auto* otherType = std::get_if<model::ReferenceInfo>(
-                        &other.type.value);
-                    if (otherType != nullptr &&
-                        !otherType->targetClasses.empty()) {
-                        plan.embeddedRoleContainer =
-                            otherType->targetClasses.front();
-                    }
-                }
-                break;
-            }
         } else if (info.abstract) {
             plan.strategy = ClassStorageStrategy::Subclass;
         } else {

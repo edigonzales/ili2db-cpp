@@ -259,7 +259,8 @@
       "properties": [
         "AssociationWithAttr.Objects.A.aAttr@AssociationWithAttr.Objects.A"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationWithAttr.Objects.A_B_Attr",
@@ -279,7 +280,8 @@
         "AssociationWithAttr.Objects.A_B_Attr.left@AssociationWithAttr.Objects.A_B_Attr",
         "AssociationWithAttr.Objects.A_B_Attr.right@AssociationWithAttr.Objects.A_B_Attr"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": "AssociationWithAttr.Objects.A_B_Attr.left"
     },
     {
       "classId": "AssociationWithAttr.Objects.B",
@@ -297,7 +299,8 @@
       "properties": [
         "AssociationWithAttr.Objects.B.bAttr@AssociationWithAttr.Objects.B"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

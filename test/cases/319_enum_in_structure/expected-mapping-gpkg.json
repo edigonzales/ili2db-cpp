@@ -185,7 +185,8 @@
         "EnumInStructure.Objects.Painting.year@EnumInStructure.Objects.Painting",
         "EnumInStructure.Objects.Gallery.painting@EnumInStructure.Objects.Painting"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

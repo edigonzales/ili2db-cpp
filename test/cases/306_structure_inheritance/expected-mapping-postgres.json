@@ -188,7 +188,8 @@
         "StructureInheritance.Objects.Named.name@StructureInheritance.Objects.Building",
         "StructureInheritance.Objects.Site.building@StructureInheritance.Objects.Building"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

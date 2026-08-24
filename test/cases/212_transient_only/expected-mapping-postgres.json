@@ -85,7 +85,8 @@
       "properties": [
         "TransientOnly.Objects.Sample.name@TransientOnly.Objects.Sample"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

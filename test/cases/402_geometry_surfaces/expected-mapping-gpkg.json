@@ -385,7 +385,8 @@
         "GeometrySurfaces.Objects.Geo.multiSurface@GeometrySurfaces.Objects.Geo.multiSurface",
         "GeometrySurfaces.Objects.Geo.multiArea@GeometrySurfaces.Objects.Geo.multiArea"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

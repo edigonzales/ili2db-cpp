@@ -310,12 +310,16 @@ ili2db_set_warnings(ili2db-metadata)
 # ---------------------------------------------------------------------------
 add_library(ili2db-transfer STATIC
     src/transfer/AssociationRowEncoder.cpp
+    src/transfer/ClassReadPlanBuilder.cpp
     src/transfer/CollectionRowEncoder.cpp
     src/transfer/DeferredReferenceQueue.cpp
     src/transfer/EventImporter.cpp
+    src/transfer/ExportLookup.cpp
+    src/transfer/ExportSession.cpp
     src/transfer/GeometryBridge.cpp
     src/transfer/IdentityMap.cpp
     src/transfer/ImportSession.cpp
+    src/transfer/ObjectAssembler.cpp
     src/transfer/ObjectRowEncoder.cpp
     src/transfer/StatementCache.cpp
     src/transfer/StructureRowEncoder.cpp

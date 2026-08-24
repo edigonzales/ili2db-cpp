@@ -474,6 +474,13 @@ void writeClass(JsonWriter& writer, const ClassMapping& klass) {
     object.next();
     writer.raw("\"topLevelTransferable\": ");
     writer.boolean(klass.topLevelTransferable);
+    object.next();
+    writer.raw("\"embeddedRole\": ");
+    if (klass.embeddedRole.has_value()) {
+        writer.string(klass.embeddedRole->value);
+    } else {
+        writer.null();
+    }
 }
 
 void writeProperty(JsonWriter& writer, const PropertyMapping& property) {

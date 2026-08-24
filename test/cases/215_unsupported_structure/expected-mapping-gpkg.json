@@ -169,7 +169,8 @@
         "UnsupportedStructure.Objects.Address.street@UnsupportedStructure.Objects.Address",
         "UnsupportedStructure.Objects.Person.address@UnsupportedStructure.Objects.Address"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

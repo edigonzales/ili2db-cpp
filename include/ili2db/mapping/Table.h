@@ -121,6 +121,10 @@ struct ClassMapping final {
     std::optional<OidMapping> oid;
     std::vector<PropertyMappingId> properties;
     bool topLevelTransferable = true;
+    /// Associations only: the transfer-side embedded role (first role in
+    /// declaration order with maximum cardinality 1, Java rule). The
+    /// association payload is embedded in the opposite role's class.
+    std::optional<model::PropertyId> embeddedRole;
 };
 
 } // namespace mapping

@@ -312,7 +312,8 @@
         "GeometryLines.Objects.Geo.multiStraight@GeometryLines.Objects.Geo.multiStraight",
         "GeometryLines.Objects.Geo.multiCurved@GeometryLines.Objects.Geo.multiCurved"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

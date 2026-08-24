@@ -17,8 +17,10 @@
 #include "ili2db/postgres/PostgisSupport.h"
 #include "ili2db/schema/SchemaLowerer.h"
 #include "ili2db/transfer/EventImporter.h"
+#include "ili2db/transfer/ExportSession.h"
 #include "ili2db/transfer/ImportSession.h"
 #include "iox/ilic/IlicModelIndex.h"
+#include "iox/Writer.h"
 #endif
 
 #include "ilic/Compiler.h"
@@ -152,6 +154,8 @@ void printUsage(std::FILE* out, const std::string& program,
                  "                  (alias: --schemaimport)\n"
                  "  import          Import an XTF file into an existing "
                  "schema\n"
+                 "  export          Export a dataset from an existing "
+                 "schema to XTF\n"
                  "  help            Show this help\n"
                  "\n"
                  "inspect-model options:\n"
@@ -202,7 +206,24 @@ void printUsage(std::FILE* out, const std::string& program,
                  "  --default-crs AUTHORITY:code\n"
                  "                  Default CRS for geometries without model "
                  "CRS (e.g. EPSG:21781)\n"
-                 "  <file.xtf>      XTF transfer file to import\n",
+                 "  <file.xtf>      XTF transfer file to import\n"
+                 "\n"
+                 "export options:\n"
+                 "  --model <file>  INTERLIS model file (.ili), optional "
+                 "when the schema stores the model content\n"
+                 "  --dbhost <host> Database host (default: localhost)\n"
+                 "  --dbport <port> Database port (default: 5432)\n"
+                 "  --dbdatabase <name>\n"
+                 "                  Database name\n"
+                 "  --dbusr <user>  Database user\n"
+                 "  --dbpwd <pwd>   Database password (prefer the PGPASSWORD "
+                 "environment variable)\n"
+                 "  --dbschema <name>\n"
+                 "                  Source schema\n"
+                 "  --dataset <name>\n"
+                 "                  Dataset to export (required when the "
+                 "schema holds several)\n"
+                 "  <out.xtf>       Output XTF file\n",
                  program.c_str(), program.c_str(), ili2db::version());
 
     const char* backendNote = "";
@@ -698,6 +719,223 @@ int runImport(const std::vector<std::string>& modelFiles,
     return 0;
 }
 
+/// OStreamSink: adapts iox::OutputSink to an ostream (CLI file output).
+class OStreamSink final : public iox::OutputSink {
+public:
+    explicit OStreamSink(std::ostream& stream) : stream_(stream) {}
+
+    std::size_t write(const void* data, std::size_t size) override {
+        stream_.write(static_cast<const char*>(data),
+                      static_cast<std::streamsize>(size));
+        return size;
+    }
+
+    void flush() override { stream_.flush(); }
+
+private:
+    std::ostream& stream_;
+};
+
+int runExport(const std::vector<std::string>& modelFiles,
+              const CreateSchemaCliOptions& options,
+              const std::string& xtfPath,
+              const std::optional<std::string>& datasetName) {
+    if (options.dbDatabase.empty() || options.dbUser.empty() ||
+        options.dbSchema.empty()) {
+        std::fprintf(stderr,
+                     "error: export requires --dbdatabase, --dbusr and "
+                     "--dbschema\n");
+        return 2;
+    }
+    if (xtfPath.empty()) {
+        std::fprintf(stderr, "error: export requires an output XTF file\n");
+        return 2;
+    }
+
+    ili2db::postgres::PgConnectionOptions connectionOptions;
+    connectionOptions.host = options.dbHost;
+    connectionOptions.port = static_cast<std::uint16_t>(options.dbPort);
+    connectionOptions.database = options.dbDatabase;
+    connectionOptions.user = options.dbUser;
+    connectionOptions.password = options.dbPassword;
+    ili2db::postgres::PgConnection connection =
+        ili2db::postgres::PgConnection::connect(connectionOptions);
+
+    const ili2db::postgres::PostgresDialect dialect;
+    connection.execute("SET search_path TO " +
+                       dialect.quoteIdentifier(options.dbSchema) +
+                       ", public");
+    const ili2db::metadata::MetadataRepository repository(
+        ili2db::metadata::MetadataDialect::PostgreSql, options.dbSchema);
+
+    // 1. Model sources: prefer the content stored in T_ILI2DB_MODEL
+    //    (05 §8: export must not depend on external model paths); fall
+    //    back to --model files.
+    ilic::ModelCompilationInput input;
+    const std::vector<ili2db::metadata::StoredModelSource> stored =
+        repository.readModels(connection);
+    if (!stored.empty()) {
+        for (const ili2db::metadata::StoredModelSource& source : stored) {
+            if (source.content.empty()) {
+                std::fprintf(stderr,
+                             "error: model '%s' is stored without content; "
+                             "pass --model files explicitly\n",
+                             source.modelName.c_str());
+                return 1;
+            }
+            input.sources.push_back(
+                {source.uri, source.content, 0});
+            input.request.roots.push_back(source.uri);
+        }
+    } else {
+        if (modelFiles.empty()) {
+            std::fprintf(stderr,
+                         "error: no stored model sources in the schema; "
+                         "pass at least one --model <file>\n");
+            return 2;
+        }
+        for (const std::string& path : modelFiles) {
+            std::string content;
+            if (!readModelFile(path, content)) {
+                return 1;
+            }
+            input.sources.push_back({path, std::move(content), 0});
+            input.request.roots.push_back(path);
+        }
+    }
+    ilic::ModelCompilation compilation(std::move(input));
+    if (!compilation.success()) {
+        printCompilationDiagnostics(compilation);
+        return 1;
+    }
+
+    // 2. Rebuild the mapping options from the stored settings (the exit
+    //    criterion: no mapping flags required on export).
+    ili2db::mapping::MappingOptions mappingOptions;
+    for (const ili2db::metadata::SettingRecord& record :
+         repository.readSettings(connection)) {
+        if (record.key == "ch.interlis.ili2db.cpp.defaultCrs") {
+            ili2db::mapping::CrsBinding binding;
+            if (!parseCrsOption(record.value, binding)) {
+                std::fprintf(stderr,
+                             "error: invalid stored default CRS '%s'\n",
+                             record.value.c_str());
+                return 1;
+            }
+            mappingOptions.defaultCrs = binding;
+        }
+    }
+
+    const ili2db::model::ModelView view(compilation.models());
+    ili2db::mapping::MappingPlanner planner(
+        view, mappingOptions,
+        ili2db::mapping::postgresCapabilities());
+    const ili2db::mapping::MappingCatalog catalog =
+        ili2db::mapping::MappingCatalog::fromRelationalModel(planner.plan());
+
+    // 3. The stored metadata must match the planned mapping (02 §4.3).
+    repository.verifyMapping(connection, catalog);
+
+    // 4. Dataset and baskets in deterministic order (04 §20).
+    const std::vector<ili2db::metadata::DatasetRecord> datasets =
+        repository.readDatasets(connection);
+    const ili2db::metadata::DatasetRecord* selected = nullptr;
+    if (datasetName.has_value()) {
+        for (const auto& dataset : datasets) {
+            if (dataset.name == *datasetName) {
+                selected = &dataset;
+                break;
+            }
+        }
+        if (selected == nullptr) {
+            std::fprintf(stderr, "error: dataset '%s' not found\n",
+                         datasetName->c_str());
+            return 1;
+        }
+    } else {
+        if (datasets.empty()) {
+            std::fprintf(stderr, "error: the schema contains no datasets\n");
+            return 1;
+        }
+        if (datasets.size() > 1) {
+            std::fprintf(stderr,
+                         "error: the schema contains %zu datasets; select "
+                         "one with --dataset\n",
+                         datasets.size());
+            return 1;
+        }
+        selected = &datasets.front();
+    }
+    const std::vector<ili2db::metadata::BasketRecord> baskets =
+        repository.readBaskets(connection, selected->sqlId);
+
+    // 5. Stream to the writer.
+    std::ofstream output(xtfPath, std::ios::binary);
+    if (!output) {
+        std::fprintf(stderr, "error: cannot write XTF file '%s'\n",
+                     xtfPath.c_str());
+        return 1;
+    }
+    iox::ilic::IlicXtfWriterOptions writerOptions;
+    writerOptions.xtf.version = iox::XtfVersion::V23;
+    for (const ilic::CompiledModel& model : compilation.result().models) {
+        if (model.iliVersion == "2.4") {
+            writerOptions.xtf.version = iox::XtfVersion::V24;
+        }
+    }
+    writerOptions.xtf.pretty = false;
+    // Embedded association attributes are not model properties for the
+    // pinned writer baseline; they pass through with a warning (the
+    // encoders/assemblers are the correctness layer).
+    writerOptions.rejectUnknownProperties = false;
+    std::shared_ptr<OStreamSink> sink =
+        std::make_shared<OStreamSink>(output);
+    iox::ilic::IlicXtfWriter writer(compilation.models(), sink,
+                                    writerOptions);
+
+    ili2db::transfer::ExportOptions exportOptions;
+    exportOptions.datasetName = selected->name;
+    exportOptions.xtfVersion = writerOptions.xtf.version;
+    ili2db::transfer::ExportSession session(
+        connection, dialect, catalog, exportOptions,
+        ili2db::transfer::DatasetRow{selected->sqlId, selected->name},
+        [&] {
+            std::vector<ili2db::transfer::BasketRow> rows;
+            for (const auto& basket : baskets) {
+                rows.push_back(ili2db::transfer::BasketRow{
+                    basket.sqlId, basket.basketId, basket.topic,
+                    basket.datasetSqlId});
+            }
+            return rows;
+        }());
+
+    std::vector<iox::ModelEntry> modelEntries;
+    for (const ilic::CompiledModel& model : compilation.result().models) {
+        if (model.name == "INTERLIS" || model.uri.empty()) {
+            continue;
+        }
+        iox::ModelEntry entry{model.name, model.iliVersion, model.uri, {}};
+        if (writerOptions.xtf.version == iox::XtfVersion::V24) {
+            // Model namespace per the XTF 2.4 convention
+            // (matches the pinned reader's namespace handling).
+            entry.xmlNamespace = iox::XmlQualifiedName(
+                "http://www.interlis.ch/xtf/2.4/" + model.name,
+                model.name);
+        }
+        modelEntries.push_back(std::move(entry));
+    }
+    const ili2db::transfer::ExportReport report =
+        session.run(writer, modelEntries);
+
+    std::printf("exported %llu objects in %llu baskets to '%s' "
+                "(%llu ms)\n",
+                static_cast<unsigned long long>(report.objects),
+                static_cast<unsigned long long>(report.baskets),
+                xtfPath.c_str(),
+                static_cast<unsigned long long>(report.duration.count()));
+    return 0;
+}
+
 } // namespace
 #endif
 
@@ -1004,6 +1242,101 @@ int CliApplication::run(int argc, char** argv) {
                 std::fprintf(stderr, "  basket: %s\n",
                              error.context().basketId->c_str());
             }
+            if (error.context().table) {
+                std::fprintf(stderr, "  table: %s\n",
+                             error.context().table->c_str());
+            }
+            return 1;
+        }
+#endif
+    }
+
+    if (command == "export" || command == "--export") {
+        if (backend_ == BackendKind::GeoPackage) {
+            std::fprintf(stderr,
+                         "error: the GeoPackage backend is implemented in "
+                         "phase 8; export currently requires "
+                         "PostgreSQL/PostGIS\n");
+            return 2;
+        }
+#if !ILI2DB_ENABLE_POSTGRES
+        std::fprintf(stderr,
+                     "error: this build has no PostgreSQL support compiled "
+                     "in (build with -DILI2DB_ENABLE_POSTGRES=ON)\n");
+        return 2;
+#else
+        std::vector<std::string> models;
+        CreateSchemaCliOptions options;
+        std::optional<std::string> datasetName;
+        std::string backend;
+        std::string xtfPath;
+        for (int i = 2; i < argc; ++i) {
+            const std::string_view option = argv[i];
+            if (option == "--model" && i + 1 < argc) {
+                models.emplace_back(argv[++i]);
+            } else if (option.rfind("--model=", 0) == 0) {
+                models.emplace_back(option.substr(8));
+            } else if (option == "--dbhost" && i + 1 < argc) {
+                options.dbHost = argv[++i];
+            } else if (option.rfind("--dbhost=", 0) == 0) {
+                options.dbHost = std::string(option.substr(9));
+            } else if (option == "--dbport" && i + 1 < argc) {
+                options.dbPort = std::atoi(argv[++i]);
+            } else if (option.rfind("--dbport=", 0) == 0) {
+                options.dbPort =
+                    std::atoi(std::string(option.substr(9)).c_str());
+            } else if (option == "--dbdatabase" && i + 1 < argc) {
+                options.dbDatabase = argv[++i];
+            } else if (option.rfind("--dbdatabase=", 0) == 0) {
+                options.dbDatabase = std::string(option.substr(13));
+            } else if (option == "--dbusr" && i + 1 < argc) {
+                options.dbUser = argv[++i];
+            } else if (option.rfind("--dbusr=", 0) == 0) {
+                options.dbUser = std::string(option.substr(8));
+            } else if (option == "--dbpwd" && i + 1 < argc) {
+                options.dbPassword = argv[++i];
+            } else if (option.rfind("--dbpwd=", 0) == 0) {
+                options.dbPassword = std::string(option.substr(8));
+            } else if (option == "--dbschema" && i + 1 < argc) {
+                options.dbSchema = argv[++i];
+            } else if (option.rfind("--dbschema=", 0) == 0) {
+                options.dbSchema = std::string(option.substr(11));
+            } else if (option == "--dataset" && i + 1 < argc) {
+                datasetName = std::string(argv[++i]);
+            } else if (option.rfind("--dataset=", 0) == 0) {
+                datasetName = std::string(option.substr(10));
+            } else if (option == "--backend" && i + 1 < argc) {
+                backend = argv[++i];
+            } else if (option.rfind("--backend=", 0) == 0) {
+                backend = std::string(option.substr(10));
+            } else if (!option.empty() && option[0] == '-') {
+                std::fprintf(stderr, "%s: unknown option '%s'\n",
+                             program.c_str(), argv[i]);
+                std::fprintf(stderr, "Run '%s help' for usage.\n",
+                             program.c_str());
+                return kExitUnknownCommand;
+            } else {
+                if (!xtfPath.empty()) {
+                    std::fprintf(stderr,
+                                 "error: exactly one output file is "
+                                 "allowed, got '%s' and '%s'\n",
+                                 xtfPath.c_str(), argv[i]);
+                    return 2;
+                }
+                xtfPath = argv[i];
+            }
+        }
+        if (backend_ == BackendKind::None && backend != "postgres") {
+            std::fprintf(stderr,
+                         "error: this frontend requires --backend postgres "
+                         "for export\n");
+            return 2;
+        }
+        try {
+            return runExport(models, options, xtfPath, datasetName);
+        } catch (const ili2db::Ili2dbError& error) {
+            std::fprintf(stderr, "error: %s (%s)\n", error.what(),
+                         ili2db::errorCodeName(error.code()));
             if (error.context().table) {
                 std::fprintf(stderr, "  table: %s\n",
                              error.context().table->c_str());

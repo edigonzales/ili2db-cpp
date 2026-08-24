@@ -281,7 +281,8 @@
         "StructureFlat.Objects.Person.pastAddresses@StructureFlat.Objects.Address",
         "StructureFlat.Objects.Person.addressBag@StructureFlat.Objects.Address"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

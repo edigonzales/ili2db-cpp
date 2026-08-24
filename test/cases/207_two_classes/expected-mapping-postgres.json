@@ -139,7 +139,8 @@
       "properties": [
         "TwoClasses.Objects.First.alpha@TwoClasses.Objects.First"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "TwoClasses.Objects.Second",
@@ -157,7 +158,8 @@
       "properties": [
         "TwoClasses.Objects.Second.beta@TwoClasses.Objects.Second"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

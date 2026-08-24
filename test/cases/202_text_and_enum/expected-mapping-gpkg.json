@@ -149,7 +149,8 @@
         "TextAndEnum.Objects.Sample.hugeText@TextAndEnum.Objects.Sample",
         "TextAndEnum.Objects.Sample.weekday@TextAndEnum.Objects.Sample"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

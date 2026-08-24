@@ -232,7 +232,8 @@
       "properties": [
         "ReferenceCollection.Objects.RefHolder.refs@ReferenceCollection.Objects.RefHolder.refs"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "ReferenceCollection.Objects.Target",
@@ -250,7 +251,8 @@
       "properties": [
         "ReferenceCollection.Objects.Target.name@ReferenceCollection.Objects.Target"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

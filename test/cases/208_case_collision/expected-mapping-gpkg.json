@@ -139,7 +139,8 @@
       "properties": [
         "CaseCollision.Objects.FOO.other@CaseCollision.Objects.FOO"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "CaseCollision.Objects.Foo",
@@ -157,7 +158,8 @@
       "properties": [
         "CaseCollision.Objects.Foo.value@CaseCollision.Objects.Foo"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

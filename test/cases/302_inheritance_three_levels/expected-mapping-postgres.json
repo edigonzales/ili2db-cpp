@@ -113,7 +113,8 @@
       "oid": null,
       "properties": [
       ],
-      "topLevelTransferable": false
+      "topLevelTransferable": false,
+      "embeddedRole": null
     },
     {
       "classId": "InheritanceThreeLevels.Objects.Level2",
@@ -129,7 +130,8 @@
       "oid": null,
       "properties": [
       ],
-      "topLevelTransferable": false
+      "topLevelTransferable": false,
+      "embeddedRole": null
     },
     {
       "classId": "InheritanceThreeLevels.Objects.Level3",
@@ -149,7 +151,8 @@
         "InheritanceThreeLevels.Objects.Level2.l2@InheritanceThreeLevels.Objects.Level3",
         "InheritanceThreeLevels.Objects.Level1.l1@InheritanceThreeLevels.Objects.Level3"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

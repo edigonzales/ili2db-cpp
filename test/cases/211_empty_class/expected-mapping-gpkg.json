@@ -69,7 +69,8 @@
       "oid": null,
       "properties": [
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

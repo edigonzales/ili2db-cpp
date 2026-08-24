@@ -331,7 +331,8 @@
       "properties": [
         "AssociationTernary.Objects.A.aAttr@AssociationTernary.Objects.A"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationTernary.Objects.A_B_C",
@@ -351,7 +352,8 @@
         "AssociationTernary.Objects.A_B_C.roleB@AssociationTernary.Objects.A_B_C",
         "AssociationTernary.Objects.A_B_C.roleC@AssociationTernary.Objects.A_B_C"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationTernary.Objects.B",
@@ -369,7 +371,8 @@
       "properties": [
         "AssociationTernary.Objects.B.bAttr@AssociationTernary.Objects.B"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     },
     {
       "classId": "AssociationTernary.Objects.C",
@@ -387,7 +390,8 @@
       "properties": [
         "AssociationTernary.Objects.C.cAttr@AssociationTernary.Objects.C"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

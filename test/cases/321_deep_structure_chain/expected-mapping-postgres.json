@@ -369,7 +369,8 @@
         "DeepStructureChain.Objects.LevelA.levelB@DeepStructureChain.Objects.LevelB",
         "DeepStructureChain.Objects.Root.levelA@DeepStructureChain.Objects.LevelA"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

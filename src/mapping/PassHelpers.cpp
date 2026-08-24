@@ -93,6 +93,7 @@ void appendClassMapping(PlannerState& state, const ClassPlan& plan,
     classMapping.properties = std::move(properties);
     classMapping.topLevelTransferable =
         plan.strategy == ClassStorageStrategy::NewAndSubclass;
+    classMapping.embeddedRole = plan.embeddedRole;
     state.classMappings.push_back(std::move(classMapping));
 }
 

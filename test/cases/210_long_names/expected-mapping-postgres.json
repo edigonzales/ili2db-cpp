@@ -85,7 +85,8 @@
       "properties": [
         "LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend.anAttributeWithAnExtremelyLongNameThatAlsoExceedsTheIdentifierLimit@LongNames.Objects.AClassWithAnExtremelyLongNameThatExceedsTheIdentifierLimitOfTheBackend"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [

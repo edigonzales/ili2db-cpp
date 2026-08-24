@@ -117,7 +117,8 @@
         "GeometryCoord.Objects.Geo.point@GeometryCoord.Objects.Geo",
         "GeometryCoord.Objects.Geo.point3@GeometryCoord.Objects.Geo"
       ],
-      "topLevelTransferable": true
+      "topLevelTransferable": true,
+      "embeddedRole": null
     }
   ],
   "properties": [
