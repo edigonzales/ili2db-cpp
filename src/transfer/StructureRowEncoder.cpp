@@ -6,7 +6,6 @@
 
 #include "ili2db/mapping/Column.h"
 
-#include "iox/IomName.h"
 
 #include <optional>
 #include <string>
@@ -30,65 +29,6 @@ using rowenc::propertyIomName;
 using rowenc::propertyShortName;
 using rowenc::transferError;
 using rowenc::unsupported;
-
-/// The pinned iox-cpp reader represents structure attributes in two IOM
-/// shapes (observed baseline contract):
-///  - ordered (LIST/BAG of structure): one object per instance, tagged
-///    with the structure class; members are its attributes.
-///  - single (0..1): one object per MEMBER, tagged with the member name;
-///    simple members carry a primitive "text" attribute, nested members
-///    their own flattened member attributes.
-/// This helper normalizes the 0..1 member list into an instance-shaped
-/// object so the row encoder reads members uniformly.
-iox::IomObject buildInstance(const iox::IomObject& owner,
-                             std::string_view attribute,
-                             std::string_view structureClassFqn) {
-    const iox::IomName instanceTag{std::string(structureClassFqn)};
-    iox::IomObject instance(instanceTag);
-    instance.setSourceLocation(owner.sourceLocation());
-    const std::size_t count = owner.valueCount(attribute);
-    for (std::size_t index = 0; index < count; ++index) {
-        const auto member = owner.object(attribute, index);
-        if (!member.has_value()) {
-            transferError("structure member is not an object", owner);
-        }
-        const std::string memberName = member->tag().interlisName();
-        if (member->isReference()) {
-            instance.appendObject(iox::IomName(memberName), *member);
-            continue;
-        }
-        const auto text = member->primitive("text");
-        if (text.has_value()) {
-            instance.setPrimitive(iox::IomName(memberName),
-                                  std::string(*text));
-            continue;
-        }
-        // Nested structure member: its attributes are the flattened
-        // sub-members; re-wrap them as objects under the member name.
-        for (std::size_t attributeIndex = 0;
-             attributeIndex < member->attributeCount(); ++attributeIndex) {
-            const iox::IomName& subName =
-                member->attributeName(attributeIndex);
-            for (std::size_t valueIndex = 0;
-                 valueIndex < member->valueCount(subName.interlisName());
-                 ++valueIndex) {
-                const iox::IomValue& value =
-                    member->value(subName.interlisName(), valueIndex);
-                if (value.isObject()) {
-                    instance.appendObject(iox::IomName(memberName),
-                                          value.object());
-                } else {
-                    iox::IomObject leaf(subName);
-                    leaf.appendPrimitive(iox::IomName("text"),
-                                         value.primitive());
-                    instance.appendObject(iox::IomName(memberName),
-                                          std::move(leaf));
-                }
-            }
-        }
-    }
-    return instance;
-}
 
 } // namespace
 
@@ -125,8 +65,8 @@ void StructureRowEncoder::encode(
         return;
     }
     // Single structure: reassemble the one instance from the member list.
-    const iox::IomObject instance =
-        buildInstance(owner, name, mapping.structureClass.value);
+    const iox::IomObject instance = rowenc::buildInstance(
+        owner, name, mapping.structureClass.value);
     encodeRow(instance, mapping, parentSqlId, std::nullopt, context, out);
 }
 
@@ -219,8 +159,9 @@ void StructureRowEncoder::encodeRow(
                                   structure);
                 }
                 value = rowenc::bindReference(
-                    *referenceObject, *reference, mapping.table, column.id,
-                    rowId, context, identities_, deferred_, structure);
+                    referenceObject->reference(), *reference, mapping.table,
+                    column.id, rowId, context, identities_, deferred_,
+                    structure);
             }
         } else if (std::holds_alternative<mapping::GeometryColumnSource>(
                        source)) {

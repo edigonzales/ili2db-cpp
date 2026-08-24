@@ -3,12 +3,14 @@
 #include "RowEncoderSupport.h"
 #include "ili2db/mapping/Column.h"
 #include "ili2db/mapping/PropertyPath.h"
+#include "ili2db/transfer/AssociationRowEncoder.h"
 #include "ili2db/transfer/CollectionRowEncoder.h"
 #include "ili2db/transfer/IdGenerator.h"
 #include "ili2db/transfer/StructureRowEncoder.h"
 
 #include <set>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -167,8 +169,30 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                                   "mapping",
                                   object);
                 }
-                const std::string name =
-                    rowenc::propertyShortName(reference->property.value);
+                // Attribute name candidates: the role name (standalone
+                // references/associations), the owning association FQN
+                // (embedded, XTF 2.3) or its local name (embedded, XTF
+                // 2.4 namespaces).
+                const std::string& fqn = reference->property.value;
+                const std::string role = propertyShortName(fqn);
+                const std::size_t dot = fqn.find_last_of('.');
+                const std::string owner =
+                    dot == std::string::npos ? std::string()
+                                             : fqn.substr(0, dot);
+                const std::string ownerLocal =
+                    owner.substr(owner.find_last_of('.') + 1);
+                std::string name;
+                if (object.valueCount(role) > 0) {
+                    name = role;
+                } else if (!owner.empty() &&
+                           object.valueCount(owner) > 0) {
+                    name = owner;
+                } else if (!ownerLocal.empty() &&
+                           object.valueCount(ownerLocal) > 0) {
+                    name = ownerLocal;
+                } else {
+                    name = role;
+                }
                 if (object.valueCount(name) > 1) {
                     transferError("multi-valued value on reference "
                                   "property '" + name + "'",
@@ -183,9 +207,9 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                                       object);
                     }
                     value = rowenc::bindReference(
-                        *referenceObject, *reference, tableId, column.id,
-                        identity.sqlId, context, identities_, deferred_,
-                        object);
+                        referenceObject->reference(), *reference, tableId,
+                        column.id, identity.sqlId, context, identities_,
+                        deferred_, object);
                 }
             } else if (std::holds_alternative<
                            mapping::GeometryColumnSource>(source)) {
@@ -242,6 +266,115 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
             }
         }
     }
+
+    // Embedded associations: the container object carries association
+    // payloads of association classes with their own tables (04 §14.2).
+    const AssociationRowEncoder associations(catalog_, codec_,
+                                             idGenerator_, identities_,
+                                             deferred_);
+    for (const mapping::ClassMapping& candidate :
+         catalog_.relationalModel().classes()) {
+        if (candidate.mainTable.value.empty()) {
+            continue;  // embedded lightweight association, no table
+        }
+        const TableMapping& candidateTable =
+            catalog_.table(candidate.mainTable);
+        if (candidateTable.kind != mapping::TableKind::Association) {
+            continue;
+        }
+        associations.encode(object, candidate, identity, context,
+                            mutations);
+    }
+
+    // Fail closed on attributes the mapping does not cover: the model-
+    // aware reader runs with lenient property handling (embedded
+    // association attributes are not model properties for the pinned
+    // baseline), so the encoder is the safety net against silently
+    // dropped values.
+    std::set<std::string> knownAttributes;
+    const auto addKnown = [&](const model::PropertyId& property) {
+        knownAttributes.insert(
+            rowenc::propertyShortName(property.value));
+    };
+    for (const mapping::PropertyMapping& property :
+         catalog_.relationalModel().properties()) {
+        std::visit(
+            [&](const auto& alternative) {
+                using T = std::decay_t<decltype(alternative)>;
+                if constexpr (std::is_same_v<T, mapping::ScalarMapping>) {
+                    if (chainTables.count(alternative.table.value) != 0) {
+                        addKnown(alternative.property);
+                    }
+                } else if constexpr (std::is_same_v<
+                                         T,
+                                         mapping::StructureMapping>) {
+                    if (chainTables.count(
+                            alternative.parent.parentTable.value) != 0) {
+                        addKnown(alternative.property);
+                    }
+                } else if constexpr (std::is_same_v<
+                                         T,
+                                         mapping::CollectionMapping>) {
+                    const std::string owner =
+                        alternative.property.value.substr(
+                            0, alternative.property.value.find_last_of('.'));
+                    if (chainClasses.count(owner) != 0) {
+                        addKnown(alternative.property);
+                    }
+                } else if constexpr (std::is_same_v<
+                                         T,
+                                         mapping::ReferenceMapping>) {
+                    if (chainTables.count(alternative.sourceTable.value) !=
+                        0) {
+                        // Role name plus the embedded association names.
+                        const std::string& fqn =
+                            alternative.property.value;
+                        const std::size_t dot = fqn.find_last_of('.');
+                        if (dot != std::string::npos) {
+                            const std::string owner = fqn.substr(0, dot);
+                            if (chainClasses.count(owner) == 0) {
+                                knownAttributes.insert(owner);
+                                knownAttributes.insert(owner.substr(
+                                    owner.find_last_of('.') + 1));
+                            }
+                        }
+                        addKnown(alternative.property);
+                    }
+                } else if constexpr (std::is_same_v<
+                                         T, mapping::GeometryMapping>) {
+                    if (chainTables.count(alternative.table.value) != 0) {
+                        addKnown(alternative.property);
+                    }
+                }
+            },
+            property);
+    }
+    for (const mapping::ClassMapping& candidate :
+         catalog_.relationalModel().classes()) {
+        if (candidate.mainTable.value.empty()) {
+            continue;
+        }
+        const TableMapping& candidateTable =
+            catalog_.table(candidate.mainTable);
+        if (candidateTable.kind != mapping::TableKind::Association) {
+            continue;
+        }
+        const std::string& fqn = candidate.classId.value;
+        knownAttributes.insert(fqn);
+        knownAttributes.insert(
+            fqn.substr(fqn.find_last_of('.') + 1));
+    }
+    for (std::size_t attributeIndex = 0;
+         attributeIndex < object.attributeCount(); ++attributeIndex) {
+        const std::string& name =
+            object.attributeName(attributeIndex).interlisName();
+        if (knownAttributes.count(name) == 0) {
+            transferError("unknown property '" + name + "' on class " +
+                              classMapping.classId.value,
+                          object);
+        }
+    }
+
     return mutations;
 }
 

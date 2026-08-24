@@ -41,11 +41,17 @@ bool isLightweightAssociation(const PlannerState& state, const ClassId& id) {
             hasAttributes = true;
         }
     }
+    // Associations with own attributes always get their own table
+    // (04 §14.2, Java oracle verified): embedding would silently drop
+    // the attributes.
+    if (hasAttributes) {
+        return false;
+    }
     if (roles.size() > 2U) {
         return false;
     }
     if (roles.size() < 2U) {
-        return !hasAttributes;
+        return true;
     }
     const auto maximum = [](const PropertyInfo& role) {
         return role.multiplicity.max;
@@ -58,9 +64,6 @@ bool isLightweightAssociation(const PlannerState& state, const ClassId& id) {
         maximum(*roles[1]).has_value() && *maximum(*roles[1]) == 1;
     if (firstExactlyOne || secondExactlyOne) {
         return true;
-    }
-    if (hasAttributes) {
-        return false;
     }
     const auto multi = [&maximum](const PropertyInfo* role) {
         return !maximum(*role).has_value() || *maximum(*role) > 1;

@@ -633,7 +633,10 @@ int runImport(const std::vector<std::string>& modelFiles,
     readerOptions.xtf.sourceName = xtfPath;
     readerOptions.rejectUnknownTopics = true;
     readerOptions.rejectUnknownClasses = true;
-    readerOptions.rejectUnknownProperties = true;
+    // Lenient properties: embedded association attributes are not model
+    // properties for the pinned reader baseline; the row encoders fail
+    // closed on attributes the mapping does not cover.
+    readerOptions.rejectUnknownProperties = false;
     iox::ilic::IlicXtfReader reader(compilation.models(), readerOptions);
 
     ili2db::transfer::ImportOptions importOptions;

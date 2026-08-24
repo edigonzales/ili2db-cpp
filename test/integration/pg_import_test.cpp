@@ -76,6 +76,21 @@ MODEL FlatImp (en)
       target : REFERENCE TO Target;
       targets : LIST {0..*} OF REFERENCE TO Target;
     END RefHolder;
+
+    CLASS C1 =
+      cattr : TEXT*10;
+    END C1;
+
+    ASSOCIATION Emb =
+      container -- {1} Holder;
+      item -- {0..*} C1;
+      weight : 0.0 .. 100.0;
+    END Emb;
+
+    ASSOCIATION Lw =
+      from -- {0..1} Holder;
+      to -- {0..1} C1;
+    END Lw;
   END Objects;
 
   TOPIC Identified =
@@ -124,6 +139,11 @@ const char* kXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
 </RefHolder>
 <Target ili:tid="t1"><label>one</label></Target>
 <Target ili:tid="t2"><label>two</label></Target>
+<C1 ili:tid="c1">
+<cattr>cc</cattr>
+<Emb ili:ref="h1"><weight>04.0</weight></Emb>
+<Lw ili:ref="h1"/>
+</C1>
 </Objects>
 <Identified xmlns="http://www.interlis.ch/models/FlatImp" ili:bid="b1">
 <Ident ili:tid="550E8400-E29B-41D4-A716-446655440000"><name>ident-a</name></Ident>
@@ -274,7 +294,11 @@ int main() {
         readerOptions.xtf.sourceName = "test.xtf";
         readerOptions.rejectUnknownTopics = true;
         readerOptions.rejectUnknownClasses = true;
-        readerOptions.rejectUnknownProperties = true;
+        // Properties are handled leniently: embedded association
+        // attributes are not model properties for the pinned reader
+        // baseline; the row encoders fail closed on anything the mapping
+        // does not cover.
+        readerOptions.rejectUnknownProperties = false;
         iox::ilic::IlicXtfReader reader(compilation.models(), readerOptions);
         reader.feed(iox::ByteView(kXtf));
 
@@ -287,7 +311,7 @@ int main() {
         runImport(reader, session);
 
         TEST_CHECK(context, session.state() == ImportState::Finished);
-        TEST_CHECK_EQ(context, session.report().objects, 9U);
+        TEST_CHECK_EQ(context, session.report().objects, 10U);
         TEST_CHECK_EQ(context, session.report().baskets, 3U);
         // The forward reference r1 -> t2 is resolved at transfer end.
         TEST_CHECK(context, session.report().deferredReferences >= 1U);
@@ -409,6 +433,37 @@ int main() {
                                       " rt JOIN " + qualified("target") +
                                       " t ON rt.targets = t.t_id"),
                       static_cast<std::int64_t>(2));
+
+        // Embedded association with attributes: own table with the
+        // container role bound to the holder row and the other role
+        // resolved from the REF payload.
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("emb") +
+                                      " e JOIN " + qualified("c1") +
+                                      " c ON e.item = c.t_id "
+                                      "WHERE e.weight = 4.0"),
+                      static_cast<std::int64_t>(1));
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("emb") +
+                                      " e JOIN " + qualified("holder") +
+                                      " h ON e.container = h.t_id "
+                                      "WHERE h.aname = 'holder-a'"),
+                      static_cast<std::int64_t>(1));
+
+        // Lightweight embedded association: reference column on the
+        // container (c1) resolves the holder TID.
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("c1") +
+                                      " c JOIN " + qualified("holder") +
+                                      " h ON c.afrom = h.t_id "
+                                      "WHERE h.aname = 'holder-a'"),
+                      static_cast<std::int64_t>(1));
     }
 
     // 3. Duplicate TID fails mid-transfer: everything (including the
