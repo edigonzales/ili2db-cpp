@@ -143,7 +143,7 @@ void ImportSession::importObject(const iox::ObjectEvent& event) {
 
     ObjectIdentity identity;
     identity.sqlId = idGenerator_.nextId();
-    if (object.oid().has_value()) {
+    if (options_.importTransferIds && object.oid().has_value()) {
         identity.iliTid = *object.oid();
     }
     identity.concreteClass = classMapping.classId;

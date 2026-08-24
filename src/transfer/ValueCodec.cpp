@@ -180,16 +180,7 @@ db::DbValue ValueCodec::decodePrimitive(
     case LogicalColumnKind::Xml:
         return db::DbValue{std::string(lexical)};
     case LogicalColumnKind::Uuid: {
-        if (!isUuidText(lexical)) {
-            transferError("invalid UUID value: " + std::string(lexical));
-        }
-        std::string normalized(lexical);
-        for (char& character : normalized) {
-            if (character >= 'A' && character <= 'F') {
-                character = static_cast<char>(character - 'A' + 'a');
-            }
-        }
-        return db::DbValue{db::Uuid{std::move(normalized)}};
+        return db::DbValue{db::Uuid{normalizeUuid(lexical)}};
     }
     case LogicalColumnKind::Date:
         return db::DbValue{db::DateValue{std::string(lexical)}};
@@ -203,6 +194,19 @@ db::DbValue ValueCodec::decodePrimitive(
         transferError("geometry values are handled by the GeometryBridge");
     }
     transferError("unsupported logical column kind in ValueCodec");
+}
+
+std::string ValueCodec::normalizeUuid(std::string_view text) {
+    if (!isUuidText(text)) {
+        transferError("invalid UUID value: " + std::string(text));
+    }
+    std::string normalized(text);
+    for (char& character : normalized) {
+        if (character >= 'A' && character <= 'F') {
+            character = static_cast<char>(character - 'A' + 'a');
+        }
+    }
+    return normalized;
 }
 
 std::optional<db::DbValue> ValueCodec::decodeOptionalPrimitive(

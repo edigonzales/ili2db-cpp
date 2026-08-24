@@ -113,8 +113,21 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                     value = db::DbValue{context.basketSqlId};
                     break;
                 case SystemColumnKind::IliTid:
-                    // Bound in sub-step 6d (OID); nullable column stays
-                    // NULL until then.
+                    // T_Ili_Tid: the object's INTERLIS OID/TID
+                    // (03 §8, 04 §7). UUIDOID columns store native uuid
+                    // values, text OIDs the lexical string. When
+                    // importTransferIds is off the identity carries no
+                    // tid and the nullable column stays NULL.
+                    if (identity.iliTid.has_value()) {
+                        if (column.logicalKind ==
+                            mapping::LogicalColumnKind::Uuid) {
+                            value = db::DbValue{db::Uuid{
+                                ValueCodec::normalizeUuid(
+                                    *identity.iliTid)}};
+                        } else {
+                            value = db::DbValue{*identity.iliTid};
+                        }
+                    }
                     break;
                 case SystemColumnKind::TypeDiscriminator:
                     if (!classMapping.inheritance.discriminatorValue

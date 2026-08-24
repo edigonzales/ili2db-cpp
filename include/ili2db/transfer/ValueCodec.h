@@ -33,6 +33,10 @@ public:
         std::optional<std::string_view> lexical,
         const mapping::ScalarMapping& mapping) const;
 
+    /// Strict UUID validation plus normalization to lower-case canonical
+    /// form (04 §10); throws TransferError on malformed input.
+    static std::string normalizeUuid(std::string_view text);
+
     /// Inverse direction (export, phase 7): DbValue back to the XTF
     /// lexical form.
     std::string encodePrimitive(const db::DbValue& value,

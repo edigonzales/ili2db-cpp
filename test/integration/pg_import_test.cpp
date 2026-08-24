@@ -57,6 +57,13 @@ MODEL FlatImp (en)
     END Sample;
   END Objects;
 
+  TOPIC Identified =
+    OID AS INTERLIS.UUIDOID;
+    CLASS Ident =
+      name : TEXT*20;
+    END Ident;
+  END Identified;
+
 END FlatImp.
 )ili";
 
@@ -72,6 +79,9 @@ const char* kXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
 <FlatImp.Objects.Sample TID="s1"><flag>true</flag><count>42</count><label>hello</label></FlatImp.Objects.Sample>
 <FlatImp.Objects.Sample TID="s2"><flag>false</flag><count>7</count><label>world</label></FlatImp.Objects.Sample>
 </FlatImp.Objects>
+<FlatImp.Identified BID="b1">
+<FlatImp.Identified.Ident TID="550E8400-E29B-41D4-A716-446655440000"><name>ident-a</name></FlatImp.Identified.Ident>
+</FlatImp.Identified>
 </DATASECTION>
 </TRANSFER>
 )xtf";
@@ -227,8 +237,8 @@ int main() {
         runImport(reader, session);
 
         TEST_CHECK(context, session.state() == ImportState::Finished);
-        TEST_CHECK_EQ(context, session.report().objects, 2U);
-        TEST_CHECK_EQ(context, session.report().baskets, 1U);
+        TEST_CHECK_EQ(context, session.report().objects, 3U);
+        TEST_CHECK_EQ(context, session.report().baskets, 2U);
 
         TEST_CHECK_EQ(context,
                       scalarQuery(connection,
@@ -244,7 +254,7 @@ int main() {
                       scalarQuery(connection,
                                   "SELECT count(*) FROM " +
                                       qualified("t_ili2db_basket")),
-                      static_cast<std::int64_t>(1));
+                      static_cast<std::int64_t>(2));
         TEST_CHECK_EQ(context,
                       scalarQuery(connection,
                                   "SELECT count(*) FROM " +
@@ -256,6 +266,21 @@ int main() {
                                       qualified("t_ili2db_basket") +
                                       " WHERE topic = 'FlatImp.Objects'"),
                       static_cast<std::int64_t>(1));
+
+        // UUIDOID: t_ili_tid stores the normalized lower-case uuid.
+        {
+            auto cursor = connection.query(
+                "SELECT t_ili_tid FROM " + qualified("ident"), {});
+            TEST_CHECK(context, cursor->next());
+            const ili2db::db::DbValue value = cursor->value(0);
+            const auto* uuid = std::get_if<ili2db::db::Uuid>(&value);
+            TEST_CHECK(context, uuid != nullptr);
+            if (uuid != nullptr) {
+                TEST_CHECK_EQ(context, uuid->text,
+                              std::string(
+                                  "550e8400-e29b-41d4-a716-446655440000"));
+            }
+        }
     }
 
     // 3. Duplicate TID fails mid-transfer: everything (including the
