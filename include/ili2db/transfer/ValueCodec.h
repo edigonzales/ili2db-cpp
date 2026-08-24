@@ -29,6 +29,11 @@ public:
     db::DbValue decodePrimitive(std::string_view lexical,
                                 const mapping::ScalarMapping& mapping) const;
 
+    /// Column-based variant used by collection value columns (which have
+    /// no ScalarMapping of their own).
+    db::DbValue decodeColumn(std::string_view lexical,
+                             const mapping::ColumnMapping& column) const;
+
     std::optional<db::DbValue> decodeOptionalPrimitive(
         std::optional<std::string_view> lexical,
         const mapping::ScalarMapping& mapping) const;

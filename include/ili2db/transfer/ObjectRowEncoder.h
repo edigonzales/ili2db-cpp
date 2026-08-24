@@ -2,7 +2,8 @@
 
 // ObjectRowEncoder — top-level IOM object -> RowMutations
 // (04 §9, 08 §G.48). The encoder is pure: no database access, no prepared
-// statements. It works exclusively from the MappingCatalog.
+// statements. It works exclusively from the MappingCatalog; sql ids for
+// structure/collection rows come from the injected IdGenerator.
 
 #include "ili2db/transfer/GeometryBridge.h"
 #include "ili2db/transfer/ImportTypes.h"
@@ -17,15 +18,19 @@
 namespace ili2db {
 namespace transfer {
 
+class IdGenerator;
+
 class ObjectRowEncoder final {
 public:
     ObjectRowEncoder(const mapping::MappingCatalog& catalog,
                      const ValueCodec& codec,
-                     GeometryBridge& geometryBridge);
+                     GeometryBridge& geometryBridge,
+                     IdGenerator& idGenerator);
 
     /// Plans all rows of the inheritance table chain (root -> leaf, as FKs
-    /// require, 04 §9) for one top-level object. Unsupported constructs
-    /// fail closed with UnsupportedFeature until their sub-step lands.
+    /// require, 04 §9) plus structure and collection rows for one
+    /// top-level object. Unsupported constructs fail closed with
+    /// UnsupportedFeature until their sub-step lands.
     std::vector<RowMutation> encodeTopLevel(
         const iox::IomObject& object,
         const ObjectIdentity& identity,
@@ -35,6 +40,7 @@ private:
     const mapping::MappingCatalog& catalog_;
     const ValueCodec& codec_;
     GeometryBridge& geometryBridge_;
+    IdGenerator& idGenerator_;
 };
 
 } // namespace transfer

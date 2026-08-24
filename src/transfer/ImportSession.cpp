@@ -151,7 +151,7 @@ void ImportSession::importObject(const iox::ObjectEvent& event) {
 
     const ValueCodec codec(catalog_);
     GeometryBridge bridge;
-    const ObjectRowEncoder encoder(catalog_, codec, bridge);
+    const ObjectRowEncoder encoder(catalog_, codec, bridge, idGenerator_);
     const std::vector<RowMutation> mutations =
         encoder.encodeTopLevel(object, identity, context_);
     for (const RowMutation& mutation : mutations) {
@@ -161,6 +161,21 @@ void ImportSession::importObject(const iox::ObjectEvent& event) {
             values.push_back(bound.second);
         }
         statements_.insert(mutation.table).execute(values);
+        switch (catalog_.table(mutation.table).kind) {
+        case mapping::TableKind::Structure:
+            ++report_.structureRows;
+            break;
+        case mapping::TableKind::PrimitiveCollection:
+            ++report_.collectionRows;
+            break;
+        case mapping::TableKind::Association:
+            ++report_.associationRows;
+            break;
+        case mapping::TableKind::Object:
+        case mapping::TableKind::SecondaryGeometry:
+        case mapping::TableKind::Metadata:
+            break;
+        }
     }
 
     if (identity.iliTid.has_value()) {

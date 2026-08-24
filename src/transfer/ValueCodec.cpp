@@ -133,7 +133,11 @@ std::string encodeBase64(const Bytes& bytes) {
 
 db::DbValue ValueCodec::decodePrimitive(
     std::string_view lexical, const ScalarMapping& mapping) const {
-    const ColumnMapping& column = columnOf(catalog_, mapping);
+    return decodeColumn(lexical, columnOf(catalog_, mapping));
+}
+
+db::DbValue ValueCodec::decodeColumn(
+    std::string_view lexical, const ColumnMapping& column) const {
     switch (column.logicalKind) {
     case LogicalColumnKind::Boolean:
         if (lexical == "true") {

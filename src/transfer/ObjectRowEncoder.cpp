@@ -1,11 +1,14 @@
 #include "ili2db/transfer/ObjectRowEncoder.h"
 
-#include "ili2db/core/Error.h"
+#include "RowEncoderSupport.h"
 #include "ili2db/mapping/Column.h"
 #include "ili2db/mapping/PropertyPath.h"
+#include "ili2db/transfer/CollectionRowEncoder.h"
+#include "ili2db/transfer/IdGenerator.h"
+#include "ili2db/transfer/StructureRowEncoder.h"
 
+#include <set>
 #include <string>
-#include <string_view>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -22,69 +25,20 @@ using mapping::ScalarMapping;
 using mapping::SystemColumnKind;
 using mapping::SystemColumnSource;
 using mapping::TableMapping;
-
-[[noreturn]] void transferError(const std::string& message,
-                                const iox::IomObject& object) {
-    ErrorContext context;
-    const auto& location = object.sourceLocation();
-    if (!location.sourceName.empty()) {
-        context.source = location.sourceName;
-        context.line = location.line;
-        context.columnNumber = location.column;
-    }
-    if (object.oid().has_value()) {
-        context.iliTid = *object.oid();
-    }
-    throw Ili2dbError(ErrorCode::TransferError, message,
-                      std::move(context));
-}
-
-[[noreturn]] void unsupported(const iox::IomObject& object,
-                              const std::string& feature,
-                              const std::string& planned) {
-    transferError("unsupported import feature: " + feature + " (planned: " +
-                      planned + ")",
-                  object);
-}
-
-/// Property name as used in IOM attributes: last segment of the FQN.
-std::string propertyIomName(const mapping::PropertyPath& path) {
-    for (auto segment = path.segments.rbegin();
-         segment != path.segments.rend(); ++segment) {
-        if (segment->kind == mapping::PathSegmentKind::Property) {
-            const std::string& fqn = segment->property.value;
-            const std::size_t dot = fqn.find_last_of('.');
-            return dot == std::string::npos ? fqn
-                                            : fqn.substr(dot + 1);
-        }
-    }
-    return {};
-}
-
-const ScalarMapping* findScalarMapping(
-    const mapping::MappingCatalog& catalog, mapping::TableId table,
-    const mapping::PropertyPath& path) {
-    for (const mapping::PropertyMapping& property :
-         catalog.relationalModel().properties()) {
-        const auto* scalar = std::get_if<ScalarMapping>(&property);
-        if (scalar == nullptr || scalar->table != table) {
-            continue;
-        }
-        if (scalar->path == path) {
-            return scalar;
-        }
-    }
-    return nullptr;
-}
+using rowenc::findScalarMapping;
+using rowenc::propertyIomName;
+using rowenc::transferError;
+using rowenc::unsupported;
 
 } // namespace
 
 ObjectRowEncoder::ObjectRowEncoder(
     const mapping::MappingCatalog& catalog, const ValueCodec& codec,
-    GeometryBridge& geometryBridge)
+    GeometryBridge& geometryBridge, IdGenerator& idGenerator)
     : catalog_(catalog),
       codec_(codec),
-      geometryBridge_(geometryBridge) {}
+      geometryBridge_(geometryBridge),
+      idGenerator_(idGenerator) {}
 
 std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
     const iox::IomObject& object, const ObjectIdentity& identity,
@@ -182,6 +136,49 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
             mutation.values.emplace_back(column.id, std::move(value));
         }
         mutations.push_back(std::move(mutation));
+    }
+
+    // Structures and collections of this object: parent links live in the
+    // tables of the class's chain; nested instances recurse from there.
+    const StructureRowEncoder structures(catalog_, codec_, idGenerator_);
+    const CollectionRowEncoder collections(catalog_, codec_, idGenerator_);
+
+    std::set<std::string> chainTables;
+    for (const mapping::TableId& tableId :
+         classMapping.inheritance.tableChain) {
+        chainTables.insert(tableId.value);
+    }
+    std::set<std::string> chainClasses;
+    for (const mapping::TableId& tableId :
+         classMapping.inheritance.tableChain) {
+        const TableMapping& table = catalog_.table(tableId);
+        if (table.mappedClass.has_value()) {
+            chainClasses.insert(table.mappedClass->value);
+        }
+    }
+
+    for (const mapping::PropertyMapping& property :
+         catalog_.relationalModel().properties()) {
+        if (const auto* structure =
+                std::get_if<mapping::StructureMapping>(&property)) {
+            if (chainTables.count(structure->parent.parentTable.value) != 0) {
+                structures.encode(object, *structure, identity.sqlId,
+                                  context, mutations);
+            }
+        } else if (const auto* collection =
+                       std::get_if<mapping::CollectionMapping>(&property)) {
+            bool ownedByChainClass = false;
+            for (const std::string& fqn : chainClasses) {
+                if (collection->property.value.rfind(fqn + ".", 0) == 0) {
+                    ownedByChainClass = true;
+                    break;
+                }
+            }
+            if (ownedByChainClass) {
+                collections.encode(object, *collection, identity.sqlId,
+                                   context, mutations);
+            }
+        }
     }
     return mutations;
 }

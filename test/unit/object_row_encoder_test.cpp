@@ -5,9 +5,11 @@
 #include "ModelTestUtil.h"
 #include "TestFramework.h"
 
+#include "ili2db/core/Error.h"
 #include "ili2db/mapping/MappingCatalog.h"
 #include "ili2db/mapping/MappingPlanner.h"
 #include "ili2db/transfer/GeometryBridge.h"
+#include "ili2db/transfer/IdGenerator.h"
 #include "ili2db/transfer/ObjectRowEncoder.h"
 #include "ili2db/transfer/ValueCodec.h"
 
@@ -37,10 +39,20 @@ using ili2db::mapping::TableId;
 using ili2db::test::CompiledModel;
 using ili2db::test::modelHead;
 using ili2db::transfer::GeometryBridge;
+using ili2db::transfer::IdGenerator;
 using ili2db::transfer::ImportContext;
 using ili2db::transfer::ObjectIdentity;
 using ili2db::transfer::ObjectRowEncoder;
 using ili2db::transfer::ValueCodec;
+
+/// Test-only deterministic id source.
+class TestIdGenerator final : public IdGenerator {
+public:
+    std::int64_t nextId() override { return ++counter_; }
+
+private:
+    std::int64_t counter_ = 100;
+};
 
 void testFlatEncoding(ili2db::test::TestContext& context) {
     CompiledModel model(
@@ -66,7 +78,8 @@ void testFlatEncoding(ili2db::test::TestContext& context) {
         MappingCatalog::fromRelationalModel(planned);
     const ValueCodec codec(catalog);
     GeometryBridge bridge;
-    const ObjectRowEncoder encoder(catalog, codec, bridge);
+    TestIdGenerator idGenerator;
+    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator);
 
     iox::IomObject object(iox::IomName("Flat.Objects.Sample"),
                           std::string("tid-1"));
@@ -134,7 +147,8 @@ void testMissingPropertyBindsNull(ili2db::test::TestContext& context) {
         MappingCatalog::fromRelationalModel(planned);
     const ValueCodec codec(catalog);
     GeometryBridge bridge;
-    const ObjectRowEncoder encoder(catalog, codec, bridge);
+    TestIdGenerator idGenerator;
+    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator);
 
     iox::IomObject object(iox::IomName("Flat.Objects.Sample"),
                           std::string("tid-2"));

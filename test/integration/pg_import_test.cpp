@@ -44,7 +44,7 @@ using ili2db::transfer::ImportSession;
 using ili2db::transfer::ImportState;
 
 const char* kModel = R"ili(
-INTERLIS 2.3;
+INTERLIS 2.4;
 
 MODEL FlatImp (en)
   AT "mailto:ili2db-cpp@example.invalid" VERSION "2026-08-23" =
@@ -55,6 +55,17 @@ MODEL FlatImp (en)
       count : 0 .. 2147483647;
       label : TEXT*40;
     END Sample;
+
+    STRUCTURE Address =
+      street : TEXT*40;
+      number : 0 .. 9999;
+    END Address;
+
+    CLASS Holder =
+      name : TEXT*20;
+      address : Address;
+      tags : LIST {0..*} OF TEXT*20;
+    END Holder;
   END Objects;
 
   TOPIC Identified =
@@ -64,45 +75,66 @@ MODEL FlatImp (en)
     END Ident;
   END Identified;
 
+  TOPIC Inh =
+    CLASS Base (ABSTRACT) =
+      baseAttr : MANDATORY TEXT*20;
+    END Base;
+    CLASS SubA EXTENDS Base =
+      aAttr : TEXT*10;
+    END SubA;
+    CLASS SubB EXTENDS Base =
+      bAttr : TEXT*10;
+    END SubB;
+  END Inh;
+
 END FlatImp.
 )ili";
 
 const char* kXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
-<TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3">
-<HEADERSECTION SENDER="ili2db-cpp-test" VERSION="2.3">
-<MODELS>
-<MODEL NAME="FlatImp" VERSION="2026-08-23" URI="FlatImp.ili"/>
-</MODELS>
-</HEADERSECTION>
-<DATASECTION>
-<FlatImp.Objects BID="b1">
-<FlatImp.Objects.Sample TID="s1"><flag>true</flag><count>42</count><label>hello</label></FlatImp.Objects.Sample>
-<FlatImp.Objects.Sample TID="s2"><flag>false</flag><count>7</count><label>world</label></FlatImp.Objects.Sample>
-</FlatImp.Objects>
-<FlatImp.Identified BID="b1">
-<FlatImp.Identified.Ident TID="550E8400-E29B-41D4-A716-446655440000"><name>ident-a</name></FlatImp.Identified.Ident>
-</FlatImp.Identified>
-</DATASECTION>
-</TRANSFER>
+<ili:transfer xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS">
+<ili:headersection sender="ili2db-cpp-test" version="2.4">
+<ili:models>
+<ili:model xmlns="http://www.interlis.ch/models/FlatImp">FlatImp</ili:model>
+</ili:models>
+</ili:headersection>
+<ili:datasection>
+<Objects xmlns="http://www.interlis.ch/models/FlatImp" ili:bid="b1">
+<Sample ili:tid="s1"><flag>true</flag><count>42</count><label>hello</label></Sample>
+<Sample ili:tid="s2"><flag>false</flag><count>7</count><label>world</label></Sample>
+<Holder ili:tid="h1">
+<name>holder-a</name>
+<address><street>Main Street</street><number>42</number></address>
+<tags>red</tags><tags>green</tags><tags>blue</tags>
+</Holder>
+</Objects>
+<Identified xmlns="http://www.interlis.ch/models/FlatImp" ili:bid="b1">
+<Ident ili:tid="550E8400-E29B-41D4-A716-446655440000"><name>ident-a</name></Ident>
+</Identified>
+<Inh xmlns="http://www.interlis.ch/models/FlatImp" ili:bid="b1">
+<SubA ili:tid="a1"><baseAttr>shared-a</baseAttr><aAttr>aa</aAttr></SubA>
+<SubB ili:tid="b1x"><baseAttr>shared-b</baseAttr><bAttr>bb</bAttr></SubB>
+</Inh>
+</ili:datasection>
+</ili:transfer>
 )xtf";
 
 // XTF with a duplicate TID: the second object fails in the session after
 // the first one was already inserted; the whole transfer must roll back
 // (04 §27, duplicate TID is a transfer error per 08 §G.44).
 const char* kBadXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
-<TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3">
-<HEADERSECTION SENDER="ili2db-cpp-test" VERSION="2.3">
-<MODELS>
-<MODEL NAME="FlatImp" VERSION="2026-08-23" URI="FlatImp.ili"/>
-</MODELS>
-</HEADERSECTION>
-<DATASECTION>
-<FlatImp.Objects BID="b2">
-<FlatImp.Objects.Sample TID="dup"><flag>true</flag><count>1</count><label>first</label></FlatImp.Objects.Sample>
-<FlatImp.Objects.Sample TID="dup"><flag>false</flag><count>2</count><label>second</label></FlatImp.Objects.Sample>
-</FlatImp.Objects>
-</DATASECTION>
-</TRANSFER>
+<ili:transfer xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS">
+<ili:headersection sender="ili2db-cpp-test" version="2.4">
+<ili:models>
+<ili:model xmlns="http://www.interlis.ch/models/FlatImp">FlatImp</ili:model>
+</ili:models>
+</ili:headersection>
+<ili:datasection>
+<Objects xmlns="http://www.interlis.ch/models/FlatImp" ili:bid="b2">
+<Sample ili:tid="dup"><flag>true</flag><count>1</count><label>first</label></Sample>
+<Sample ili:tid="dup"><flag>false</flag><count>2</count><label>second</label></Sample>
+</Objects>
+</ili:datasection>
+</ili:transfer>
 )xtf";
 
 std::string env(const char* name, const char* fallback) {
@@ -237,8 +269,8 @@ int main() {
         runImport(reader, session);
 
         TEST_CHECK(context, session.state() == ImportState::Finished);
-        TEST_CHECK_EQ(context, session.report().objects, 3U);
-        TEST_CHECK_EQ(context, session.report().baskets, 2U);
+        TEST_CHECK_EQ(context, session.report().objects, 6U);
+        TEST_CHECK_EQ(context, session.report().baskets, 3U);
 
         TEST_CHECK_EQ(context,
                       scalarQuery(connection,
@@ -254,7 +286,7 @@ int main() {
                       scalarQuery(connection,
                                   "SELECT count(*) FROM " +
                                       qualified("t_ili2db_basket")),
-                      static_cast<std::int64_t>(2));
+                      static_cast<std::int64_t>(3));
         TEST_CHECK_EQ(context,
                       scalarQuery(connection,
                                   "SELECT count(*) FROM " +
@@ -281,6 +313,62 @@ int main() {
                                   "550e8400-e29b-41d4-a716-446655440000"));
             }
         }
+
+        // smart2 inheritance: each concrete subclass has its own table
+        // with the copied inherited attributes (03 §5).
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("suba")),
+                      static_cast<std::int64_t>(1));
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("suba") +
+                                      " WHERE baseattr = 'shared-a' "
+                                      "AND aattr = 'aa'"),
+                      static_cast<std::int64_t>(1));
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("subb") +
+                                      " WHERE baseattr = 'shared-b' "
+                                      "AND battr = 'bb'"),
+                      static_cast<std::int64_t>(1));
+
+        // Structure: one address row with parent link to the holder row.
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("address") +
+                                      " WHERE street = 'Main Street' "
+                                      "AND anumber = 42"),
+                      static_cast<std::int64_t>(1));
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("address") +
+                                      " WHERE holder_address IS NOT NULL"),
+                      static_cast<std::int64_t>(1));
+
+        // Primitive collection: three tag rows, LIST positions 0..2.
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("holder_tags")),
+                      static_cast<std::int64_t>(3));
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("holder_tags") +
+                                      " WHERE tags = 'green' AND t_seq = 1"),
+                      static_cast<std::int64_t>(1));
+        TEST_CHECK_EQ(context,
+                      scalarQuery(connection,
+                                  "SELECT count(*) FROM " +
+                                      qualified("holder_tags") +
+                                      " WHERE tags = 'blue' AND t_seq = 2"),
+                      static_cast<std::int64_t>(1));
     }
 
     // 3. Duplicate TID fails mid-transfer: everything (including the

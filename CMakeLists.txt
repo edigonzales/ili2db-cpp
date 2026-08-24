@@ -309,12 +309,14 @@ ili2db_set_warnings(ili2db-metadata)
 # functions) stays in the backend modules.
 # ---------------------------------------------------------------------------
 add_library(ili2db-transfer STATIC
+    src/transfer/CollectionRowEncoder.cpp
     src/transfer/EventImporter.cpp
     src/transfer/GeometryBridge.cpp
     src/transfer/IdentityMap.cpp
     src/transfer/ImportSession.cpp
     src/transfer/ObjectRowEncoder.cpp
     src/transfer/StatementCache.cpp
+    src/transfer/StructureRowEncoder.cpp
     src/transfer/ValueCodec.cpp
 )
 add_library(ili2db::transfer ALIAS ili2db-transfer)
