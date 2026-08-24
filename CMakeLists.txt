@@ -303,6 +303,28 @@ target_link_libraries(ili2db-metadata PUBLIC
 ili2db_set_warnings(ili2db-metadata)
 
 # ---------------------------------------------------------------------------
+# ili2db-transfer — XTF import/export machinery (phase 6).
+# Dependency rule (02-architecture.md): transfer -> core, model, mapping, db,
+# iox::ilic, iox::geometry. Backend-specific binding (e.g. PostGIS geometry
+# functions) stays in the backend modules.
+# ---------------------------------------------------------------------------
+add_library(ili2db-transfer STATIC
+    src/transfer/ValueCodec.cpp
+)
+add_library(ili2db::transfer ALIAS ili2db-transfer)
+
+target_include_directories(ili2db-transfer PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+target_link_libraries(ili2db-transfer PUBLIC
+    ili2db::mapping
+    ili2db::db
+    iox::core
+)
+ili2db_set_warnings(ili2db-transfer)
+
+# ---------------------------------------------------------------------------
 # ili2db-postgres — PostgreSQL/PostGIS backend (phase 5): libpq connection,
 # dialect, PostGIS check, schema inspector.
 # Dependency rule (02-architecture.md): postgres -> core, schema, metadata,

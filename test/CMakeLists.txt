@@ -291,3 +291,12 @@ if(ILI2DB_ENABLE_POSTGRES)
         )
     endif()
 endif()
+
+# Phase 6: transfer layer (import). Pure unit tests first.
+add_executable(ili2db_value_codec_test unit/value_codec_test.cpp)
+target_link_libraries(ili2db_value_codec_test PRIVATE ili2db::transfer)
+target_include_directories(ili2db_value_codec_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_value_codec_test)
+add_test(NAME ili2db_value_codec COMMAND ili2db_value_codec_test)
+set_tests_properties(ili2db_value_codec PROPERTIES LABELS "unit")

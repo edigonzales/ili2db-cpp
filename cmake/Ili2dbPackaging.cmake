@@ -14,7 +14,7 @@ function(ili2db_configure_packaging)
 
     set(_ili2db_install_targets
         ili2db-core ili2db-model ili2db-mapping ili2db-schema ili2db-db
-        ili2db-metadata)
+        ili2db-metadata ili2db-transfer)
     if(ILI2DB_ENABLE_POSTGRES)
         list(APPEND _ili2db_install_targets ili2db-postgres)
     endif()
@@ -30,6 +30,7 @@ function(ili2db_configure_packaging)
     set_target_properties(ili2db-schema PROPERTIES EXPORT_NAME schema)
     set_target_properties(ili2db-db PROPERTIES EXPORT_NAME db)
     set_target_properties(ili2db-metadata PROPERTIES EXPORT_NAME metadata)
+    set_target_properties(ili2db-transfer PROPERTIES EXPORT_NAME transfer)
     if(ILI2DB_ENABLE_POSTGRES)
         set_target_properties(ili2db-postgres PROPERTIES EXPORT_NAME postgres)
     endif()
