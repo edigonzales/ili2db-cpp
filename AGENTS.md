@@ -104,6 +104,19 @@ Frage immer:
 
 Wenn nein, nicht implementieren.
 
+### Lokale Oracle-Umgebung (ab Phase 3)
+
+- Build des Java-Bindists: JDK 8–11 (Gradle-5.4.1-Baseline der gepinnten
+  Java-Version); Ausführung des Oracle-Harness: JDK 8–17.
+- Kompatible JDKs lokal z. B. via SDKMAN (`sdk list java`) oder
+  systemweit; Auswahl erfolgt über `JAVA_HOME` an die Harness-Skripte.
+- Bindist-Bau (`./gradlew ili2pgBindist`) und `dist/`-Layout:
+  `test/oracle/README.md`. Ohne installiertes `rst2html`:
+  `./gradlew ili2pgBindist -x usrdoc`.
+- Ein Oracle darf nicht kommentarlos übersprungen werden: fehlen lokal
+  Voraussetzungen, muss dokumentiert sein, dass CI den Vergleich
+  ausführt (Skip-Verhalten der Skripte, Exit 77).
+
 ## 8. Umgang mit ilic-fork
 
 Initial wird `ilic-fork` nicht geändert.

@@ -10,9 +10,22 @@ dem normalisierten C++-Plan aus `inspect-mapping --format canonical-json`.
 
 ## Voraussetzungen
 
-- JDK 8/11 (Gradle 5.4.1 der Baseline unterstützt kein neueres JDK)
-- gebautes Java-`ili2pg`-Bindist (`gradlew ili2pgBindist`, Ergebnis in
-  `dist/`)
+- **JDK**: zum Bauen des Bindists JDK 8–11 (Gradle-5.4.1-Baseline der
+  gepinnten Java-Version), zum Ausführen des Harness JDK 8–17. Kompatible
+  Versionen z. B. via SDKMAN: `sdk list java` (Kandidaten unter
+  `~/.sdkman/candidates/java/`, etwa `8.0.412-zulu`, `11.0.22-tem`,
+  `17.0.10-tem`); Auswahl über `JAVA_HOME`.
+- **Java-Checkout** (eigener Klon ausserhalb dieses Repos):
+
+  ```bash
+  git clone https://github.com/claeis/ili2db.git ili2db-oracle
+  cd ili2db-oracle && git checkout ed9e7c20c9148b02d42e1846e2c5c555341aa257
+  ```
+
+- **Bindist**: `./gradlew ili2pgBindist` (ohne installiertes `rst2html`:
+  `./gradlew ili2pgBindist -x usrdoc`); danach `dist/ili2pg-5.5.3-SNAPSHOT.zip`
+  nach `dist/` entpacken, sodass `dist/ili2pg-5.5.3-SNAPSHOT.jar` und
+  `dist/libs/` entstehen — dieses Verzeichnis ist `ILI2DB_ORACLE_DIST`.
 - Docker mit der gepinnten PostGIS-Instanz (`docker/compose.yml`)
 
 ## Ablauf
