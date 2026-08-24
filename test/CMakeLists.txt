@@ -231,3 +231,63 @@ target_include_directories(ili2db_mapping_geometry_test PRIVATE
 ili2db_set_warnings(ili2db_mapping_geometry_test)
 add_test(NAME ili2db_mapping_geometry COMMAND ili2db_mapping_geometry_test)
 set_tests_properties(ili2db_mapping_geometry PROPERTIES LABELS "unit")
+
+# Phase 5: schema IR, SchemaLowerer, MappingCatalog and the PostgreSQL
+# backend. Pure unit tests first (no Docker, no connection).
+add_executable(ili2db_schema_lowerer_test unit/schema_lowerer_test.cpp)
+target_link_libraries(ili2db_schema_lowerer_test PRIVATE ili2db::schema)
+target_include_directories(ili2db_schema_lowerer_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_schema_lowerer_test)
+add_test(NAME ili2db_schema_lowerer COMMAND ili2db_schema_lowerer_test)
+set_tests_properties(ili2db_schema_lowerer PROPERTIES LABELS "unit")
+
+add_executable(ili2db_mapping_catalog_test unit/mapping_catalog_test.cpp)
+target_link_libraries(ili2db_mapping_catalog_test PRIVATE ili2db::mapping)
+target_include_directories(ili2db_mapping_catalog_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support")
+ili2db_set_warnings(ili2db_mapping_catalog_test)
+add_test(NAME ili2db_mapping_catalog COMMAND ili2db_mapping_catalog_test)
+set_tests_properties(ili2db_mapping_catalog PROPERTIES LABELS "unit")
+
+# DDL golden test needs the postgres dialect (registered with the backend).
+if(ILI2DB_ENABLE_POSTGRES)
+    add_executable(ili2db_ddl_golden_test unit/ddl_golden_test.cpp)
+    target_link_libraries(ili2db_ddl_golden_test PRIVATE ili2db::postgres)
+    target_include_directories(ili2db_ddl_golden_test PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/support")
+    target_compile_definitions(ili2db_ddl_golden_test PRIVATE
+        ILI2DB_TEST_CASES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/cases")
+    ili2db_set_warnings(ili2db_ddl_golden_test)
+    add_test(NAME ili2db_ddl_golden COMMAND ili2db_ddl_golden_test)
+    set_tests_properties(ili2db_ddl_golden PROPERTIES LABELS "unit;golden")
+
+    # PostgreSQL integration tests (12-local-cli-and-docker-development.md
+    # §5.2): the test binary and the local ili2pg executable run on the host
+    # against the pinned Docker-PostGIS instance; the wrapper script skips
+    # itself (77) when Docker is not available.
+    add_executable(ili2db_pg_create_schema_test
+        integration/pg_create_schema_test.cpp)
+    target_link_libraries(ili2db_pg_create_schema_test PRIVATE
+        ili2db::postgres
+        ili2db::metadata
+        ili2db::schema
+        ili2db::mapping
+        ili2db::model)
+    target_include_directories(ili2db_pg_create_schema_test PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/support")
+    ili2db_set_warnings(ili2db_pg_create_schema_test)
+
+    if(ILI2DB_BUILD_CLI)
+        add_test(
+            NAME ili2db_pg_integration
+            COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/integration/run-pg-integration.sh"
+                "$<TARGET_FILE:ili2db_pg_create_schema_test>"
+                "$<TARGET_FILE:ili2pg>"
+        )
+        set_tests_properties(ili2db_pg_integration PROPERTIES
+            LABELS "integration-postgres"
+            SKIP_RETURN_CODE 77
+        )
+    endif()
+endif()

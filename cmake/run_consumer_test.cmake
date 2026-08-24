@@ -101,6 +101,17 @@ if((DEFINED ILI2DB_CONSUMER_ILIC_SOURCE_DIR AND
     list(APPEND _ili2db_configure_command
         "-DILI2DB_CONSUMER_IOX_SOURCE_DIR=${ILI2DB_CONSUMER_IOX_SOURCE_DIR}")
 endif()
+# libpq hints for the consumer's find_dependency(PostgreSQL).
+if(DEFINED ENV{ILI2DB_CONSUMER_POSTGRESQL_ROOT} AND
+   NOT "$ENV{ILI2DB_CONSUMER_POSTGRESQL_ROOT}" STREQUAL "")
+    list(APPEND _ili2db_configure_command
+        "-DPostgreSQL_ROOT=$ENV{ILI2DB_CONSUMER_POSTGRESQL_ROOT}")
+endif()
+if(DEFINED ENV{ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE} AND
+   NOT "$ENV{ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE}" STREQUAL "")
+    list(APPEND _ili2db_configure_command
+        "-DPostgreSQL_EXECUTABLE=$ENV{ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE}")
+endif()
 
 execute_process(
     COMMAND ${_ili2db_configure_command}

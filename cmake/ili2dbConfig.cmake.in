@@ -8,6 +8,12 @@
 
 @PACKAGE_INIT@
 
+include(CMakeFindDependencyMacro)
+if(@ILI2DB_ENABLE_POSTGRES@)
+    # ili2db::postgres links PostgreSQL::PostgreSQL (libpq).
+    find_dependency(PostgreSQL)
+endif()
+
 include("${CMAKE_CURRENT_LIST_DIR}/ili2dbTargets.cmake")
 
 check_required_components(ili2db)

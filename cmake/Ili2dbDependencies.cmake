@@ -221,9 +221,65 @@ function(ili2db_check_module_dependencies)
         list(APPEND _ili2db_violations "ili2db-model has no link interface")
     endif()
 
+    # Phase 5 module rules (02-architecture.md §3.1/§3.2):
+    # schema -> core/mapping only; db -> core only; metadata must not link
+    # drivers; postgres is the only libpq consumer and must not link gpkg.
+    set(_ili2db_db_free_modules ili2db-schema ili2db-db ili2db-metadata)
+    foreach(_ili2db_module ${_ili2db_db_free_modules})
+        get_target_property(_ili2db_links ${_ili2db_module} INTERFACE_LINK_LIBRARIES)
+        if(_ili2db_links AND
+           NOT _ili2db_links STREQUAL "INTERFACE_LINK_LIBRARIES-NOTFOUND")
+            foreach(_ili2db_link ${_ili2db_links})
+                if(_ili2db_link MATCHES "pq|sqlite|postgres|gpkg|iox|xtf")
+                    list(APPEND _ili2db_violations
+                        "${_ili2db_module} links ${_ili2db_link} (forbidden: db/transfer)")
+                endif()
+            endforeach()
+        endif()
+    endforeach()
+    get_target_property(_ili2db_schema_links ili2db-schema INTERFACE_LINK_LIBRARIES)
+    if(_ili2db_schema_links AND
+       NOT _ili2db_schema_links STREQUAL "INTERFACE_LINK_LIBRARIES-NOTFOUND")
+        if(NOT "ili2db::mapping" IN_LIST _ili2db_schema_links)
+            list(APPEND _ili2db_violations
+                "ili2db-schema must link ili2db::mapping")
+        endif()
+        foreach(_ili2db_link ${_ili2db_schema_links})
+            if(_ili2db_link MATCHES "ilic|metamodel")
+                list(APPEND _ili2db_violations
+                    "ili2db-schema links ${_ili2db_link} (forbidden: metamodel)")
+            endif()
+        endforeach()
+    endif()
+    get_target_property(_ili2db_db_links ili2db-db INTERFACE_LINK_LIBRARIES)
+    if(_ili2db_db_links AND
+       NOT _ili2db_db_links STREQUAL "INTERFACE_LINK_LIBRARIES-NOTFOUND")
+        foreach(_ili2db_link ${_ili2db_db_links})
+            if(_ili2db_link MATCHES "mapping|model|schema")
+                list(APPEND _ili2db_violations
+                    "ili2db-db links ${_ili2db_link} (forbidden: mapping/model/schema)")
+            endif()
+        endforeach()
+    endif()
+    if(TARGET ili2db-postgres)
+        get_target_property(_ili2db_pg_links ili2db-postgres INTERFACE_LINK_LIBRARIES)
+        if(_ili2db_pg_links AND
+           NOT _ili2db_pg_links STREQUAL "INTERFACE_LINK_LIBRARIES-NOTFOUND")
+            foreach(_ili2db_link ${_ili2db_pg_links})
+                if(_ili2db_link MATCHES "gpkg|sqlite")
+                    list(APPEND _ili2db_violations
+                        "ili2db-postgres links ${_ili2db_link} (forbidden: gpkg)")
+                endif()
+            endforeach()
+        endif()
+    endif()
+
     # Cycle check over the ili2db target graph (depth-limited walk).
     set(_ili2db_visited "")
-    set(_ili2db_frontier "ili2db-core;ili2db-model;ili2db-mapping;ili2db-cli-common")
+    set(_ili2db_frontier "ili2db-core;ili2db-model;ili2db-mapping;ili2db-cli-common;ili2db-schema;ili2db-db;ili2db-metadata")
+    if(TARGET ili2db-postgres)
+        list(APPEND _ili2db_frontier "ili2db-postgres")
+    endif()
     set(_ili2db_depth 0)
     while(_ili2db_frontier)
         if(_ili2db_depth GREATER 16)

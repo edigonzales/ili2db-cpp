@@ -30,6 +30,15 @@ dem normalisierten C++-Plan aus `inspect-mapping --format canonical-json`.
    `ili2db_oracle_compare`, überspringt sich selbst, wenn Voraussetzungen
    fehlen).
 
+Ab Phase 5 enthält `ili2db_oracle_compare` zusätzlich den Vergleich der
+**tatsächlich erzeugten** Schemata: `run-create-schema-oracle.sh` lässt
+C++ `ili2pg create-schema` und Java `ili2pg --schemaimport` denselben
+Mini-Fall (300) in getrennten Schemata anlegen und vergleicht die
+normalisierten Strukturen (`compare-created-schema.py`). Die C++
+Metadaten-Tabellen werden als Teilmenge des Java-Schemas geprüft, weil
+Java zusätzliche Import-Buchhaltungstabellen anlegt, die das MVP-Profil
+nicht unterstützt (09-feature-matrix.md §8, ADR-0003).
+
 ## Pinning
 
 Oracle-Version und Commit sind fixiert (11-source-baseline.md). Upgrades

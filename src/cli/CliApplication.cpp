@@ -4,9 +4,17 @@
 #include "ili2db/core/DependencyInfo.h"
 #include "ili2db/core/Error.h"
 #include "ili2db/core/Version.h"
+#include "ili2db/mapping/MappingCatalog.h"
 #include "ili2db/mapping/MappingPlanner.h"
 #include "ili2db/model/ModelInspection.h"
 #include "ili2db/model/ModelView.h"
+#if ILI2DB_ENABLE_POSTGRES
+#include "ili2db/metadata/MetadataRepository.h"
+#include "ili2db/postgres/PgConnection.h"
+#include "ili2db/postgres/PostgresDialect.h"
+#include "ili2db/postgres/PostgisSupport.h"
+#include "ili2db/schema/SchemaLowerer.h"
+#endif
 
 #include "ilic/Compiler.h"
 #include "ilic/ModelCompilation.h"
@@ -14,6 +22,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <cstdint>
+#include <map>
+#include <memory>
 #include <optional>
 #include <fstream>
 #include <sstream>
@@ -68,14 +79,18 @@ void printBackendDoctorLine(std::FILE* out, BackendKind kind) {
     if (kind == BackendKind::Postgres) {
         std::fputs("  postgres backend: ", out);
 #if ILI2DB_ENABLE_POSTGRES
-        std::fputs("flag enabled; implementation planned for phase 5\n", out);
-#else
-        std::fputs("not compiled in this build (implementation planned for "
-                   "phase 5; build with -DILI2DB_ENABLE_POSTGRES=ON)\n",
+        std::fprintf(out, "ok (libpq %d)\n",
+                     ili2db::postgres::libpqVersion());
+        std::fputs("  postgis connection: no connection attempted (use "
+                   "create-schema against a running database)\n",
                    out);
-#endif
+#else
+        std::fputs("not compiled in this build (build with "
+                   "-DILI2DB_ENABLE_POSTGRES=ON)\n",
+                   out);
         std::fputs("  postgis connection: skipped (backend not compiled)\n",
                    out);
+#endif
     } else if (kind == BackendKind::GeoPackage) {
         std::fputs("  geopackage backend: ", out);
 #if ILI2DB_ENABLE_GPKG
@@ -116,7 +131,7 @@ void printUsage(std::FILE* out, const std::string& program,
     std::fprintf(out,
                  "Usage: %s <command>\n"
                  "\n"
-                 "%s %s - ili2db-cpp INTERLIS-2 transfer (phase 2)\n"
+                 "%s %s - ili2db-cpp INTERLIS-2 transfer\n"
                  "\n"
                  "Commands:\n"
                  "  version         Print version information of this program "
@@ -127,6 +142,9 @@ void printUsage(std::FILE* out, const std::string& program,
                  "JSON\n"
                  "  inspect-mapping Inspect the relational mapping as "
                  "canonical JSON\n"
+                 "  create-schema   Create the PostgreSQL/PostGIS schema "
+                 "plus ili2db metadata\n"
+                 "                  (alias: --schemaimport)\n"
                  "  help            Show this help\n"
                  "\n"
                  "inspect-model options:\n"
@@ -138,22 +156,50 @@ void printUsage(std::FILE* out, const std::string& program,
                  "  --format canonical-json\n"
                  "                  Output format (only canonical-json)\n"
                  "  --backend postgres|gpkg\n"
-                 "                  Backend capabilities (default: postgres)\n",
+                 "                  Backend capabilities (default: postgres)\n"
+                 "  --default-crs AUTHORITY:code\n"
+                 "                  Default CRS for geometries without model "
+                 "CRS (e.g. EPSG:21781)\n"
+                 "\n"
+                 "create-schema options:\n"
+                 "  --model <file>  INTERLIS model file (.ili), repeatable\n"
+                 "  --dbhost <host> Database host (default: localhost)\n"
+                 "  --dbport <port> Database port (default: 5432)\n"
+                 "  --dbdatabase <name>\n"
+                 "                  Database name\n"
+                 "  --dbusr <user>  Database user\n"
+                 "  --dbpwd <pwd>   Database password (prefer the PGPASSWORD "
+                 "environment variable)\n"
+                 "  --dbschema <name>\n"
+                 "                  Target schema (created when missing)\n"
+                 "  --default-crs AUTHORITY:code\n"
+                 "                  Default CRS for geometries without model "
+                 "CRS (e.g. EPSG:21781)\n"
+                 "  --create-postgis-extension\n"
+                 "                  Run CREATE EXTENSION postgis when the "
+                 "extension is missing\n",
                  program.c_str(), program.c_str(), ili2db::version());
 
     const char* backendNote = "";
     if (backend == BackendKind::Postgres) {
+#if ILI2DB_ENABLE_POSTGRES
+        backendNote =
+            "\nBackend note: PostgreSQL/PostGIS support is compiled in; only "
+            "the database itself needs to be reachable (e.g. docker compose "
+            "-f docker/compose.yml up -d postgis).";
+#else
         backendNote =
             "\nBackend note: PostgreSQL/PostGIS support is not compiled in "
-            "this build yet (planned for phase 5).";
+            "this build (build with -DILI2DB_ENABLE_POSTGRES=ON).";
+#endif
     } else if (backend == BackendKind::GeoPackage) {
         backendNote =
             "\nBackend note: GeoPackage/SQLite support is not compiled in "
             "this build yet (planned for phase 8).";
     } else {
         backendNote =
-            "\nBackend note: neither backend is compiled in this build yet "
-            "(postgres: phase 5, geopackage: phase 8).";
+            "\nBackend note: unified frontend; use ili2pg for the "
+            "PostgreSQL backend.";
     }
     std::fprintf(out,
                  "%s\n"
@@ -338,6 +384,157 @@ int runInspectMapping(const std::vector<std::string>& modelFiles,
 
 } // namespace
 
+#if ILI2DB_ENABLE_POSTGRES
+namespace {
+
+struct CreateSchemaCliOptions final {
+    std::string dbHost = "localhost";
+    int dbPort = 5432;
+    std::string dbDatabase;
+    std::string dbUser;
+    std::string dbPassword;
+    std::string dbSchema;
+    std::optional<ili2db::mapping::CrsBinding> defaultCrs;
+    bool createPostgisExtension = false;
+};
+
+bool parseCrsOption(const std::string& text,
+                    ili2db::mapping::CrsBinding& binding) {
+    const std::size_t colon = text.find(':');
+    if (colon == std::string::npos) {
+        return false;
+    }
+    binding.authority = text.substr(0, colon);
+    binding.code = std::atoi(text.substr(colon + 1).c_str());
+    return binding.code > 0;
+}
+
+int runCreateSchema(const std::vector<std::string>& modelFiles,
+                    const CreateSchemaCliOptions& options) {
+    if (modelFiles.empty()) {
+        std::fprintf(stderr,
+                     "error: create-schema requires at least one --model "
+                     "<file>\n");
+        return 2;
+    }
+    if (options.dbDatabase.empty()) {
+        std::fprintf(stderr, "error: create-schema requires --dbdatabase\n");
+        return 2;
+    }
+    if (options.dbUser.empty()) {
+        std::fprintf(stderr, "error: create-schema requires --dbusr\n");
+        return 2;
+    }
+    if (options.dbSchema.empty()) {
+        std::fprintf(stderr, "error: create-schema requires --dbschema\n");
+        return 2;
+    }
+
+    // 1. Compile the models.
+    ilic::ModelCompilationInput input;
+    std::map<std::string, std::string> sourceContents;
+    for (const std::string& path : modelFiles) {
+        std::string content;
+        if (!readModelFile(path, content)) {
+            return 1;
+        }
+        sourceContents[path] = content;
+        input.sources.push_back({path, std::move(content), 0});
+        input.request.roots.push_back(path);
+    }
+    ilic::ModelCompilation compilation(std::move(input));
+    if (!compilation.success()) {
+        printCompilationDiagnostics(compilation);
+        return 1;
+    }
+
+    // 2. Plan the mapping.
+    const ili2db::model::ModelView view(compilation.models());
+    ili2db::mapping::MappingOptions mappingOptions;
+    if (options.defaultCrs.has_value()) {
+        mappingOptions.defaultCrs = options.defaultCrs;
+    }
+    ili2db::mapping::MappingPlanner planner(
+        view, mappingOptions,
+        ili2db::mapping::postgresCapabilities());
+    const ili2db::mapping::RelationalModel model = planner.plan();
+    const ili2db::mapping::MappingCatalog catalog =
+        ili2db::mapping::MappingCatalog::fromRelationalModel(model);
+
+    // 3. Lower into the physical schema IR.
+    const ili2db::schema::SchemaLowerer lowerer(
+        ili2db::schema::Backend::Postgres);
+    const ili2db::schema::Schema schema = lowerer.lower(model);
+
+    // 4. Create the schema in one transaction (06-implementation-phases.md
+    //    phase 5 exit criterion).
+    ili2db::postgres::PgConnectionOptions connectionOptions;
+    connectionOptions.host = options.dbHost;
+    connectionOptions.port = static_cast<std::uint16_t>(options.dbPort);
+    connectionOptions.database = options.dbDatabase;
+    connectionOptions.user = options.dbUser;
+    connectionOptions.password = options.dbPassword;
+    ili2db::postgres::PgConnection connection =
+        ili2db::postgres::PgConnection::connect(connectionOptions);
+
+    const ili2db::postgres::PostgresDialect dialect;
+    std::size_t dataTables = 0;
+    std::size_t metadataTables = 0;
+    for (const ili2db::schema::Table& table : schema.tables) {
+        if (table.name.name().rfind("t_ili2db_", 0) == 0) {
+            ++metadataTables;
+        } else {
+            ++dataTables;
+        }
+    }
+
+    std::unique_ptr<ili2db::db::Transaction> transaction =
+        connection.beginTransaction();
+    connection.execute("CREATE SCHEMA IF NOT EXISTS " +
+                       dialect.quoteIdentifier(options.dbSchema));
+    connection.execute("SET search_path TO " +
+                       dialect.quoteIdentifier(options.dbSchema) + ", public");
+    ili2db::postgres::ensurePostgis(connection,
+                                    options.createPostgisExtension);
+    for (const ili2db::schema::SqlStatement& statement :
+         dialect.renderCreate(schema)) {
+        connection.execute(statement.sql);
+    }
+
+    std::vector<ili2db::metadata::StoredModelSource> modelSources;
+    for (const ilic::CompiledModel& compiled :
+         compilation.result().models) {
+        // The implicit INTERLIS system model has no source file and no
+        // content: only user-provided sources are persisted
+        // (05-database-backends.md §8).
+        if (compiled.uri == "INTERLIS" || compiled.uri.empty()) {
+            continue;
+        }
+        ili2db::metadata::StoredModelSource source;
+        source.uri = compiled.uri;
+        source.modelName = compiled.name;
+        source.iliVersion = compiled.iliVersion;
+        const auto content = sourceContents.find(compiled.uri);
+        if (content != sourceContents.end()) {
+            source.content = content->second;
+        }
+        modelSources.push_back(std::move(source));
+    }
+    const ili2db::metadata::MetadataRepository repository(
+        ili2db::metadata::MetadataDialect::PostgreSql, options.dbSchema);
+    repository.writeMapping(connection, catalog, modelSources);
+    transaction->commit();
+
+    std::printf("schema '%s' created in database '%s': %zu data tables, "
+                "%zu metadata tables\n",
+                options.dbSchema.c_str(), options.dbDatabase.c_str(),
+                dataTables, metadataTables);
+    return 0;
+}
+
+} // namespace
+#endif
+
 int CliApplication::run(int argc, char** argv) {
     const std::string program = programBasename(argc > 0 ? argv[0] : nullptr);
 
@@ -414,6 +611,113 @@ int CliApplication::run(int argc, char** argv) {
             }
         }
         return runInspectMapping(models, format, backend, defaultCrs);
+    }
+
+    if (command == "create-schema" || command == "--schemaimport") {
+        if (backend_ == BackendKind::GeoPackage) {
+            std::fprintf(stderr,
+                         "error: the GeoPackage backend is implemented in "
+                         "phase 8; create-schema currently requires "
+                         "PostgreSQL/PostGIS\n");
+            return 2;
+        }
+#if !ILI2DB_ENABLE_POSTGRES
+        std::fprintf(stderr,
+                     "error: this build has no PostgreSQL support compiled "
+                     "in (build with -DILI2DB_ENABLE_POSTGRES=ON)\n");
+        return 2;
+#else
+        std::vector<std::string> models;
+        CreateSchemaCliOptions options;
+        std::optional<std::string> defaultCrs;
+        std::string backend;
+        for (int i = 2; i < argc; ++i) {
+            const std::string_view option = argv[i];
+            if (option == "--model" && i + 1 < argc) {
+                models.emplace_back(argv[++i]);
+            } else if (option.rfind("--model=", 0) == 0) {
+                models.emplace_back(option.substr(8));
+            } else if (option == "--dbhost" && i + 1 < argc) {
+                options.dbHost = argv[++i];
+            } else if (option.rfind("--dbhost=", 0) == 0) {
+                options.dbHost = std::string(option.substr(9));
+            } else if (option == "--dbport" && i + 1 < argc) {
+                options.dbPort = std::atoi(argv[++i]);
+            } else if (option.rfind("--dbport=", 0) == 0) {
+                options.dbPort =
+                    std::atoi(std::string(option.substr(9)).c_str());
+            } else if (option == "--dbdatabase" && i + 1 < argc) {
+                options.dbDatabase = argv[++i];
+            } else if (option.rfind("--dbdatabase=", 0) == 0) {
+                options.dbDatabase = std::string(option.substr(13));
+            } else if (option == "--dbusr" && i + 1 < argc) {
+                options.dbUser = argv[++i];
+            } else if (option.rfind("--dbusr=", 0) == 0) {
+                options.dbUser = std::string(option.substr(8));
+            } else if (option == "--dbpwd" && i + 1 < argc) {
+                options.dbPassword = argv[++i];
+            } else if (option.rfind("--dbpwd=", 0) == 0) {
+                options.dbPassword = std::string(option.substr(8));
+            } else if (option == "--dbschema" && i + 1 < argc) {
+                options.dbSchema = argv[++i];
+            } else if (option.rfind("--dbschema=", 0) == 0) {
+                options.dbSchema = std::string(option.substr(11));
+            } else if (option == "--default-crs" && i + 1 < argc) {
+                defaultCrs = std::string(argv[++i]);
+            } else if (option.rfind("--default-crs=", 0) == 0) {
+                defaultCrs = std::string(option.substr(14));
+            } else if (option == "--backend" && i + 1 < argc) {
+                backend = argv[++i];
+            } else if (option.rfind("--backend=", 0) == 0) {
+                backend = std::string(option.substr(10));
+            } else if (option == "--create-postgis-extension") {
+                options.createPostgisExtension = true;
+            } else {
+                std::fprintf(stderr, "%s: unknown option '%s'\n",
+                             program.c_str(), argv[i]);
+                std::fprintf(stderr, "Run '%s help' for usage.\n",
+                             program.c_str());
+                return kExitUnknownCommand;
+            }
+        }
+        if (backend_ == BackendKind::None && backend != "postgres") {
+            std::fprintf(stderr,
+                         "error: this frontend requires --backend postgres "
+                         "for create-schema\n");
+            return 2;
+        }
+        if (defaultCrs.has_value()) {
+            ili2db::mapping::CrsBinding binding;
+            if (!parseCrsOption(*defaultCrs, binding)) {
+                std::fprintf(stderr,
+                             "error: --default-crs expects "
+                             "AUTHORITY:code (e.g. EPSG:21781), got '%s'\n",
+                             defaultCrs->c_str());
+                return 2;
+            }
+            options.defaultCrs = binding;
+        }
+        if (options.dbPort <= 0 || options.dbPort > 65535) {
+            std::fprintf(stderr, "error: invalid --dbport %d\n",
+                         options.dbPort);
+            return 2;
+        }
+        try {
+            return runCreateSchema(models, options);
+        } catch (const ili2db::Ili2dbError& error) {
+            std::fprintf(stderr, "error: %s (%s)\n", error.what(),
+                         ili2db::errorCodeName(error.code()));
+            if (error.context().table) {
+                std::fprintf(stderr, "  table: %s\n",
+                             error.context().table->c_str());
+            }
+            if (error.context().column) {
+                std::fprintf(stderr, "  column: %s\n",
+                             error.context().column->c_str());
+            }
+            return 1;
+        }
+#endif
     }
 
     std::fprintf(stderr, "%s: unknown command '%s'\n", program.c_str(),

@@ -45,10 +45,35 @@ option(ILI2DB_ENABLE_INSTALL
     "Generate install rules and CMake package metadata"
     ${_ili2db_is_top_level}
 )
-option(ILI2DB_ENABLE_POSTGRES
-    "Enable the PostgreSQL/PostGIS backend (implementation planned for phase 5)"
-    OFF
-)
+# PostgreSQL/PostGIS backend (active since phase 5). Auto-enabled when libpq
+# is available; force with -DILI2DB_ENABLE_POSTGRES=ON/OFF. Hints for
+# non-standard libpq locations: ILI2DB_POSTGRESQL_ROOT (installation prefix
+# with bin/pg_config) or PostgreSQL_EXECUTABLE/PostgreSQL_ROOT directly.
+set(ILI2DB_POSTGRESQL_ROOT "" CACHE PATH
+    "Root of a PostgreSQL/libpq installation (hint for find_package(PostgreSQL))")
+if(NOT ILI2DB_POSTGRESQL_ROOT STREQUAL "" AND NOT DEFINED PostgreSQL_ROOT)
+    set(PostgreSQL_ROOT "${ILI2DB_POSTGRESQL_ROOT}")
+endif()
+if(NOT ILI2DB_POSTGRESQL_ROOT STREQUAL "" AND NOT DEFINED PostgreSQL_EXECUTABLE)
+    set(PostgreSQL_EXECUTABLE "${ILI2DB_POSTGRESQL_ROOT}/bin/pg_config")
+endif()
+if(NOT DEFINED ILI2DB_ENABLE_POSTGRES)
+    find_package(PostgreSQL QUIET)
+    if(PostgreSQL_FOUND)
+        set(ILI2DB_ENABLE_POSTGRES ON)
+        set(ILI2DB_ENABLE_POSTGRES ON CACHE BOOL
+            "Enable the PostgreSQL/PostGIS backend (auto-detected libpq)"
+            FORCE)
+    else()
+        set(ILI2DB_ENABLE_POSTGRES OFF CACHE BOOL
+            "Enable the PostgreSQL/PostGIS backend (libpq not found)"
+            FORCE)
+    endif()
+else()
+    if(ILI2DB_ENABLE_POSTGRES AND NOT PostgreSQL_FOUND)
+        find_package(PostgreSQL REQUIRED)
+    endif()
+endif()
 option(ILI2DB_ENABLE_GPKG
     "Enable the GeoPackage/SQLite backend (implementation planned for phase 8)"
     OFF
@@ -158,6 +183,7 @@ add_library(ili2db-mapping STATIC
     src/mapping/ClassTablePlanningPass.cpp
     src/mapping/CollectionPlanningPass.cpp
     src/mapping/GeometryPlanningPass.cpp
+    src/mapping/MappingCatalog.cpp
     src/mapping/MappingJson.cpp
     src/mapping/MappingPlanner.cpp
     src/mapping/MappingValidationPass.cpp
@@ -222,6 +248,91 @@ target_link_libraries(ili2db-gpkg PUBLIC ili2db::core)
 ili2db_set_warnings(ili2db-gpkg)
 
 # ---------------------------------------------------------------------------
+# ili2db-schema — physical schema IR and SchemaLowerer (phase 5).
+# Dependency rule (02-architecture.md): schema -> core, mapping. No DB
+# drivers, no connections.
+# ---------------------------------------------------------------------------
+add_library(ili2db-schema STATIC
+    src/schema/SchemaLowerer.cpp
+)
+add_library(ili2db::schema ALIAS ili2db-schema)
+
+target_include_directories(ili2db-schema PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+target_link_libraries(ili2db-schema PUBLIC ili2db::mapping)
+ili2db_set_warnings(ili2db-schema)
+
+# ---------------------------------------------------------------------------
+# ili2db-db — minimal database execution abstraction (phase 5).
+# Dependency rule (02-architecture.md): db -> core. No SQL generation, no
+# mapping/model knowledge.
+# ---------------------------------------------------------------------------
+add_library(ili2db-db STATIC
+    src/db/DbValue.cpp
+)
+add_library(ili2db::db ALIAS ili2db-db)
+
+target_include_directories(ili2db-db PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+target_link_libraries(ili2db-db PUBLIC ili2db::core)
+ili2db_set_warnings(ili2db-db)
+
+# ---------------------------------------------------------------------------
+# ili2db-metadata — T_ILI2DB_* writer/reader (phase 5).
+# Dependency rule (02-architecture.md): metadata -> core, mapping, schema,
+# db. Backend-specific SQL stays in the backend modules; the repository is
+# dialect-parametrized (05-database-backends.md §7).
+# ---------------------------------------------------------------------------
+add_library(ili2db-metadata STATIC
+    src/metadata/MetadataRepository.cpp
+)
+add_library(ili2db::metadata ALIAS ili2db-metadata)
+
+target_include_directories(ili2db-metadata PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+target_link_libraries(ili2db-metadata PUBLIC
+    ili2db::schema
+    ili2db::db
+)
+ili2db_set_warnings(ili2db-metadata)
+
+# ---------------------------------------------------------------------------
+# ili2db-postgres — PostgreSQL/PostGIS backend (phase 5): libpq connection,
+# dialect, PostGIS check, schema inspector.
+# Dependency rule (02-architecture.md): postgres -> core, schema, metadata,
+# db, libpq. libpq headers stay private (08-class-and-api-specification
+# §K.71).
+# ---------------------------------------------------------------------------
+if(ILI2DB_ENABLE_POSTGRES)
+    add_library(ili2db-postgres STATIC
+        src/postgres/PgConnection.cpp
+        src/postgres/PostgresDialect.cpp
+        src/postgres/PostgisSupport.cpp
+        src/postgres/PgSchemaInspector.cpp
+    )
+    add_library(ili2db::postgres ALIAS ili2db-postgres)
+
+    target_include_directories(ili2db-postgres PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    )
+    target_link_libraries(ili2db-postgres PUBLIC
+        ili2db::schema
+        ili2db::db
+    )
+    target_link_libraries(ili2db-postgres PRIVATE
+        PostgreSQL::PostgreSQL
+    )
+    ili2db_set_warnings(ili2db-postgres)
+endif()
+
+# ---------------------------------------------------------------------------
 # ili2db-cli-common — shared CLI controller (version/doctor in phase 0)
 # ---------------------------------------------------------------------------
 if(ILI2DB_BUILD_CLI)
@@ -239,6 +350,12 @@ if(ILI2DB_BUILD_CLI)
     target_link_libraries(ili2db-cli-common PRIVATE
         ili2db::model
         ili2db::mapping)
+    if(ILI2DB_ENABLE_POSTGRES)
+        target_link_libraries(ili2db-cli-common PRIVATE
+            ili2db::schema
+            ili2db::postgres
+            ili2db::metadata)
+    endif()
     ili2db_set_warnings(ili2db-cli-common)
 
     # Native user-facing frontends. They are thin mains over CliApplication

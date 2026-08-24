@@ -99,6 +99,7 @@
 | `T_Seq` | MVP |
 | FKs | MVP |
 | FK-Indizes | MVP optional/Default profile |
+| PostGIS-GiST-Geometrie-Indizes | Post-MVP | IR/DDL vorbereitet (`IndexKind::Spatial`); Planung folgt mit expliziter Option (ADR-0003) |
 | Unique constraints aus INTERLIS | Post-MVP |
 | Numeric checks | Post-MVP |
 | Text checks | Post-MVP |
@@ -122,6 +123,13 @@
 | beliebige `T_ILI2DB_TRAFO`-Kombination | nicht versprochen |
 
 ## 8. Metadaten
+
+Lesen „ja“ gilt für das unterstützte Compatibility-Set; die Reader
+entstehen schrittweise: Phase 5 liest SETTINGS, CLASSNAME, ATTRNAME,
+INHERITANCE, TABLE_PROP und MODEL zurück (Roundtrip direkt nach Create);
+TRAFO, COLUMN_PROP, BASKET und DATASET folgen in Phase 6/7. „tolerant“
+bedeutet: unbekannte, nicht mappingkritische Tabellen dürfen existieren.
+Mappingkritische unbekannte Tags führen zu fail closed.
 
 | Tabelle | Schreiben | Lesen | MVP |
 |---|---:|---:|---:|

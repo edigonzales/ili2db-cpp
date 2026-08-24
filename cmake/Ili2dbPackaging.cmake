@@ -12,7 +12,12 @@ function(ili2db_configure_packaging)
     include(GNUInstallDirs)
     include(CMakePackageConfigHelpers)
 
-    set(_ili2db_install_targets ili2db-core ili2db-model ili2db-mapping)
+    set(_ili2db_install_targets
+        ili2db-core ili2db-model ili2db-mapping ili2db-schema ili2db-db
+        ili2db-metadata)
+    if(ILI2DB_ENABLE_POSTGRES)
+        list(APPEND _ili2db_install_targets ili2db-postgres)
+    endif()
     if(ILI2DB_BUILD_CLI)
         list(APPEND _ili2db_install_targets
             ili2db-cli-common ili2pg ili2gpkg ili2db)
@@ -22,6 +27,12 @@ function(ili2db_configure_packaging)
     set_target_properties(ili2db-core PROPERTIES EXPORT_NAME core)
     set_target_properties(ili2db-model PROPERTIES EXPORT_NAME model)
     set_target_properties(ili2db-mapping PROPERTIES EXPORT_NAME mapping)
+    set_target_properties(ili2db-schema PROPERTIES EXPORT_NAME schema)
+    set_target_properties(ili2db-db PROPERTIES EXPORT_NAME db)
+    set_target_properties(ili2db-metadata PROPERTIES EXPORT_NAME metadata)
+    if(ILI2DB_ENABLE_POSTGRES)
+        set_target_properties(ili2db-postgres PROPERTIES EXPORT_NAME postgres)
+    endif()
     if(ILI2DB_BUILD_CLI)
         set_target_properties(ili2db-cli-common PROPERTIES EXPORT_NAME cli-common)
     endif()
@@ -91,5 +102,13 @@ function(ili2db_configure_packaging)
         set_tests_properties(ili2db_installed_package_consumer PROPERTIES
             LABELS "packaging"
         )
+        if(ILI2DB_ENABLE_POSTGRES)
+            # The installed ili2dbConfig.cmake calls find_dependency(PostgreSQL);
+            # forward the libpq hints to the consumer configuration.
+            set_tests_properties(ili2db_installed_package_consumer PROPERTIES
+                ENVIRONMENT
+                "ILI2DB_CONSUMER_POSTGRESQL_ROOT=${ILI2DB_POSTGRESQL_ROOT}\;ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE=${PostgreSQL_EXECUTABLE}"
+            )
+        endif()
     endif()
 endfunction()

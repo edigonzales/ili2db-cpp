@@ -91,11 +91,52 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-23, **Phasen 0–4 abgeschlossen** (Repository, Build,
+Stand: 2026-08-24, **Phasen 0–5 abgeschlossen** (Repository, Build,
 Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für
 flache Klassen, vollständiger Mapping-Kern des smart2-v1-Profils,
-Geometrie und CRS im Mapping-Core). Phasenplan:
-`06-implementation-phases.md`.
+Geometrie und CRS im Mapping-Core, Schema-IR/Metadaten-Writer und
+PostgreSQL-Schemaerzeugung). Phasenplan: `06-implementation-phases.md`.
+
+### Phase 5 – Schema-IR, Metadata-IR und PostgreSQL-Schemaerzeugung
+
+Umgesetzt (Profile-Entscheide:
+`docs/decisions/ADR-0003-postgres-schema-phase5.md`):
+
+- **Schema-IR** (`ili2db::schema`): `Schema`/`Table`/`Column`/`DataType`
+  (Boolean…Json, Geometry mit SQL/MM-Kind + Dimension + SRID),
+  `PrimaryKey`/`ForeignKey`/`UniqueConstraint`/`Index`
+  (`IndexKind::Spatial` vorbereitet), `Sequence`; `SchemaLowerer`
+  senkt `RelationalModel` + `BackendCapabilities` ab, inklusive der
+  `t_ili2db_*`-Tabellen des Compatibility-Sets und deterministischer
+  topologischer Sortierung nach FK-Abhängigkeiten.
+- **DB-Abstraktion** (`ili2db::db`): `Connection`/`Transaction`/
+  `PreparedStatement`/`RowCursor`/`DbValue` (Null, bool, int32/64,
+  double, decimal, string, uuid, bytes, date/time/timestamp, geometry).
+- **PostgreSQL-Backend** (`ili2db::postgres`, libpq, PImpl — keine
+  libpq-Typen in Public Headern): `PgConnection` (RAII, Rollback im
+  Transaction-Dtor, Driver-Fehler mit Servertext als Detail),
+  `PostgresDialect` (DDL mit PostGIS-Typmods inkl. curved SQL/MM,
+  `bigserial`-T_Id), PostGIS-Verfügbarkeitscheck (Extension-Create nur
+  mit `--create-postgis-extension`), `PgSchemaInspector`
+  (Katalog-Introspektion inkl. Geometry-Metadaten).
+- **`MappingCatalog`**: persistierbare Runtime-Sicht
+  (`fromRelationalModel`, Lookups, Properties in Tabellenketten-Reihenfolge,
+  Fingerprint).
+- **Metadata-Writer/Reader** (`ili2db::metadata`): SETTINGS
+  (`ch.interlis.ili2db.cpp.*`), CLASSNAME, ATTRNAME, INHERITANCE,
+  TABLE_PROP (`ch.ehi.ili2db.tableKind`), MODEL (Name, INTERLIS-Version,
+  Inhalt); Reader für das gespeicherte Set — **Metadaten direkt nach
+  Create wieder lesbar**.
+- **`ili2pg create-schema`** (`--schemaimport`-Alias): Modell
+  kompilieren → planen → absenken → **eine Transaktion** (Schema,
+  DDL, Metadaten); läuft als natives Host-Executable gegen die
+  Docker-PostGIS-Instanz (nur die DB im Container).
+- Tests: Schema-Lowerer-/MappingCatalog-Unit-Tests, DDL-Goldens
+  (`expected-ddl-postgres.sql`), PostgreSQL-Integrationstest
+  (Create → Introspektion → Metadaten-Read-Back → Fehlerfall), CLI-
+  Smoke inkl. Verbindungsfehler-Pfad; Java-Oracle-Vergleich der
+  **erzeugten** Schemata (Mini-Fall 300, Subset-Regel für
+  Metadaten-Tabellen).
 
 ### Phase 4 – Geometrie und CRS im Mapping-Core
 
@@ -244,7 +285,8 @@ Umgesetzt:
   (`docs/reference-baseline.md`), mit `find_package`-Pfad und kontrolliertem
   FetchContent-/Source-Dir-Fallback; Link gegen `ilic::core` und `iox::ilic`.
 - Build-Optionen: `ILI2DB_BUILD_TESTS`, `ILI2DB_BUILD_CLI`,
-  `ILI2DB_ENABLE_POSTGRES` (OFF), `ILI2DB_ENABLE_GPKG` (OFF),
+  `ILI2DB_ENABLE_POSTGRES` (Auto-Detection über libpq; Hints:
+  `ILI2DB_POSTGRESQL_ROOT`), `ILI2DB_ENABLE_GPKG` (OFF),
   `ILI2DB_BUILD_EXAMPLES`, `ILI2DB_ENABLE_INSTALL`, `ILI2DB_WARNINGS_AS_ERRORS`.
 - CLI-Zwischenstand: `ili2pg version`, `ili2pg doctor` (meldet den noch nicht
   einkompilierten DB-Support), `ili2pg --help`; analog `ili2gpkg` und `ili2db`.
@@ -255,8 +297,35 @@ Umgesetzt:
 - Installierbares CMake-Package `ili2db`, von einem separaten Consumer-Projekt
   findbar (`test/consumer/`).
 
-Noch nicht umgesetzt (bewusst, folgt in späteren Phasen): `ModelView`/
-`inspect-model` (Phase 1), Mapping-Kern (Phase 2–4), PostgreSQL-Schema/-Import
-(Phase 5–6), PostgreSQL-Export/Roundtrip (Phase 7), GeoPackage-Runtime
-(Phase 8–9). Docker-PostGIS-Entwicklungsumgebung: Phase 5
-(`12-local-cli-and-docker-development.md`).
+Noch nicht umgesetzt (bewusst, folgt in späteren Phasen): PostgreSQL-Import
+(Phase 6), PostgreSQL-Export/Roundtrip (Phase 7), GeoPackage-Runtime
+(Phase 8–9).
+
+## Entwicklung: lokale CLI und Docker-PostGIS (ab Phase 5)
+
+Der Happy Path ist `12-local-cli-and-docker-development.md` §4:
+
+```bash
+# 1. libpq auf dem Host bereitstellen (Build-Hinweis für z.B. conda/brew):
+#    cmake -B build -DILI2DB_POSTGRESQL_ROOT=/pfad/zu/libpq
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+# 2. gepinnte PostGIS-Instanz starten (nur die DB läuft im Container)
+docker compose -f docker/compose.yml up -d postgis
+docker compose -f docker/compose.yml exec -T postgis \
+    pg_isready -U ili2db -d ili2db_test
+
+# 3. lokal bauen und Schema erzeugen
+cmake --build build --target ili2pg
+./build/ili2pg create-schema \
+    --model test/cases/300_inheritance_abstract_base/model.ili \
+    --dbhost localhost --dbport 55432 --dbdatabase ili2db_test \
+    --dbusr ili2db --dbpwd ili2db --dbschema meine_testdaten
+
+# 4. Tests
+ctest --test-dir build --output-on-failure
+```
+
+Der PostgreSQL-Integrationstest `ili2db_pg_integration` überspringt sich
+selbst (Exit 77), wenn Docker-PostGIS nicht erreichbar ist; Unit-Tests des
+Mapping-/Codec-Kerns benötigen kein Docker.

@@ -72,5 +72,11 @@ for model in "${CASES_DIR}"/3*/model.ili "${CASES_DIR}"/4*/model.ili; do
 done
 
 echo "oracle differential tests: ${COUNT} cases, ${FAILURES} failures"
+
+# Phase 5: compare the actually created schema of the local C++ ili2pg
+# against the Java-created schema for the mini test case.
+"${SCRIPT_DIR}/run-create-schema-oracle.sh" "${ILI2DB_DIST}" \
+    "${CASES_DIR}" "${BINARY}" || FAILURES=$((FAILURES + 1))
+
 [ "${FAILURES}" -eq 0 ] || exit 1
 exit 0
