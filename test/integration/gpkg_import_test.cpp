@@ -92,6 +92,16 @@ MODEL GpkgImp (en)
       point : Coord2;
       arcLine : POLYLINE WITH (STRAIGHTS, ARCS) VERTEX Coord2;
     END Geo;
+
+    CLASS C1 =
+      cattr : TEXT*10;
+    END C1;
+
+    ASSOCIATION Emb =
+      container -- {1} Holder;
+      item -- {0..*} C1;
+      weight : 0.0 .. 100.0;
+    END Emb;
   END Objects;
 
 END GpkgImp.
@@ -122,6 +132,10 @@ const char* kXtf = R"xtf(<?xml version="1.0" encoding="UTF-8"?>
 <point><geom:coord><geom:c1>2600000.0</geom:c1><geom:c2>1200000.0</geom:c2></geom:coord></point>
 <arcLine><geom:polyline><geom:coord><geom:c1>2600000.0</geom:c1><geom:c2>1200000.0</geom:c2></geom:coord><geom:arc><geom:a1>2600050.0</geom:a1><geom:a2>1200000.0</geom:a2><geom:c1>2600100.0</geom:c1><geom:c2>1200100.0</geom:c2></geom:arc><geom:coord><geom:c1>2600200.0</geom:c1><geom:c2>1200100.0</geom:c2></geom:coord></geom:polyline></arcLine>
 </Geo>
+<C1 ili:tid="c1">
+<cattr>cc</cattr>
+<Emb ili:ref="h1"><weight>04.0</weight></Emb>
+</C1>
 </Objects>
 </ili:datasection>
 </ili:transfer>
@@ -315,7 +329,7 @@ int main() {
         }
         TEST_CHECK(context, session.state() ==
                                 ili2db::transfer::ImportState::Finished);
-        TEST_CHECK_EQ(context, session.report().objects, 6U);
+        TEST_CHECK_EQ(context, session.report().objects, 7U);
     }
 
     // 5. Row verification.
@@ -340,6 +354,19 @@ int main() {
                booleanQuery(connection,
                             "SELECT r.target = (SELECT t_id FROM target "
                             "WHERE label = 'one') FROM refholder r"));
+
+    // Embedded association with attributes: own table with the
+    // container role bound to the holder row. The decimal attribute is
+    // stored losslessly as text (ADR-0006).
+    TEST_CHECK_EQ(context,
+                  scalarQuery(connection,
+                              "SELECT count(*) FROM emb "
+                              "WHERE weight = '04.0'"),
+                  static_cast<std::int64_t>(1));
+    TEST_CHECK(context,
+               booleanQuery(connection,
+                            "SELECT e.container = (SELECT t_id FROM holder "
+                            "WHERE aname = 'holder-a') FROM emb e"));
 
     // 6. Lossless arc roundtrip: GeoPackageBinary -> WKB -> IOM; the arc
     //    control point must survive exactly (03 §13.2).
