@@ -4,7 +4,9 @@
   "dependencies": [
     {
       "name": "iox-cpp",
-      "features": ["ilic"]
+      "features": [
+        "ilic"
+      ]
     }
   ]
 }
