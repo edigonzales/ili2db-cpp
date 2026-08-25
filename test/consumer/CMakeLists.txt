@@ -81,6 +81,18 @@ endif()
 if(NOT TARGET ili2db::mapping)
     message(FATAL_ERROR "installed package does not provide ili2db::mapping")
 endif()
+foreach(required_target
+    ili2db::schema
+    ili2db::db
+    ili2db::metadata
+    ili2db::iox-core
+    ili2db::geometry
+    ili2db::transfer
+)
+    if(NOT TARGET ${required_target})
+        message(FATAL_ERROR "installed package does not provide ${required_target}")
+    endif()
+endforeach()
 
 add_executable(consumer main.cpp)
 target_link_libraries(consumer PRIVATE
