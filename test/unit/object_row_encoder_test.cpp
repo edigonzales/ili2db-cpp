@@ -21,9 +21,6 @@
 #include <variant>
 #include <vector>
 
-#ifndef ILI2DB_HAS_POSTGRES
-#define ILI2DB_HAS_POSTGRES 1
-#endif
 #if ILI2DB_HAS_POSTGRES
 #include "ili2db/postgres/PostgresDialect.h"
 #include "ili2db/postgres/PostgisGeometryBinder.h"
@@ -45,6 +42,19 @@ using ili2db::transfer::ImportContext;
 using ili2db::transfer::ObjectIdentity;
 using ili2db::transfer::ObjectRowEncoder;
 using ili2db::transfer::ValueCodec;
+
+#if ILI2DB_HAS_POSTGRES
+using TestGeometryBinder = ili2db::postgres::PostgisGeometryBinder;
+#else
+class TestGeometryBinder final : public ili2db::transfer::GeometryValueBinder {
+public:
+    ili2db::db::DbValue bind(
+        const ili2db::transfer::GeometryValue& geometry) const override {
+        return ili2db::db::DbValue{
+            ili2db::db::GeometryDbValue{geometry.wkb, geometry.srid}};
+    }
+};
+#endif
 
 /// Test-only deterministic id source.
 class TestIdGenerator final : public IdGenerator {
@@ -81,7 +91,7 @@ void testFlatEncoding(ili2db::test::TestContext& context) {
     GeometryBridge bridge;
     ili2db::transfer::IdentityMap identities;
     ili2db::transfer::DeferredReferenceQueue deferred;
-    ili2db::postgres::PostgisGeometryBinder geometryBinder;
+    TestGeometryBinder geometryBinder;
     TestIdGenerator idGenerator;
     const ObjectRowEncoder encoder(catalog, codec, bridge, geometryBinder,
                                    idGenerator, identities, deferred);
@@ -154,7 +164,7 @@ void testMissingPropertyBindsNull(ili2db::test::TestContext& context) {
     GeometryBridge bridge;
     ili2db::transfer::IdentityMap identities;
     ili2db::transfer::DeferredReferenceQueue deferred;
-    ili2db::postgres::PostgisGeometryBinder geometryBinder;
+    TestGeometryBinder geometryBinder;
     TestIdGenerator idGenerator;
     const ObjectRowEncoder encoder(catalog, codec, bridge, geometryBinder,
                                    idGenerator, identities, deferred);
