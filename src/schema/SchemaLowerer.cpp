@@ -335,16 +335,18 @@ Schema SchemaLowerer::lower(const mapping::RelationalModel& model) const {
     // matter. Metadata table ids are plain bigint (Java writes them
     // explicitly).
     bool needsSequence = false;
-    for (Table& table : lowered) {
-        if (!table.mappingId.has_value()) {
-            continue;
-        }
-        for (Column& column : table.columns) {
-            if (column.autoIncrement) {
-                column.defaultExpression =
-                    std::string("nextval('t_ili2db_seq')");
-                needsSequence = true;
-                break;
+    if (backend_ == Backend::Postgres) {
+        for (Table& table : lowered) {
+            if (!table.mappingId.has_value()) {
+                continue;
+            }
+            for (Column& column : table.columns) {
+                if (column.autoIncrement) {
+                    column.defaultExpression =
+                        std::string("nextval('t_ili2db_seq')");
+                    needsSequence = true;
+                    break;
+                }
             }
         }
     }

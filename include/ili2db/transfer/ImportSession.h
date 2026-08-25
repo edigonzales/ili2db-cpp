@@ -12,6 +12,7 @@
 #include "ili2db/mapping/MappingCatalog.h"
 #include "ili2db/schema/SqlDialect.h"
 #include "ili2db/transfer/DeferredReferenceQueue.h"
+#include "ili2db/transfer/GeometryValueBinder.h"
 #include "ili2db/transfer/IdentityMap.h"
 #include "ili2db/transfer/ImportMetadataWriter.h"
 #include "ili2db/transfer/ImportTypes.h"
@@ -46,6 +47,7 @@ public:
                   const schema::SqlDialect& dialect,
                   const mapping::MappingCatalog& catalog,
                   IdGenerator& idGenerator,
+                  GeometryValueBinder& geometryBinder,
                   ImportMetadataWriter& metadataWriter,
                   ImportOptions options);
 
@@ -79,6 +81,7 @@ private:
     const schema::SqlDialect& dialect_;
     const mapping::MappingCatalog& catalog_;
     IdGenerator& idGenerator_;
+    GeometryValueBinder& geometryBinder_;
     ImportMetadataWriter& metadataWriter_;
     ImportOptions options_;
 

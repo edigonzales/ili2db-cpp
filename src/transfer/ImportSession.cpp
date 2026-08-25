@@ -61,12 +61,14 @@ ImportSession::ImportSession(db::Connection& connection,
                              const schema::SqlDialect& dialect,
                              const mapping::MappingCatalog& catalog,
                              IdGenerator& idGenerator,
+                             GeometryValueBinder& geometryBinder,
                              ImportMetadataWriter& metadataWriter,
                              ImportOptions options)
     : connection_(connection),
       dialect_(dialect),
       catalog_(catalog),
       idGenerator_(idGenerator),
+      geometryBinder_(geometryBinder),
       metadataWriter_(metadataWriter),
       options_(std::move(options)),
       statements_(connection, dialect, catalog) {}
@@ -171,7 +173,8 @@ void ImportSession::importObject(const iox::ObjectEvent& event) {
 
     const ValueCodec codec(catalog_);
     GeometryBridge bridge;
-    const ObjectRowEncoder encoder(catalog_, codec, bridge, idGenerator_,
+    const ObjectRowEncoder encoder(catalog_, codec, bridge,
+                                   geometryBinder_, idGenerator_,
                                    identities_, deferred_);
     const std::vector<RowMutation> mutations =
         encoder.encodeTopLevel(object, identity, context_);

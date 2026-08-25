@@ -16,6 +16,7 @@
 #include "ili2db/postgres/PgIdGenerator.h"
 #include "ili2db/postgres/PgImportMetadataWriter.h"
 #include "ili2db/postgres/PostgresDialect.h"
+#include "ili2db/postgres/PostgisGeometryBinder.h"
 #include "ili2db/postgres/PostgisSupport.h"
 #include "ili2db/schema/SchemaLowerer.h"
 #include "ili2db/transfer/EventImporter.h"
@@ -326,8 +327,10 @@ int main() {
         importOptions.datasetName = "integration-dataset";
         ili2db::postgres::PgIdGenerator idGenerator(connection);
         ili2db::postgres::PgImportMetadataWriter metadataWriter(schema);
+        ili2db::postgres::PostgisGeometryBinder geometryBinder;
         ImportSession session(connection, dialect, catalog, idGenerator,
-                              metadataWriter, importOptions);
+                              geometryBinder, metadataWriter,
+                              importOptions);
         runImport(reader, session);
 
         TEST_CHECK(context, session.state() == ImportState::Finished);
@@ -562,8 +565,10 @@ int main() {
         importOptions.datasetName = "integration-dataset";
         ili2db::postgres::PgIdGenerator idGenerator(connection);
         ili2db::postgres::PgImportMetadataWriter metadataWriter(schema);
+        ili2db::postgres::PostgisGeometryBinder geometryBinder;
         ImportSession session(connection, dialect, catalog, idGenerator,
-                              metadataWriter, importOptions);
+                              geometryBinder, metadataWriter,
+                              importOptions);
         bool threw = false;
         try {
             runImport(reader, session);

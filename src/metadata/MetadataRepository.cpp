@@ -73,6 +73,8 @@ std::string MetadataRepository::quote(std::string_view identifier) const {
         result += '"';
         return result;
     }
+    // GeoPackage/SQLite: identifiers were created unquoted in lower case;
+    // plain references keep the catalog access simple.
     return std::string(identifier);
 }
 

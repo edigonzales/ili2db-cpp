@@ -6,6 +6,7 @@
 // specific PostGIS semantics stay here, never in the row encoders.
 
 #include "ili2db/db/DbValue.h"
+#include "ili2db/transfer/GeometryValueBinder.h"
 #include "ili2db/transfer/ImportTypes.h"
 
 #include <cstddef>
@@ -14,9 +15,9 @@
 namespace ili2db {
 namespace postgres {
 
-class PostgisGeometryBinder final {
+class PostgisGeometryBinder final : public transfer::GeometryValueBinder {
 public:
-    db::DbValue bind(const transfer::GeometryValue& geometry) const;
+    db::DbValue bind(const transfer::GeometryValue& geometry) const override;
 
     /// SQL expression for one INSERT parameter, e.g.
     /// "ST_SetSRID(ST_GeomFromWKB($3), 21781)".

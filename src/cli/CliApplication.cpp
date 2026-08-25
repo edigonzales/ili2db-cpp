@@ -14,6 +14,7 @@
 #include "ili2db/postgres/PgIdGenerator.h"
 #include "ili2db/postgres/PgImportMetadataWriter.h"
 #include "ili2db/postgres/PostgresDialect.h"
+#include "ili2db/postgres/PostgisGeometryBinder.h"
 #include "ili2db/postgres/PostgisSupport.h"
 #include "ili2db/schema/SchemaLowerer.h"
 #include "ili2db/transfer/EventImporter.h"
@@ -21,6 +22,20 @@
 #include "ili2db/transfer/ImportSession.h"
 #include "iox/ilic/IlicModelIndex.h"
 #include "iox/Writer.h"
+#endif
+#if ILI2DB_ENABLE_GPKG
+#include "ili2db/gpkg/GeoPackageCatalogWriter.h"
+#include "ili2db/gpkg/GeoPackageDialect.h"
+#include "ili2db/gpkg/GeoPackageInitializer.h"
+#include "ili2db/gpkg/GpkgGeometryBinder.h"
+#include "ili2db/gpkg/GpkgIdGenerator.h"
+#include "ili2db/gpkg/GpkgImportMetadataWriter.h"
+#include "ili2db/gpkg/SqliteConnection.h"
+#include "ili2db/metadata/MetadataRepository.h"
+#include "ili2db/schema/SchemaLowerer.h"
+#include "ili2db/transfer/EventImporter.h"
+#include "ili2db/transfer/ImportSession.h"
+#include "iox/ilic/IlicModelIndex.h"
 #endif
 
 #include "ilic/Compiler.h"
@@ -101,13 +116,17 @@ void printBackendDoctorLine(std::FILE* out, BackendKind kind) {
     } else if (kind == BackendKind::GeoPackage) {
         std::fputs("  geopackage backend: ", out);
 #if ILI2DB_ENABLE_GPKG
-        std::fputs("flag enabled; implementation planned for phase 8\n", out);
+        std::fputs("ok (sqlite3)\n", out);
+        std::fputs("  gpkg file access: no file opened (use create-schema "
+                   "with --dbfile)\n",
+                   out);
 #else
-        std::fputs("not compiled in this build (implementation planned for "
-                   "phase 8; build with -DILI2DB_ENABLE_GPKG=ON)\n",
+        std::fputs("not compiled in this build (build with "
+                   "-DILI2DB_ENABLE_GPKG=ON)\n",
+                   out);
+        std::fputs("  gpkg file access: skipped (backend not compiled)\n",
                    out);
 #endif
-        std::fputs("  gpkg file access: skipped (backend not compiled)\n", out);
     }
 }
 
@@ -663,10 +682,12 @@ int runImport(const std::vector<std::string>& modelFiles,
     ili2db::transfer::ImportOptions importOptions;
     importOptions.datasetName = datasetName;
     ili2db::postgres::PgIdGenerator idGenerator(connection);
+    ili2db::postgres::PostgisGeometryBinder geometryBinder;
     ili2db::postgres::PgImportMetadataWriter metadataWriter(
         options.dbSchema);
     ili2db::transfer::ImportSession session(connection, dialect, catalog,
-                                            idGenerator, metadataWriter,
+                                            idGenerator, geometryBinder,
+                                            metadataWriter,
                                             importOptions);
     ili2db::transfer::EventImporter importer(session);
 
@@ -939,6 +960,288 @@ int runExport(const std::vector<std::string>& modelFiles,
 } // namespace
 #endif
 
+#if ILI2DB_ENABLE_GPKG
+namespace {
+
+std::string upperGeometryTypeName(ili2db::schema::GeometryKind kind) {
+    std::string name = ili2db::schema::geometryKindName(kind);
+    for (char& character : name) {
+        if (character >= 'a' && character <= 'z') {
+            character = static_cast<char>(character - 'a' + 'A');
+        }
+    }
+    return name;
+}
+
+int runGpkgCreateSchema(const std::vector<std::string>& modelFiles,
+                        const std::string& dbFile,
+                        const std::optional<ili2db::mapping::CrsBinding>&
+                            defaultCrs) {
+    if (modelFiles.empty() || dbFile.empty()) {
+        std::fprintf(stderr,
+                     "error: create-schema requires --model <file> and "
+                     "--dbfile <file.gpkg>\n");
+        return 2;
+    }
+
+    ilic::ModelCompilationInput input;
+    std::map<std::string, std::string> sourceContents;
+    for (const std::string& path : modelFiles) {
+        std::string content;
+        if (!readModelFile(path, content)) {
+            return 1;
+        }
+        sourceContents[path] = content;
+        input.sources.push_back({path, std::move(content), 0});
+        input.request.roots.push_back(path);
+    }
+    ilic::ModelCompilation compilation(std::move(input));
+    if (!compilation.success()) {
+        printCompilationDiagnostics(compilation);
+        return 1;
+    }
+
+    const ili2db::model::ModelView view(compilation.models());
+    ili2db::mapping::MappingOptions mappingOptions;
+    mappingOptions.defaultCrs = defaultCrs;
+    ili2db::mapping::MappingPlanner planner(
+        view, mappingOptions,
+        ili2db::mapping::geoPackageCapabilities());
+    const ili2db::mapping::MappingCatalog catalog =
+        ili2db::mapping::MappingCatalog::fromRelationalModel(planner.plan());
+    const ili2db::schema::SchemaLowerer lowerer(
+        ili2db::schema::Backend::GeoPackage);
+    const ili2db::schema::Schema schema =
+        lowerer.lower(catalog.relationalModel());
+
+    const bool existed = [&] {
+        std::ifstream probe(dbFile, std::ios::binary);
+        return probe.good();
+    }();
+
+    ili2db::gpkg::SqliteOptions sqliteOptions;
+    sqliteOptions.path = dbFile;
+    ili2db::gpkg::SqliteConnection connection =
+        ili2db::gpkg::SqliteConnection::open(sqliteOptions);
+    const ili2db::gpkg::GeoPackageInitializer initializer;
+    const ili2db::gpkg::GeoPackageDialect dialect;
+
+    if (existed) {
+        initializer.verifyExisting(connection);
+        auto cursor = connection.query(
+            "SELECT count(*) FROM sqlite_master WHERE type='table' AND "
+            "name NOT LIKE 'gpkg_%' AND name NOT LIKE 'sqlite_%'",
+            {});
+        if (cursor->next() && !cursor->isNull(0)) {
+            const ili2db::db::DbValue countValue = cursor->value(0);
+            const auto* count =
+                std::get_if<std::int64_t>(&countValue);
+            if (count != nullptr && *count > 0) {
+                std::fprintf(stderr,
+                             "error: the GeoPackage '%s' already contains "
+                             "data tables; refusing to create a schema "
+                             "over an existing container\n",
+                             dbFile.c_str());
+                return 1;
+            }
+        }
+    }
+
+    std::size_t dataTables = 0;
+    for (const ili2db::schema::Table& table : schema.tables) {
+        if (table.name.name().rfind("t_ili2db_", 0) != 0) {
+            ++dataTables;
+        }
+    }
+
+    std::unique_ptr<ili2db::db::Transaction> transaction =
+        connection.beginTransaction();
+    if (!existed) {
+        initializer.initialize(connection);
+    }
+    connection.execute("PRAGMA foreign_keys = ON");
+    for (const ili2db::schema::SqlStatement& statement :
+         dialect.renderCreate(schema)) {
+        connection.execute(statement.sql);
+    }
+
+    // Container metadata: features/attributes + geometry columns +
+    // SRS rows + non-linear extension registrations (05 §6.5/§6.4).
+    const ili2db::gpkg::GeoPackageCatalogWriter catalogWriter;
+    for (const ili2db::schema::Table& table : schema.tables) {
+        if (table.name.name().rfind("t_ili2db_", 0) == 0 ||
+            !table.mappingId.has_value()) {
+            continue;
+        }
+        bool hasGeometry = false;
+        std::optional<int> srsId;
+        for (const ili2db::schema::Column& column : table.columns) {
+            const auto* geometry =
+                std::get_if<ili2db::schema::GeometryType>(&column.type);
+            if (geometry != nullptr) {
+                hasGeometry = true;
+                if (!srsId.has_value()) {
+                    srsId = geometry->srid;
+                }
+            }
+        }
+        catalogWriter.registerTable(
+            connection, table.name.name(),
+            hasGeometry ? "features" : "attributes", table.name.name(),
+            srsId.value_or(0));
+        for (const ili2db::schema::Column& column : table.columns) {
+            const auto* geometry =
+                std::get_if<ili2db::schema::GeometryType>(&column.type);
+            if (geometry == nullptr) {
+                continue;
+            }
+            catalogWriter.registerGeometry(
+                connection, table.name.name(), column.name.name(),
+                upperGeometryTypeName(geometry->kind), geometry->srid,
+                geometry->dimension);
+        }
+    }
+
+    std::vector<ili2db::metadata::StoredModelSource> modelSources;
+    for (const ilic::CompiledModel& compiled :
+         compilation.result().models) {
+        if (compiled.uri == "INTERLIS" || compiled.uri.empty()) {
+            continue;
+        }
+        ili2db::metadata::StoredModelSource source;
+        source.uri = compiled.uri;
+        source.modelName = compiled.name;
+        source.iliVersion = compiled.iliVersion;
+        const auto content = sourceContents.find(compiled.uri);
+        if (content != sourceContents.end()) {
+            source.content = content->second;
+        }
+        modelSources.push_back(std::move(source));
+    }
+    const ili2db::metadata::MetadataRepository repository(
+        ili2db::metadata::MetadataDialect::GeoPackage, "");
+    repository.writeMapping(connection, catalog, modelSources);
+    transaction->commit();
+
+    std::printf("schema created in '%s': %zu data tables\n",
+                dbFile.c_str(), dataTables);
+    return 0;
+}
+
+int runGpkgImport(const std::vector<std::string>& modelFiles,
+                  const std::string& dbFile,
+                  const std::optional<std::string>& datasetName,
+                  const std::string& xtfPath,
+                  const std::optional<ili2db::mapping::CrsBinding>&
+                      defaultCrs) {
+    if (modelFiles.empty() || dbFile.empty() || xtfPath.empty()) {
+        std::fprintf(stderr,
+                     "error: import requires --model <file>, --dbfile "
+                     "<file.gpkg> and an XTF file\n");
+        return 2;
+    }
+
+    ilic::ModelCompilationInput input;
+    for (const std::string& path : modelFiles) {
+        std::string content;
+        if (!readModelFile(path, content)) {
+            return 1;
+        }
+        input.sources.push_back({path, std::move(content), 0});
+        input.request.roots.push_back(path);
+    }
+    ilic::ModelCompilation compilation(std::move(input));
+    if (!compilation.success()) {
+        printCompilationDiagnostics(compilation);
+        return 1;
+    }
+    const ili2db::model::ModelView view(compilation.models());
+    ili2db::mapping::MappingOptions mappingOptions;
+    mappingOptions.defaultCrs = defaultCrs;
+    ili2db::mapping::MappingPlanner planner(
+        view, mappingOptions,
+        ili2db::mapping::geoPackageCapabilities());
+    const ili2db::mapping::MappingCatalog catalog =
+        ili2db::mapping::MappingCatalog::fromRelationalModel(planner.plan());
+
+    ili2db::gpkg::SqliteOptions sqliteOptions;
+    sqliteOptions.path = dbFile;
+    ili2db::gpkg::SqliteConnection connection =
+        ili2db::gpkg::SqliteConnection::open(sqliteOptions);
+    const ili2db::gpkg::GeoPackageDialect dialect;
+    connection.execute("PRAGMA foreign_keys = ON");
+
+    std::ifstream xtfInput(xtfPath, std::ios::binary);
+    if (!xtfInput) {
+        std::fprintf(stderr, "error: cannot read XTF file '%s'\n",
+                     xtfPath.c_str());
+        return 1;
+    }
+
+    iox::ilic::IlicXtfReaderOptions readerOptions;
+    readerOptions.xtf.sourceName = xtfPath;
+    readerOptions.rejectUnknownTopics = true;
+    readerOptions.rejectUnknownClasses = true;
+    readerOptions.rejectUnknownProperties = false;
+    iox::ilic::IlicXtfReader reader(compilation.models(), readerOptions);
+
+    ili2db::transfer::ImportOptions importOptions;
+    importOptions.datasetName = datasetName;
+    ili2db::gpkg::GpkgIdGenerator idGenerator(connection, catalog);
+    ili2db::gpkg::GpkgGeometryBinder geometryBinder;
+    ili2db::gpkg::GpkgImportMetadataWriter metadataWriter;
+    ili2db::transfer::ImportSession session(connection, dialect, catalog,
+                                            idGenerator, geometryBinder,
+                                            metadataWriter, importOptions);
+    ili2db::transfer::EventImporter importer(session);
+
+    try {
+        char buffer[64 * 1024];
+        while (!reader.isFinished()) {
+            const iox::ReadOutcome outcome = reader.next();
+            switch (outcome.progress) {
+            case iox::ReaderProgress::Event:
+                importer.accept(*outcome.event);
+                break;
+            case iox::ReaderProgress::NeedInput:
+                xtfInput.read(buffer, sizeof(buffer));
+                if (xtfInput.gcount() > 0) {
+                    reader.feed(iox::ByteView(
+                        reinterpret_cast<const std::uint8_t*>(buffer),
+                        static_cast<std::size_t>(xtfInput.gcount())));
+                } else {
+                    reader.finish();
+                }
+                break;
+            case iox::ReaderProgress::End:
+                break;
+            }
+        }
+    } catch (const ili2db::Ili2dbError&) {
+        session.rollback();
+        throw;
+    }
+
+    if (session.state() !=
+        ili2db::transfer::ImportState::Finished) {
+        session.rollback();
+        std::fprintf(stderr,
+                     "error: transfer ended without a proper end event\n");
+        return 1;
+    }
+    const ili2db::transfer::ImportReport report = session.report();
+    std::printf("imported %llu objects in %llu baskets into '%s' "
+                "(%llu ms)\n",
+                static_cast<unsigned long long>(report.objects),
+                static_cast<unsigned long long>(report.baskets),
+                dbFile.c_str(),
+                static_cast<unsigned long long>(report.duration.count()));
+    return 0;
+}
+
+} // namespace
+#endif
+
 int CliApplication::run(int argc, char** argv) {
     const std::string program = programBasename(argc > 0 ? argv[0] : nullptr);
 
@@ -1019,11 +1322,59 @@ int CliApplication::run(int argc, char** argv) {
 
     if (command == "create-schema" || command == "--schemaimport") {
         if (backend_ == BackendKind::GeoPackage) {
+#if !ILI2DB_ENABLE_GPKG
             std::fprintf(stderr,
-                         "error: the GeoPackage backend is implemented in "
-                         "phase 8; create-schema currently requires "
-                         "PostgreSQL/PostGIS\n");
+                         "error: this build has no GeoPackage support "
+                         "compiled in (build with "
+                         "-DILI2DB_ENABLE_GPKG=ON)\n");
             return 2;
+#else
+            std::vector<std::string> models;
+            std::string dbFile;
+            std::optional<std::string> defaultCrs;
+            for (int i = 2; i < argc; ++i) {
+                const std::string_view option = argv[i];
+                if (option == "--model" && i + 1 < argc) {
+                    models.emplace_back(argv[++i]);
+                } else if (option.rfind("--model=", 0) == 0) {
+                    models.emplace_back(option.substr(8));
+                } else if (option == "--dbfile" && i + 1 < argc) {
+                    dbFile = argv[++i];
+                } else if (option.rfind("--dbfile=", 0) == 0) {
+                    dbFile = std::string(option.substr(9));
+                } else if (option == "--default-crs" && i + 1 < argc) {
+                    defaultCrs = std::string(argv[++i]);
+                } else if (option.rfind("--default-crs=", 0) == 0) {
+                    defaultCrs = std::string(option.substr(14));
+                } else {
+                    std::fprintf(stderr, "%s: unknown option '%s'\n",
+                                 program.c_str(), argv[i]);
+                    std::fprintf(stderr, "Run '%s help' for usage.\n",
+                                 program.c_str());
+                    return kExitUnknownCommand;
+                }
+            }
+            std::optional<ili2db::mapping::CrsBinding> crs;
+            if (defaultCrs.has_value()) {
+                ili2db::mapping::CrsBinding binding;
+                if (!parseCrsOption(*defaultCrs, binding)) {
+                    std::fprintf(stderr,
+                                 "error: --default-crs expects "
+                                 "AUTHORITY:code (e.g. EPSG:21781), got "
+                                 "'%s'\n",
+                                 defaultCrs->c_str());
+                    return 2;
+                }
+                crs = binding;
+            }
+            try {
+                return runGpkgCreateSchema(models, dbFile, crs);
+            } catch (const ili2db::Ili2dbError& error) {
+                std::fprintf(stderr, "error: %s (%s)\n", error.what(),
+                             ili2db::errorCodeName(error.code()));
+                return 1;
+            }
+#endif
         }
 #if !ILI2DB_ENABLE_POSTGRES
         std::fprintf(stderr,
@@ -1126,11 +1477,73 @@ int CliApplication::run(int argc, char** argv) {
 
     if (command == "import" || command == "--import") {
         if (backend_ == BackendKind::GeoPackage) {
+#if !ILI2DB_ENABLE_GPKG
             std::fprintf(stderr,
-                         "error: the GeoPackage backend is implemented in "
-                         "phase 8; import currently requires "
-                         "PostgreSQL/PostGIS\n");
+                         "error: this build has no GeoPackage support "
+                         "compiled in (build with "
+                         "-DILI2DB_ENABLE_GPKG=ON)\n");
             return 2;
+#else
+            std::vector<std::string> models;
+            std::string dbFile;
+            std::optional<std::string> datasetName;
+            std::optional<std::string> defaultCrs;
+            std::string xtfPath;
+            for (int i = 2; i < argc; ++i) {
+                const std::string_view option = argv[i];
+                if (option == "--model" && i + 1 < argc) {
+                    models.emplace_back(argv[++i]);
+                } else if (option.rfind("--model=", 0) == 0) {
+                    models.emplace_back(option.substr(8));
+                } else if (option == "--dbfile" && i + 1 < argc) {
+                    dbFile = argv[++i];
+                } else if (option.rfind("--dbfile=", 0) == 0) {
+                    dbFile = std::string(option.substr(9));
+                } else if (option == "--dataset" && i + 1 < argc) {
+                    datasetName = std::string(argv[++i]);
+                } else if (option.rfind("--dataset=", 0) == 0) {
+                    datasetName = std::string(option.substr(10));
+                } else if (option == "--default-crs" && i + 1 < argc) {
+                    defaultCrs = std::string(argv[++i]);
+                } else if (option.rfind("--default-crs=", 0) == 0) {
+                    defaultCrs = std::string(option.substr(14));
+                } else if (!option.empty() && option[0] == '-') {
+                    std::fprintf(stderr, "%s: unknown option '%s'\n",
+                                 program.c_str(), argv[i]);
+                    std::fprintf(stderr, "Run '%s help' for usage.\n",
+                                 program.c_str());
+                    return kExitUnknownCommand;
+                } else {
+                    if (!xtfPath.empty()) {
+                        std::fprintf(stderr,
+                                     "error: exactly one XTF file is "
+                                     "allowed\n");
+                        return 2;
+                    }
+                    xtfPath = argv[i];
+                }
+            }
+            std::optional<ili2db::mapping::CrsBinding> crs;
+            if (defaultCrs.has_value()) {
+                ili2db::mapping::CrsBinding binding;
+                if (!parseCrsOption(*defaultCrs, binding)) {
+                    std::fprintf(stderr,
+                                 "error: --default-crs expects "
+                                 "AUTHORITY:code, got '%s'\n",
+                                 defaultCrs->c_str());
+                    return 2;
+                }
+                crs = binding;
+            }
+            try {
+                return runGpkgImport(models, dbFile, datasetName, xtfPath,
+                                     crs);
+            } catch (const ili2db::Ili2dbError& error) {
+                std::fprintf(stderr, "error: %s (%s)\n", error.what(),
+                             ili2db::errorCodeName(error.code()));
+                return 1;
+            }
+#endif
         }
 #if !ILI2DB_ENABLE_POSTGRES
         std::fprintf(stderr,
@@ -1254,9 +1667,9 @@ int CliApplication::run(int argc, char** argv) {
     if (command == "export" || command == "--export") {
         if (backend_ == BackendKind::GeoPackage) {
             std::fprintf(stderr,
-                         "error: the GeoPackage backend is implemented in "
-                         "phase 8; export currently requires "
-                         "PostgreSQL/PostGIS\n");
+                         "error: GeoPackage export is implemented in "
+                         "phase 9; create-schema and import are "
+                         "available\n");
             return 2;
         }
 #if !ILI2DB_ENABLE_POSTGRES

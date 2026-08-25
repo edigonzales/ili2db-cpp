@@ -152,6 +152,9 @@ Mappingkritische unbekannte Tags führen zu fail closed.
 
 ## 9. Operationen
 
+Stand Phase 8: PostgreSQL create/import/export vollständig (Phase 5–7),
+GeoPackage create/import (Phase 8), GeoPackage-Export folgt in Phase 9.
+
 | Operation | PostgreSQL | GeoPackage |
 |---|---|---|
 | inspect model | MVP | MVP |

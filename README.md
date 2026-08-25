@@ -91,12 +91,47 @@ Ein Release ist nicht fertig, wenn nur „einfache Modelle“ funktionieren. Er 
 
 ## Implementierungsstatus
 
-Stand: 2026-08-24, **Phasen 0–7 abgeschlossen** (Repository, Build,
+Stand: 2026-08-25, **Phasen 0–8 abgeschlossen** (Repository, Build,
 Dependency-Canary, `ModelView`/Modellinspektion, RelationalModel für
 flache Klassen, vollständiger Mapping-Kern des smart2-v1-Profils,
 Geometrie und CRS im Mapping-Core, Schema-IR/Metadaten-Writer und
 PostgreSQL-Schemaerzeugung, PostgreSQL-Import, PostgreSQL-Export mit
-erstem vollständigen Roundtrip). Phasenplan: `06-implementation-phases.md`.
+erstem vollständigen Roundtrip, GeoPackage-Schema und -Import).
+Phasenplan: `06-implementation-phases.md`.
+
+### Phase 8 – GeoPackage Schema und Import
+
+Umgesetzt (Profile-Entscheide:
+`docs/decisions/ADR-0006-geopackage-runtime-phase8.md`):
+
+- **`ili2db::gpkg`-Backend**: `SqliteConnection` (sqlite3-C-API, PImpl,
+  Treiberfehler mit Originaltext), `GeoPackageDialect`
+  (SQLite-DDL/-DML, `INTEGER PRIMARY KEY AUTOINCREMENT`, Decimal
+  verlustfrei als TEXT), `GeoPackageInitializer` (GeoPackage-1.3-
+  Container: application_id/user_version, gpkg_system-Tabellen,
+  Fremddatei-Schutz), `GeoPackageCatalogWriter` (gpkg_contents/
+  gpkg_geometry_columns/gpkg_spatial_ref_sys/gpkg_extensions),
+  `GpkgGeometryBinder` (GeoPackageBinary-Blobs), `GpkgIdGenerator`
+  (deterministischer Zähler über Tabellen-Maxima),
+  `GpkgImportMetadataWriter`.
+- **`GeometryValueBinder`-Interface** in der Transfer-Schicht:
+  Backend-spezifisches Geometry-Binding (PostGIS-WKB vs.
+  GeoPackageBinary) ohne Mapping-Sonderlogik in den Encodern.
+- **Eine Geometriespalte pro Feature-Tabelle**: Secondary-Geometry-
+  Tabellen (T_Id = PK+FK, 1:1) werden vom ObjectRowEncoder als eigene
+  Zeilen geschrieben; der Import bleibt dieselbe Pipeline wie
+  PostgreSQL.
+- **Kurvengeometrie**: `gpkg_geometry_columns` mit erweiterten
+  Typnamen (COMPOUNDCURVE …) + `gpkg_extensions`-Registrierung
+  (`gpkg_geom_*`); der Arc-Roundtrip wurde mit GDAL/ogrinfo
+  unabhängig verifiziert (Kontrollpunkt exakt erhalten).
+- **`ili2gpkg create-schema` / `ili2gpkg import`** (--dbfile);
+  `ili2gpkg export` scheitert geschlossen (Phase 9).
+- Tests: `gpkg_import_test` (Container-Metadaten, Import,
+  Referenzen, Structures/Collections, verlustfreier Arc-Roundtrip,
+  verifyMapping), `run-gpkg-integration.sh` mit unabhängiger
+  Python-sqlite3-Strukturvalidierung, ogrinfo-Container- und
+  Kurvenvalidierung sowie Fremddatei-Schutz.
 
 ### Phase 7 – PostgreSQL Export und erster vollständiger Roundtrip
 
@@ -371,7 +406,7 @@ Umgesetzt:
   findbar (`test/consumer/`).
 
 Noch nicht umgesetzt (bewusst, folgt in späteren Phasen):
-GeoPackage-Runtime (Phase 8–9).
+GeoPackage-Export/Cross-Compatibility (Phase 9).
 
 ## Entwicklung: lokale CLI und Docker-PostGIS (ab Phase 5)
 

@@ -8,6 +8,7 @@
 
 #include "ili2db/transfer/DeferredReferenceQueue.h"
 #include "ili2db/transfer/GeometryBridge.h"
+#include "ili2db/transfer/GeometryValueBinder.h"
 #include "ili2db/transfer/IdentityMap.h"
 #include "ili2db/transfer/ImportTypes.h"
 #include "ili2db/transfer/ValueCodec.h"
@@ -30,7 +31,8 @@ public:
                         IdGenerator& idGenerator,
                         const IdentityMap& identities,
                         DeferredReferenceQueue& deferred,
-                        GeometryBridge& geometryBridge);
+                        GeometryBridge& geometryBridge,
+                        GeometryValueBinder& geometryBinder);
 
     /// Encodes every instance of the structure attribute `mapping` of
     /// `owner` plus all nested structures/collections recursively. Rows
@@ -56,6 +58,7 @@ private:
     const IdentityMap& identities_;
     DeferredReferenceQueue& deferred_;
     GeometryBridge& geometryBridge_;
+    GeometryValueBinder& geometryBinder_;
 };
 
 } // namespace transfer

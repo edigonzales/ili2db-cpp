@@ -9,6 +9,7 @@
 
 #include "ili2db/transfer/DeferredReferenceQueue.h"
 #include "ili2db/transfer/GeometryBridge.h"
+#include "ili2db/transfer/GeometryValueBinder.h"
 #include "ili2db/transfer/IdentityMap.h"
 #include "ili2db/transfer/ImportTypes.h"
 #include "ili2db/transfer/ValueCodec.h"
@@ -29,6 +30,7 @@ public:
     ObjectRowEncoder(const mapping::MappingCatalog& catalog,
                      const ValueCodec& codec,
                      GeometryBridge& geometryBridge,
+                     GeometryValueBinder& geometryBinder,
                      IdGenerator& idGenerator,
                      const IdentityMap& identities,
                      DeferredReferenceQueue& deferred);
@@ -46,6 +48,7 @@ private:
     const mapping::MappingCatalog& catalog_;
     const ValueCodec& codec_;
     GeometryBridge& geometryBridge_;
+    GeometryValueBinder& geometryBinder_;
     IdGenerator& idGenerator_;
     const IdentityMap& identities_;
     DeferredReferenceQueue& deferred_;

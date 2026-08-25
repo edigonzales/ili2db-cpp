@@ -75,9 +75,12 @@ else()
     endif()
 endif()
 option(ILI2DB_ENABLE_GPKG
-    "Enable the GeoPackage/SQLite backend (implementation planned for phase 8)"
-    OFF
+    "Enable the GeoPackage/SQLite backend"
+    ${_ili2db_is_top_level}
 )
+if(ILI2DB_ENABLE_GPKG AND NOT SQLite3_FOUND)
+    find_package(SQLite3 REQUIRED)
+endif()
 option(ILI2DB_WARNINGS_AS_ERRORS
     "Treat ili2db-cpp warnings as errors"
     OFF
@@ -232,12 +235,25 @@ target_link_libraries(ili2db-geometry PUBLIC
 ili2db_set_warnings(ili2db-geometry)
 
 # ---------------------------------------------------------------------------
-# ili2db-gpkg — GeoPackageBinary codec (phase 4): pure byte codec, no
-# SQLite/database access; the gpkg backend itself follows in phase 8.
+# ili2db-gpkg — GeoPackage backend (phase 8): sqlite3 connection, dialect,
+# container initialization, catalog writer, geometry binder, id generator.
+# The pure byte codec from phase 4 stays free of any database access.
 # ---------------------------------------------------------------------------
-add_library(ili2db-gpkg STATIC
-    src/gpkg/GeoPackageGeometryCodec.cpp
-)
+if(ILI2DB_ENABLE_GPKG)
+    add_library(ili2db-gpkg STATIC
+        src/gpkg/GeoPackageGeometryCodec.cpp
+        src/gpkg/GeoPackageCatalogWriter.cpp
+        src/gpkg/GeoPackageDialect.cpp
+        src/gpkg/GeoPackageInitializer.cpp
+        src/gpkg/GpkgGeometryBinder.cpp
+        src/gpkg/GpkgIdGenerator.cpp
+        src/gpkg/SqliteConnection.cpp
+    )
+else()
+    add_library(ili2db-gpkg STATIC
+        src/gpkg/GeoPackageGeometryCodec.cpp
+    )
+endif()
 add_library(ili2db::gpkg ALIAS ili2db-gpkg)
 
 target_include_directories(ili2db-gpkg PUBLIC
@@ -245,6 +261,18 @@ target_include_directories(ili2db-gpkg PUBLIC
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 target_link_libraries(ili2db-gpkg PUBLIC ili2db::core)
+if(ILI2DB_ENABLE_GPKG)
+    target_link_libraries(ili2db-gpkg PUBLIC
+        ili2db::schema
+        ili2db::db
+        ili2db::transfer
+    )
+    target_link_libraries(ili2db-gpkg PRIVATE
+        ili2db::metadata
+        SQLite::SQLite3
+    )
+    target_include_directories(ili2db-gpkg PRIVATE ${SQLite3_INCLUDE_DIRS})
+endif()
 ili2db_set_warnings(ili2db-gpkg)
 
 # ---------------------------------------------------------------------------
@@ -394,6 +422,15 @@ if(ILI2DB_BUILD_CLI)
         target_link_libraries(ili2db-cli-common PRIVATE
             ili2db::schema
             ili2db::postgres
+            ili2db::metadata
+            ili2db::transfer
+            iox::ilic
+            iox::xtf)
+    endif()
+    if(ILI2DB_ENABLE_GPKG)
+        target_link_libraries(ili2db-cli-common PRIVATE
+            ili2db::schema
+            ili2db::gpkg
             ili2db::metadata
             ili2db::transfer
             iox::ilic

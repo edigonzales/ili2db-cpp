@@ -35,13 +35,15 @@ using rowenc::unsupported;
 StructureRowEncoder::StructureRowEncoder(
     const mapping::MappingCatalog& catalog, const ValueCodec& codec,
     IdGenerator& idGenerator, const IdentityMap& identities,
-    DeferredReferenceQueue& deferred, GeometryBridge& geometryBridge)
+    DeferredReferenceQueue& deferred, GeometryBridge& geometryBridge,
+    GeometryValueBinder& geometryBinder)
     : catalog_(catalog),
       codec_(codec),
       idGenerator_(idGenerator),
       identities_(identities),
       deferred_(deferred),
-      geometryBridge_(geometryBridge) {}
+      geometryBridge_(geometryBridge),
+      geometryBinder_(geometryBinder) {}
 
 void StructureRowEncoder::encode(
     const iox::IomObject& owner, const mapping::StructureMapping& mapping,
@@ -206,8 +208,7 @@ void StructureRowEncoder::encodeRow(
                 const transfer::GeometryValue converted =
                     geometryBridge_.toDatabaseGeometry(*geometryObject,
                                                        *geometry);
-                value = db::DbValue{db::GeometryDbValue{
-                    converted.wkb, converted.srid}};
+                value = geometryBinder_.bind(converted);
             }
         }
         mutation.values.emplace_back(column.id, std::move(value));

@@ -26,6 +26,7 @@
 #endif
 #if ILI2DB_HAS_POSTGRES
 #include "ili2db/postgres/PostgresDialect.h"
+#include "ili2db/postgres/PostgisGeometryBinder.h"
 #endif
 
 namespace {
@@ -80,9 +81,10 @@ void testFlatEncoding(ili2db::test::TestContext& context) {
     GeometryBridge bridge;
     ili2db::transfer::IdentityMap identities;
     ili2db::transfer::DeferredReferenceQueue deferred;
+    ili2db::postgres::PostgisGeometryBinder geometryBinder;
     TestIdGenerator idGenerator;
-    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator,
-                                   identities, deferred);
+    const ObjectRowEncoder encoder(catalog, codec, bridge, geometryBinder,
+                                   idGenerator, identities, deferred);
 
     iox::IomObject object(iox::IomName("Flat.Objects.Sample"),
                           std::string("tid-1"));
@@ -152,9 +154,10 @@ void testMissingPropertyBindsNull(ili2db::test::TestContext& context) {
     GeometryBridge bridge;
     ili2db::transfer::IdentityMap identities;
     ili2db::transfer::DeferredReferenceQueue deferred;
+    ili2db::postgres::PostgisGeometryBinder geometryBinder;
     TestIdGenerator idGenerator;
-    const ObjectRowEncoder encoder(catalog, codec, bridge, idGenerator,
-                                   identities, deferred);
+    const ObjectRowEncoder encoder(catalog, codec, bridge, geometryBinder,
+                                   idGenerator, identities, deferred);
 
     iox::IomObject object(iox::IomName("Flat.Objects.Sample"),
                           std::string("tid-2"));

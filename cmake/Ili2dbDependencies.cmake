@@ -273,6 +273,18 @@ function(ili2db_check_module_dependencies)
             endforeach()
         endif()
     endif()
+    if(TARGET ili2db-gpkg)
+        get_target_property(_ili2db_gpkg_links ili2db-gpkg INTERFACE_LINK_LIBRARIES)
+        if(_ili2db_gpkg_links AND
+           NOT _ili2db_gpkg_links STREQUAL "INTERFACE_LINK_LIBRARIES-NOTFOUND")
+            foreach(_ili2db_link ${_ili2db_gpkg_links})
+                if(_ili2db_link MATCHES "pq|postgres")
+                    list(APPEND _ili2db_violations
+                        "ili2db-gpkg links ${_ili2db_link} (forbidden: postgres)")
+                endif()
+            endforeach()
+        endif()
+    endif()
     if(TARGET ili2db-transfer)
         get_target_property(_ili2db_tf_links ili2db-transfer INTERFACE_LINK_LIBRARIES)
         if(_ili2db_tf_links AND

@@ -14,6 +14,7 @@
 #include "ili2db/postgres/PgIdGenerator.h"
 #include "ili2db/postgres/PgImportMetadataWriter.h"
 #include "ili2db/postgres/PostgresDialect.h"
+#include "ili2db/postgres/PostgisGeometryBinder.h"
 #include "ili2db/postgres/PostgisSupport.h"
 #include "ili2db/schema/SchemaLowerer.h"
 #include "ili2db/transfer/EventImporter.h"
@@ -294,8 +295,9 @@ void importXtf(ili2db::postgres::PgConnection& connection,
     options.datasetName = "roundtrip";
     ili2db::postgres::PgIdGenerator idGenerator(connection);
     ili2db::postgres::PgImportMetadataWriter metadataWriter(schema);
+    ili2db::postgres::PostgisGeometryBinder geometryBinder;
     ImportSession session(connection, dialect, setup.catalog, idGenerator,
-                          metadataWriter, options);
+                          geometryBinder, metadataWriter, options);
     EventImporter importer(session);
     while (!reader.isFinished()) {
         const iox::ReadOutcome outcome = reader.next();

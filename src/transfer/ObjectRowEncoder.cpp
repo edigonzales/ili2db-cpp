@@ -40,11 +40,13 @@ using rowenc::unsupported;
 
 ObjectRowEncoder::ObjectRowEncoder(
     const mapping::MappingCatalog& catalog, const ValueCodec& codec,
-    GeometryBridge& geometryBridge, IdGenerator& idGenerator,
-    const IdentityMap& identities, DeferredReferenceQueue& deferred)
+    GeometryBridge& geometryBridge, GeometryValueBinder& geometryBinder,
+    IdGenerator& idGenerator, const IdentityMap& identities,
+    DeferredReferenceQueue& deferred)
     : catalog_(catalog),
       codec_(codec),
       geometryBridge_(geometryBridge),
+      geometryBinder_(geometryBinder),
       idGenerator_(idGenerator),
       identities_(identities),
       deferred_(deferred) {}
@@ -238,8 +240,7 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                     const GeometryValue converted =
                         geometryBridge_.toDatabaseGeometry(
                             *geometryObject, *geometry);
-                    value = db::DbValue{db::GeometryDbValue{
-                        converted.wkb, converted.srid}};
+                    value = geometryBinder_.bind(converted);
                 }
             }
 
@@ -252,7 +253,8 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
     // tables of the class's chain; nested instances recurse from there.
     const StructureRowEncoder structures(catalog_, codec_, idGenerator_,
                                          identities_, deferred_,
-                                         geometryBridge_);
+                                         geometryBridge_,
+                                         geometryBinder_);
     const CollectionRowEncoder collections(catalog_, codec_, idGenerator_,
                                            identities_, deferred_);
 
@@ -292,6 +294,67 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                                    context, mutations);
             }
         }
+    }
+
+    // Secondary geometry tables (backends with one geometry column per
+    // feature table): one 1:1 row per additional geometry property,
+    // sharing the object's t_id.
+    for (const mapping::PropertyMapping& property :
+         catalog_.relationalModel().properties()) {
+        const auto* geometry =
+            std::get_if<mapping::GeometryMapping>(&property);
+        if (geometry == nullptr) {
+            continue;
+        }
+        const std::string owner =
+            geometry->property.value.substr(
+                0, geometry->property.value.find_last_of('.'));
+        if (chainClasses.count(owner) == 0 ||
+            chainTables.count(geometry->table.value) != 0) {
+            continue;
+        }
+        const TableMapping& table = catalog_.table(geometry->table);
+        if (table.kind != mapping::TableKind::SecondaryGeometry) {
+            continue;
+        }
+        const std::string name = propertyShortName(geometry->property.value);
+        if (object.valueCount(name) == 0) {
+            continue;
+        }
+        RowMutation mutation;
+        mutation.table = geometry->table;
+        const auto geometryObject = object.object(name, 0);
+        if (!geometryObject.has_value()) {
+            transferError("geometry value is not an object", object);
+        }
+        const GeometryValue converted = geometryBridge_.toDatabaseGeometry(
+            *geometryObject, *geometry);
+        for (const ColumnMapping& column : table.columns) {
+            db::DbValue value = db::Null{};
+            if (const auto* system =
+                    std::get_if<SystemColumnSource>(&column.source)) {
+                switch (system->kind) {
+                case SystemColumnKind::InternalId:
+                    value = db::DbValue{identity.sqlId};
+                    break;
+                case SystemColumnKind::BasketId:
+                    value = db::DbValue{context.basketSqlId};
+                    break;
+                default:
+                    transferError("unexpected column in secondary "
+                                  "geometry table",
+                                  object);
+                }
+            } else if (column.id == geometry->column) {
+                value = geometryBinder_.bind(converted);
+            } else {
+                transferError("unexpected column in secondary geometry "
+                              "table",
+                              object);
+            }
+            mutation.values.emplace_back(column.id, std::move(value));
+        }
+        mutations.push_back(std::move(mutation));
     }
 
     // Embedded associations: the container object carries association
@@ -369,7 +432,10 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                     }
                 } else if constexpr (std::is_same_v<
                                          T, mapping::GeometryMapping>) {
-                    if (chainTables.count(alternative.table.value) != 0) {
+                    const std::string owner =
+                        alternative.property.value.substr(
+                            0, alternative.property.value.find_last_of('.'));
+                    if (chainClasses.count(owner) != 0) {
                         addKnown(alternative.property);
                     }
                 }

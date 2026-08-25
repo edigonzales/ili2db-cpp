@@ -15,6 +15,9 @@ function(ili2db_configure_packaging)
     set(_ili2db_install_targets
         ili2db-core ili2db-model ili2db-mapping ili2db-schema ili2db-db
         ili2db-metadata ili2db-transfer)
+    if(ILI2DB_ENABLE_GPKG)
+        list(APPEND _ili2db_install_targets ili2db-gpkg)
+    endif()
     if(ILI2DB_ENABLE_POSTGRES)
         list(APPEND _ili2db_install_targets ili2db-postgres)
     endif()
@@ -31,6 +34,9 @@ function(ili2db_configure_packaging)
     set_target_properties(ili2db-db PROPERTIES EXPORT_NAME db)
     set_target_properties(ili2db-metadata PROPERTIES EXPORT_NAME metadata)
     set_target_properties(ili2db-transfer PROPERTIES EXPORT_NAME transfer)
+    if(ILI2DB_ENABLE_GPKG)
+        set_target_properties(ili2db-gpkg PROPERTIES EXPORT_NAME gpkg)
+    endif()
     if(ILI2DB_ENABLE_POSTGRES)
         set_target_properties(ili2db-postgres PROPERTIES EXPORT_NAME postgres)
     endif()
@@ -103,13 +109,22 @@ function(ili2db_configure_packaging)
         set_tests_properties(ili2db_installed_package_consumer PROPERTIES
             LABELS "packaging"
         )
+        set(_ili2db_consumer_env "")
         if(ILI2DB_ENABLE_POSTGRES)
             # The installed ili2dbConfig.cmake calls find_dependency(PostgreSQL);
             # forward the libpq hints to the consumer configuration.
-            set_tests_properties(ili2db_installed_package_consumer PROPERTIES
-                ENVIRONMENT
-                "ILI2DB_CONSUMER_POSTGRESQL_ROOT=${ILI2DB_POSTGRESQL_ROOT}\;ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE=${PostgreSQL_EXECUTABLE}"
-            )
+            set(_ili2db_consumer_env
+                "ILI2DB_CONSUMER_POSTGRESQL_ROOT=${ILI2DB_POSTGRESQL_ROOT}\;ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE=${PostgreSQL_EXECUTABLE}")
         endif()
+        if(ILI2DB_ENABLE_GPKG)
+            if(NOT _ili2db_consumer_env STREQUAL "")
+                set(_ili2db_consumer_env
+                    "${_ili2db_consumer_env}\;")
+            endif()
+            set(_ili2db_consumer_env
+                "${_ili2db_consumer_env}ILI2DB_CONSUMER_SQLITE3_ROOT=${SQLite3_ROOT}")
+        endif()
+        set_tests_properties(ili2db_installed_package_consumer PROPERTIES
+            ENVIRONMENT "${_ili2db_consumer_env}")
     endif()
 endfunction()

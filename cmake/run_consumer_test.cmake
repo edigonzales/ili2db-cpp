@@ -112,6 +112,11 @@ if(DEFINED ENV{ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE} AND
     list(APPEND _ili2db_configure_command
         "-DPostgreSQL_EXECUTABLE=$ENV{ILI2DB_CONSUMER_POSTGRESQL_EXECUTABLE}")
 endif()
+if(DEFINED ENV{ILI2DB_CONSUMER_SQLITE3_ROOT} AND
+   NOT "$ENV{ILI2DB_CONSUMER_SQLITE3_ROOT}" STREQUAL "")
+    list(APPEND _ili2db_configure_command
+        "-DSQLite3_ROOT=$ENV{ILI2DB_CONSUMER_SQLITE3_ROOT}")
+endif()
 
 execute_process(
     COMMAND ${_ili2db_configure_command}
