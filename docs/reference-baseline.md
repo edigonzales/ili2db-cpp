@@ -88,7 +88,17 @@ find_package(ili2db CONFIG REQUIRED)
 `ili2db::core` ist frei von externen Abhängigkeiten und kann ohne diese
 Bereitstellung konsumiert werden.
 
-## 4. Upgrade-Regel
+## 4. vcpkg-Registry und Binary Cache
+
+`vcpkg.json` erklärt `iox-cpp[ilic]` als Paketabhängigkeit. Die gemeinsame
+Registry wird in `vcpkg-configuration.json` einmalig konfiguriert und umfasst
+`ilic` und `iox-cpp`; Expat und yyjson kommen aus der gepinnten vcpkg-
+Standardregistry. Der eingetragene Registry-Baseline-Commit muss nach der
+ersten iox-Publikation auf den von `iox-cpp` ausgegebenen unveränderlichen
+Commit aktualisiert werden. Danach benötigen Downstream-Builds keine eigenen
+Overlay-Ports mehr.
+
+## 5. Upgrade-Regel
 
 Ein Upgrade von ilic/iox ist ein eigener, bewusster Schritt
 (`11-source-baseline.md` §6):
