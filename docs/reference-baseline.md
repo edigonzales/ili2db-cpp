@@ -28,8 +28,8 @@ Versionen (via `project(... VERSION ...)` der Dependencies):
 `cmake/Ili2dbDependencies.cmake` löst die Dependencies in dieser Reihenfolge:
 
 1. `ILI2DB_USE_SYSTEM_PACKAGES=ON` → `find_package(ilic CONFIG REQUIRED)` und
-   `find_package(iox CONFIG REQUIRED)`. Opt-in, weil iox-cpp derzeit **keine
-   Installregeln und kein CMake-Package** publiziert.
+   `find_package(iox CONFIG REQUIRED)`. Dieser Modus nutzt die installierten
+   vcpkg-Pakete und vermeidet das erneute Kompilieren von iox und ilic.
 2. `ILIC_SOURCE_DIR` / `IOX_SOURCE_DIR` (lokale Checkouts, read-only) →
    `add_subdirectory(EXCLUDE_FROM_ALL)`.
 3. Sonst kontrollierter FetchContent-Fallback auf den gepinnten Commits.
@@ -57,10 +57,17 @@ dupliziert.
 `find_package(ili2db CONFIG REQUIRED)` liefert `ili2db::core`,
 `ili2db::model`, `ili2db::mapping`, `ili2db::cli-common` (plus Executables).
 
-Da iox-cpp kein CMake-Package publiziert, referenziert das installierte
-Package die Dependency-Targets `ilic::core` / `iox::ilic` **namentlich**.
-Ein Consumer stellt sie vor `find_package(ili2db)` selbst bereit — exakt wie
-der Build von ili2db-cpp selbst (siehe `test/consumer/CMakeLists.txt`):
+Das installierte Package referenziert die Dependency-Targets `ilic::core` /
+`iox::ilic` **namentlich** und lädt sie über `find_dependency`, sofern sie nicht
+bereits als Source-Targets vorhanden sind. Ein Consumer mit vcpkg benötigt
+dadurch nur die Registry und:
+
+```cmake
+find_package(ili2db CONFIG REQUIRED)
+```
+
+Ohne vcpkg bleibt der kontrollierte Source-Consumer-Fallback erhalten (siehe
+`test/consumer/CMakeLists.txt`):
 
 ```cmake
 include(FetchContent)

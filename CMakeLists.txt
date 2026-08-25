@@ -168,8 +168,8 @@ if(NOT ILI2DB_ILIC_SOURCE_DIR STREQUAL "")
 endif()
 # ilic::core is referenced via $<BUILD_INTERFACE> because it is an in-tree
 # plain target that cannot be part of our export set. The installed
-# ili2dbConfig.cmake re-attaches the reference for consumers, who provision
-# ilic::core themselves (see Ili2dbPackaging.cmake).
+# ili2dbConfig.cmake resolves and re-attaches the installed dependency target
+# (see Ili2dbPackaging.cmake).
 target_link_libraries(ili2db-model PUBLIC
     ili2db::core
     "$<BUILD_INTERFACE:ilic::core>"
@@ -218,6 +218,12 @@ ili2db_set_warnings(ili2db-mapping)
 # ili2db-geometry — local WKB<->IOM codecs (phase 4): lossless curved
 # geometry, no GEOS, no database access. Depends on iox::core for IomObject.
 # ---------------------------------------------------------------------------
+add_library(ili2db-iox-core INTERFACE)
+add_library(ili2db::iox-core ALIAS ili2db-iox-core)
+target_link_libraries(ili2db-iox-core INTERFACE
+    "$<BUILD_INTERFACE:iox::core>"
+)
+
 add_library(ili2db-geometry STATIC
     src/geometry/IomToWkbConverter.cpp
     src/geometry/WkbToIomDecoder.cpp
@@ -230,8 +236,8 @@ target_include_directories(ili2db-geometry PUBLIC
 )
 target_link_libraries(ili2db-geometry PUBLIC
     ili2db::core
-    iox::core
 )
+target_link_libraries(ili2db-geometry PUBLIC ili2db::iox-core)
 ili2db_set_warnings(ili2db-geometry)
 
 # ---------------------------------------------------------------------------
@@ -363,8 +369,8 @@ target_link_libraries(ili2db-transfer PUBLIC
     ili2db::mapping
     ili2db::db
     ili2db::geometry
-    iox::core
 )
+target_link_libraries(ili2db-transfer PUBLIC ili2db::iox-core)
 ili2db_set_warnings(ili2db-transfer)
 
 # ---------------------------------------------------------------------------

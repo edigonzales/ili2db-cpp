@@ -4,9 +4,7 @@
 #
 # Resolution order:
 #   1. ILI2DB_USE_SYSTEM_PACKAGES=ON  -> find_package(ilic/iox CONFIG REQUIRED).
-#      Note: iox-cpp currently publishes no install rules, so an iox CMake
-#      package only exists if the consumer installs one itself. Therefore
-#      this mode is opt-in and the source-based fallback is the default.
+#      This mode is opt-in and the source-based fallback remains the default.
 #   2. ILIC_SOURCE_DIR / IOX_SOURCE_DIR  -> add_subdirectory (read-only use).
 #   3. FetchContent at the pinned baselines (Ili2dbBaseline.cmake).
 #

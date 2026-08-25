@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   build-and-test:
     name: ${{ matrix.name }}
@@ -33,3 +37,93 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
+
+  package-build:
+    name: Package dependency build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x64
+            os: ubuntu-24.04
+            triplet: x64-linux
+          - name: macos-arm64
+            os: macos-14
+            triplet: arm64-osx
+          - name: windows-x64
+            os: windows-2022
+            triplet: x64-windows
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure vcpkg environment
+        shell: bash
+        run: |
+          if [ -z "$VCPKG_INSTALLATION_ROOT" ]; then
+            echo "VCPKG_INSTALLATION_ROOT is not available on this runner" >&2
+            exit 1
+          fi
+          echo "VCPKG_TOOLCHAIN_PATH=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" >> "$GITHUB_ENV"
+
+      - name: Install Mono for NuGet
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if ! command -v mono >/dev/null 2>&1; then
+            if [[ "$RUNNER_OS" == "Linux" ]]; then
+              sudo apt-get update && sudo apt-get install --yes mono-complete
+            else
+              brew install mono
+            fi
+          fi
+
+      - name: Authenticate GitHub Packages (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          VCPKG_FEED_URL: https://nuget.pkg.github.com/edigonzales/index.json
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          nuget_path="$VCPKG_INSTALLATION_ROOT/vcpkg"
+          nuget_path="$($nuget_path fetch nuget | tail -n 1)"
+          mono "$nuget_path" sources add \
+            -Source "$VCPKG_FEED_URL" \
+            -StorePasswordInClearText \
+            -Name GitHubPackages \
+            -UserName "$GITHUB_ACTOR" \
+            -Password "$GITHUB_TOKEN"
+          mono "$nuget_path" setapikey "$GITHUB_TOKEN" -Source "$VCPKG_FEED_URL"
+
+      - name: Authenticate GitHub Packages (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          VCPKG_FEED_URL: https://nuget.pkg.github.com/edigonzales/index.json
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $nuget = (& "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" fetch nuget | Select-Object -Last 1)
+          & $nuget sources add -Source "$env:VCPKG_FEED_URL" -StorePasswordInClearText -Name GitHubPackages -UserName "$env:GITHUB_ACTOR" -Password "$env:GITHUB_TOKEN"
+          & $nuget setapikey "$env:GITHUB_TOKEN" -Source "$env:VCPKG_FEED_URL"
+
+      - name: Configure installed dependency mode
+        shell: bash
+        env:
+          VCPKG_BINARY_SOURCES: clear;nuget,https://nuget.pkg.github.com/edigonzales/index.json,read
+        run: >-
+          cmake -S . -B build/package
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_TOOLCHAIN_FILE="$VCPKG_TOOLCHAIN_PATH"
+          -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }}
+          -DILI2DB_USE_SYSTEM_PACKAGES=ON
+          -DILI2DB_BUILD_TESTS=ON
+          -DILI2DB_BUILD_CLI=OFF
+          -DILI2DB_ENABLE_INSTALL=ON
+          -DILI2DB_ENABLE_POSTGRES=OFF
+          -DILI2DB_ENABLE_GPKG=OFF
+
+      - name: Build installed dependency mode
+        run: cmake --build build/package --parallel
+
+      - name: Test installed dependency mode
+        run: ctest --test-dir build/package --output-on-failure
