@@ -18,7 +18,7 @@ Diese Commits bilden die aktuelle Phase-21-Packaging-Baseline und sind in
 Der ilic-Commit war zum Implementierungsstart der Remote-Head von `main`. Der
 iox-Commit stammt aus dem Packaging-Branch und muss vor der Veröffentlichung
 in `main` gemergt werden. Die lokalen Checkouts unter `../ilic-fork` und
-`../iox-cpp` stehen exakt auf diesen Commits.
+`../iox-cpp-github` stehen exakt auf diesen Commits.
 
 Versionen (via `project(... VERSION ...)` der Dependencies):
 
