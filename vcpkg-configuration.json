@@ -8,7 +8,7 @@
       "kind": "git",
       "repository": "https://github.com/edigonzales/ilic-fork.git",
       "reference": "vcpkg-registry",
-      "baseline": "0af93f25a27cff94b4d2fabaa302fbef56d703c2",
+      "baseline": "4c1fcfd5feec69019f2dd87b5f28390ff618b667",
       "packages": ["ilic", "iox-cpp"]
     }
   ]

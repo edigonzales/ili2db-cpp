@@ -1,10 +1,11 @@
 # Ili2dbBaseline.cmake — pinned dependency baselines for ili2db-cpp.
 #
-# These commits are normative. They correspond to the source baseline
-# recorded in 11-source-baseline.md and docs/reference-baseline.md:
+# These commits are normative. They correspond to the current Phase 21
+# packaging baseline recorded in docs/reference-baseline.md. The older
+# analysis snapshot in 11-source-baseline.md remains historical.
 #
-#   ilic-fork: 9dab599e98027208b5e168dcaaa8bd56906a67c2 (branch main)
-#   iox-cpp:   b06042be57a823dfb4af9735fbe6f692ea00ab81 (branch main)
+#   ilic-fork: e901af64247082b5164252b675d87bd7a2aa829d
+#   iox-cpp:   c82fd5f5a2cd8c1a06eef7b98f492055fb954460
 #
 # Do not upgrade silently. An upgrade is its own change with:
 #   1. a public API check against 08-class-and-api-specification.md,
@@ -13,8 +14,8 @@
 
 include_guard(GLOBAL)
 
-set(ILI2DB_ILIC_BASELINE_COMMIT "9dab599e98027208b5e168dcaaa8bd56906a67c2")
-set(ILI2DB_IOX_BASELINE_COMMIT "b06042be57a823dfb4af9735fbe6f692ea00ab81")
+set(ILI2DB_ILIC_BASELINE_COMMIT "e901af64247082b5164252b675d87bd7a2aa829d")
+set(ILI2DB_IOX_BASELINE_COMMIT "c82fd5f5a2cd8c1a06eef7b98f492055fb954460")
 
 set(ILI2DB_ILIC_GIT_REPOSITORY "https://github.com/edigonzales/ilic-fork.git")
 set(ILI2DB_IOX_GIT_REPOSITORY "https://github.com/edigonzales/iox-cpp.git")
