@@ -160,9 +160,8 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                 if (lexical.has_value()) {
                     value = codec_.decodePrimitive(*lexical, *scalar);
                 }
-            } else if (const auto* referenceSource =
-                           std::get_if<mapping::ReferenceColumnSource>(
-                               &source)) {
+            } else if (std::holds_alternative<
+                           mapping::ReferenceColumnSource>(source)) {
                 const mapping::ReferenceMapping* reference =
                     rowenc::findReferenceMapping(catalog_, tableId,
                                                  column.id);
@@ -213,9 +212,8 @@ std::vector<RowMutation> ObjectRowEncoder::encodeTopLevel(
                         column.id, identity.sqlId, context, identities_,
                         deferred_, object);
                 }
-            } else if (const auto* geometrySource =
-                           std::get_if<mapping::GeometryColumnSource>(
-                               &source)) {
+            } else if (std::holds_alternative<
+                           mapping::GeometryColumnSource>(source)) {
                 const mapping::GeometryMapping* geometry =
                     rowenc::findGeometryMapping(catalog_, tableId,
                                                 column.id);

@@ -1,10 +1,9 @@
 # Ili2dbPackaging.cmake — install rules and CMake package metadata.
 #
 # The exported package (ili2dbConfig.cmake) references the dependency targets
-# ilic::core / iox::ilic by name. iox-cpp publishes no CMake package, so the
-# consumer is expected to provision the pinned dependencies itself (FetchContent
-# at the baselines from Ili2dbBaseline.cmake, or local source dirs) before
-# calling find_package(ili2db CONFIG). See docs/reference-baseline.md.
+# ilic::core / iox::ilic by name. The generated config resolves the installed
+# ilic and iox packages before importing the ili2db targets. Source-based
+# consumers continue to use the pinned fallback from Ili2dbBaseline.cmake.
 
 include_guard(GLOBAL)
 
@@ -14,7 +13,7 @@ function(ili2db_configure_packaging)
 
     set(_ili2db_install_targets
         ili2db-core ili2db-model ili2db-mapping ili2db-schema ili2db-db
-        ili2db-metadata ili2db-transfer)
+        ili2db-metadata ili2db-iox-core ili2db-geometry ili2db-transfer)
     if(ILI2DB_ENABLE_GPKG)
         list(APPEND _ili2db_install_targets ili2db-gpkg)
     endif()
@@ -33,6 +32,8 @@ function(ili2db_configure_packaging)
     set_target_properties(ili2db-schema PROPERTIES EXPORT_NAME schema)
     set_target_properties(ili2db-db PROPERTIES EXPORT_NAME db)
     set_target_properties(ili2db-metadata PROPERTIES EXPORT_NAME metadata)
+    set_target_properties(ili2db-iox-core PROPERTIES EXPORT_NAME iox-core)
+    set_target_properties(ili2db-geometry PROPERTIES EXPORT_NAME geometry)
     set_target_properties(ili2db-transfer PROPERTIES EXPORT_NAME transfer)
     if(ILI2DB_ENABLE_GPKG)
         set_target_properties(ili2db-gpkg PROPERTIES EXPORT_NAME gpkg)
@@ -49,6 +50,7 @@ function(ili2db_configure_packaging)
         ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
         LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
         RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+        INCLUDES DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     )
 
     install(DIRECTORY "${PROJECT_SOURCE_DIR}/include/ili2db"

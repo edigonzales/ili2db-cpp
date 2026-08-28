@@ -224,7 +224,7 @@ std::optional<db::DbValue> ValueCodec::decodeOptionalPrimitive(
 
 std::string ValueCodec::encodePrimitive(
     const db::DbValue& value, const ScalarMapping& mapping) const {
-    const ColumnMapping& column = columnOf(catalog_, mapping);
+    (void)mapping;
     return std::visit(
         [&](const auto& alternative) -> std::string {
             using T = std::decay_t<decltype(alternative)>;

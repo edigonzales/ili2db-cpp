@@ -1,6 +1,5 @@
 #include "ili2db/transfer/GeometryBridge.h"
 
-#include "ili2db/core/Error.h"
 #include "ili2db/geometry/Wkb.h"
 
 #include "iox/IomObject.h"
@@ -9,14 +8,6 @@
 
 namespace ili2db {
 namespace transfer {
-
-namespace {
-
-[[noreturn]] void geometryError(const std::string& message) {
-    throw Ili2dbError(ErrorCode::GeometryError, message);
-}
-
-} // namespace
 
 GeometryValue GeometryBridge::toDatabaseGeometry(
     const iox::IomObject& geometry,

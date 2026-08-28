@@ -1,0 +1,15 @@
+{
+  "default-registry": {
+    "kind": "builtin",
+    "baseline": "ce613c41372b23b1f51333815feb3edd87ef8a8b"
+  },
+  "registries": [
+    {
+      "kind": "git",
+      "repository": "https://github.com/edigonzales/ilic-fork.git",
+      "reference": "vcpkg-registry",
+      "baseline": "4c1fcfd5feec69019f2dd87b5f28390ff618b667",
+      "packages": ["ilic", "iox-cpp"]
+    }
+  ]
+}

@@ -149,8 +149,8 @@ void StructureRowEncoder::encodeRow(
             if (lexical.has_value()) {
                 value = codec_.decodePrimitive(*lexical, *scalar);
             }
-        } else if (const auto* referenceSource =
-                       std::get_if<mapping::ReferenceColumnSource>(&source)) {
+        } else if (std::holds_alternative<
+                       mapping::ReferenceColumnSource>(source)) {
             const mapping::ReferenceMapping* reference =
                 rowenc::findReferenceMapping(catalog_, mapping.table,
                                              column.id);
@@ -179,8 +179,8 @@ void StructureRowEncoder::encodeRow(
                     column.id, rowId, context, identities_, deferred_,
                     structure);
             }
-        } else if (const auto* geometrySource =
-                       std::get_if<mapping::GeometryColumnSource>(&source)) {
+        } else if (std::holds_alternative<
+                       mapping::GeometryColumnSource>(source)) {
             const mapping::GeometryMapping* geometry =
                 rowenc::findGeometryMapping(catalog_, mapping.table,
                                             column.id);

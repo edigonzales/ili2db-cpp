@@ -1,20 +1,10 @@
 #include "ili2db/transfer/StatementCache.h"
 
-#include "ili2db/core/Error.h"
-
 #include <string>
 #include <utility>
 
 namespace ili2db {
 namespace transfer {
-
-namespace {
-
-[[noreturn]] void unsupported(const std::string& what) {
-    throw Ili2dbError(ErrorCode::UnsupportedFeature, what);
-}
-
-} // namespace
 
 StatementCache::StatementCache(db::Connection& connection,
                                const schema::SqlDialect& dialect,

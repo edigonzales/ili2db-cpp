@@ -3,12 +3,17 @@
 # In the build tree, ili2db::model references ilic::core via
 # $<BUILD_INTERFACE>, which install(EXPORT) drops (in-tree plain targets
 # cannot be part of the export set). For the installed package the reference
-# is re-attached here; consumers must provision ilic::core / iox::ilic
-# themselves before find_package(ili2db) — see docs/reference-baseline.md.
+# is re-attached here after resolving the installed ilic/iox packages.
 
 @PACKAGE_INIT@
 
 include(CMakeFindDependencyMacro)
+if(NOT TARGET ilic::core)
+    find_dependency(ilic CONFIG)
+endif()
+if(NOT TARGET iox::ilic)
+    find_dependency(iox CONFIG)
+endif()
 if(@ILI2DB_ENABLE_POSTGRES@)
     # ili2db::postgres links PostgreSQL::PostgreSQL (libpq).
     find_dependency(PostgreSQL)
@@ -23,25 +28,17 @@ include("${CMAKE_CURRENT_LIST_DIR}/ili2dbTargets.cmake")
 check_required_components(ili2db)
 
 # ili2db::model / ili2db::mapping reference the dependency targets ilic::core
-# and iox::ilic. iox-cpp publishes no CMake package, so consumers provision
-# the pinned dependencies themselves before find_package(ili2db), e.g.:
-#
-#   include(FetchContent)
-#   FetchContent_Declare(iox
-#       GIT_REPOSITORY https://github.com/edigonzales/iox-cpp.git
-#       GIT_TAG b06042be57a823dfb4af9735fbe6f692ea00ab81)
-#   set(IOX_ENABLE_ILIC ON CACHE BOOL "" FORCE)
-#   set(IOX_FETCH_ILIC ON CACHE BOOL "" FORCE)
-#   set(IOX_ILIC_GIT_TAG 9dab599e98027208b5e168dcaaa8bd56906a67c2
-#       CACHE STRING "" FORCE)
-#   FetchContent_MakeAvailable(iox)
-#
-#   find_package(ili2db CONFIG REQUIRED)
-#
-# See docs/reference-baseline.md for the current pins.
+# and iox::ilic. The installed iox package now declares those dependencies, so
+# find_dependency above makes the installed ili2db package self-contained for
+# normal CMake consumers. Source-based consumers continue to use the
+# controlled fallback in Ili2dbDependencies.cmake.
 if(TARGET ilic::core)
     set_property(TARGET ili2db::model APPEND PROPERTY
         INTERFACE_LINK_LIBRARIES "ilic::core")
+endif()
+if(TARGET iox::core AND TARGET ili2db::iox-core)
+    set_property(TARGET ili2db::iox-core APPEND PROPERTY
+        INTERFACE_LINK_LIBRARIES "iox::core")
 endif()
 
 if(NOT TARGET ilic::core OR NOT TARGET iox::ilic)

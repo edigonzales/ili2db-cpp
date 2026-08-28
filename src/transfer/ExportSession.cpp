@@ -1,6 +1,5 @@
 #include "ili2db/transfer/ExportSession.h"
 
-#include "ili2db/core/Error.h"
 #include "ili2db/transfer/ClassReadPlanBuilder.h"
 #include "ili2db/transfer/ExportLookup.h"
 #include "ili2db/transfer/ExportTypes.h"
@@ -21,10 +20,6 @@ namespace ili2db {
 namespace transfer {
 
 namespace {
-
-[[noreturn]] void exportError(const std::string& message) {
-    throw Ili2dbError(ErrorCode::TransferError, message);
-}
 
 ExportRow readRow(const schema::SqlDialect& dialect,
                   const mapping::TableMapping& table,

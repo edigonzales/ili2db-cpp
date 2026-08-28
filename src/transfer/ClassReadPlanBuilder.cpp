@@ -18,7 +18,6 @@ using mapping::TableMapping;
 /// Column selection expression: plain column or the backend WKB accessor
 /// for geometry (05 §5.6).
 std::string columnExpression(const schema::SqlDialect& dialect,
-                             const TableMapping& table,
                              const ColumnMapping& column,
                              const std::string& alias) {
     if (column.logicalKind == mapping::LogicalColumnKind::Geometry) {
@@ -71,7 +70,7 @@ ClassReadPlan ClassReadPlanBuilder::build(
             if (!select.empty()) {
                 select += ", ";
             }
-            select += columnExpression(dialect, table, column, alias);
+            select += columnExpression(dialect, column, alias);
             plan.bindings.push_back(ResultColumnBinding{table.id, column.id});
         }
         if (chainIndex == 0) {

@@ -370,6 +370,13 @@ target_link_libraries(ili2db_object_row_encoder_test PRIVATE
     ili2db::transfer)
 target_include_directories(ili2db_object_row_encoder_test PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/support")
+if(ILI2DB_ENABLE_POSTGRES)
+    target_compile_definitions(ili2db_object_row_encoder_test PRIVATE
+        ILI2DB_HAS_POSTGRES=1)
+else()
+    target_compile_definitions(ili2db_object_row_encoder_test PRIVATE
+        ILI2DB_HAS_POSTGRES=0)
+endif()
 ili2db_set_warnings(ili2db_object_row_encoder_test)
 add_test(NAME ili2db_object_row_encoder COMMAND ili2db_object_row_encoder_test)
 set_tests_properties(ili2db_object_row_encoder PROPERTIES LABELS "unit")

@@ -43,9 +43,12 @@ int main() {
     }
 
     TEST_CHECK(context, std::strlen(ILI2DB_VERSION_STRING) > 0);
-    TEST_CHECK(context, ILI2DB_VERSION_MAJOR >= 0);
-    TEST_CHECK(context, ILI2DB_VERSION_MINOR >= 0);
-    TEST_CHECK(context, ILI2DB_VERSION_PATCH >= 0);
+    static_assert(ILI2DB_VERSION_MAJOR >= 0,
+                  "ILI2DB_VERSION_MAJOR must be non-negative");
+    static_assert(ILI2DB_VERSION_MINOR >= 0,
+                  "ILI2DB_VERSION_MINOR must be non-negative");
+    static_assert(ILI2DB_VERSION_PATCH >= 0,
+                  "ILI2DB_VERSION_PATCH must be non-negative");
 
     TEST_CHECK(context, std::strlen(ili2db::DependencyInfo::ilicVersion) > 0);
     TEST_CHECK(context, std::strlen(ili2db::DependencyInfo::ioxVersion) > 0);

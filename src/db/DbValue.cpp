@@ -37,8 +37,9 @@ const char* dbValueName(const DbValue& value) noexcept {
                 return "timestamp";
             } else if constexpr (std::is_same_v<T, GeometryDbValue>) {
                 return "geometry";
+            } else {
+                return "unknown";
             }
-            return "unknown";
         },
         value);
 }

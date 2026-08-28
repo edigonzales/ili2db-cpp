@@ -78,7 +78,6 @@ private:
     void fail();
 
     db::Connection& connection_;
-    const schema::SqlDialect& dialect_;
     const mapping::MappingCatalog& catalog_;
     IdGenerator& idGenerator_;
     GeometryValueBinder& geometryBinder_;

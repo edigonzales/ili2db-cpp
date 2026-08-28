@@ -1,0 +1,12 @@
+{
+  "name": "ili2db-cpp",
+  "version-string": "0.1.0",
+  "dependencies": [
+    {
+      "name": "iox-cpp",
+      "features": [
+        "ilic"
+      ]
+    }
+  ]
+}

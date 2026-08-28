@@ -146,9 +146,8 @@ void AssociationRowEncoder::encode(
             if (lexical.has_value()) {
                 value = codec_.decodePrimitive(*lexical, *scalar);
             }
-        } else if (const auto* referenceSource =
-                       std::get_if<mapping::ReferenceColumnSource>(
-                           &source)) {
+        } else if (std::holds_alternative<mapping::ReferenceColumnSource>(
+                       source)) {
             const mapping::ReferenceMapping* reference =
                 findReferenceMapping(catalog_, association.mainTable,
                                      column.id);

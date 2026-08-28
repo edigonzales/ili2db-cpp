@@ -240,7 +240,6 @@ void ObjectAssembler::assembleStructures(
     iox::IomObject& object, const ExportRow& row,
     const mapping::StructureMapping& structure) const {
     const std::string name = shortName(structure.property.value);
-    const TableMapping& table = catalog_.table(structure.table);
     const std::vector<ExportRow> rows =
         lookup_.structureRows(row.sqlId, structure);
     for (const ExportRow& structureRow : rows) {

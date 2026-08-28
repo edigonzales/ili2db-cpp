@@ -23,7 +23,6 @@ using mapping::TableMapping;
 }
 
 std::string columnExpression(const schema::SqlDialect& dialect,
-                             const TableMapping& table,
                              const ColumnMapping& column,
                              const std::string& alias) {
     if (column.logicalKind == mapping::LogicalColumnKind::Geometry) {
@@ -136,7 +135,7 @@ std::vector<ExportRow> ExportLookup::structureRows(
             }
         }
         expressions.push_back(
-            columnExpression(dialect_, table, column, alias));
+            columnExpression(dialect_, column, alias));
     }
     std::string sql = "SELECT ";
     for (std::size_t index = 0; index < expressions.size(); ++index) {
@@ -180,7 +179,7 @@ std::vector<ExportRow> ExportLookup::collectionRows(
             sql += ", ";
         }
         first = false;
-        sql += columnExpression(dialect_, table, column, alias);
+        sql += columnExpression(dialect_, column, alias);
     }
     sql += " FROM " + dialect_.quoteIdentifier(table.sqlName) + " " + alias +
            " WHERE " + alias + "." +
@@ -218,7 +217,7 @@ std::vector<ExportRow> ExportLookup::embeddedAssociationRows(
             sql += ", ";
         }
         first = false;
-        sql += columnExpression(dialect_, table, column, alias);
+        sql += columnExpression(dialect_, column, alias);
     }
     sql += " FROM " + dialect_.quoteIdentifier(table.sqlName) + " " + alias +
            " WHERE " + alias + "." +

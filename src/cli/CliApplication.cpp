@@ -447,6 +447,17 @@ int runInspectMapping(const std::vector<std::string>& modelFiles,
     }
 }
 
+bool parseCrsOption(const std::string& text,
+                    ili2db::mapping::CrsBinding& binding) {
+    const std::size_t colon = text.find(':');
+    if (colon == std::string::npos) {
+        return false;
+    }
+    binding.authority = text.substr(0, colon);
+    binding.code = std::atoi(text.substr(colon + 1).c_str());
+    return binding.code > 0;
+}
+
 } // namespace
 
 #if ILI2DB_ENABLE_POSTGRES
@@ -462,17 +473,6 @@ struct CreateSchemaCliOptions final {
     std::optional<ili2db::mapping::CrsBinding> defaultCrs;
     bool createPostgisExtension = false;
 };
-
-bool parseCrsOption(const std::string& text,
-                    ili2db::mapping::CrsBinding& binding) {
-    const std::size_t colon = text.find(':');
-    if (colon == std::string::npos) {
-        return false;
-    }
-    binding.authority = text.substr(0, colon);
-    binding.code = std::atoi(text.substr(colon + 1).c_str());
-    return binding.code > 0;
-}
 
 int runCreateSchema(const std::vector<std::string>& modelFiles,
                     const CreateSchemaCliOptions& options) {
