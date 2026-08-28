@@ -23,11 +23,11 @@ const ColumnMapping& TableMapping::column(ColumnId columnId) const {
 }
 
 std::optional<ColumnId> TableMapping::systemColumn(
-    SystemColumnKind kind) const {
+    SystemColumnKind columnKind) const {
     for (const ColumnMapping& candidate : columns) {
         const auto* source =
             std::get_if<SystemColumnSource>(&candidate.source);
-        if (source != nullptr && source->kind == kind) {
+        if (source != nullptr && source->kind == columnKind) {
             return candidate.id;
         }
     }

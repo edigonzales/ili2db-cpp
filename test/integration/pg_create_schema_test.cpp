@@ -258,8 +258,7 @@ void verifyMetadataReadBack(
     ili2db::test::TestContext& context,
     ili2db::postgres::PgConnection& connection,
     const std::string& schema,
-    const MappingCatalog& catalog,
-    const ilic::ModelCompilation& compilation) {
+    const MappingCatalog& catalog) {
     const ili2db::metadata::MetadataRepository repository(
         ili2db::metadata::MetadataDialect::PostgreSql, schema);
     ili2db::db::Connection& dbConnection = connection;
@@ -414,8 +413,7 @@ int main() {
 
     // 4. Metadata must be readable directly after create (phase 5 exit
     //    criterion) and match the planned catalog.
-    verifyMetadataReadBack(context, connection, schema, catalog,
-                           compilation);
+    verifyMetadataReadBack(context, connection, schema, catalog);
 
     // 5. Error case: creating the schema again must fail cleanly instead    //    of silently reusing it (05-database-backends.md §14).
     {
