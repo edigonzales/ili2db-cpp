@@ -1,6 +1,5 @@
 #include "ili2db/gpkg/GpkgIdGenerator.h"
 
-#include "ili2db/core/Error.h"
 #include "ili2db/db/DbValue.h"
 #include "ili2db/mapping/Table.h"
 
@@ -11,14 +10,6 @@
 
 namespace ili2db {
 namespace gpkg {
-
-namespace {
-
-[[noreturn]] void gpkgError(const std::string& message) {
-    throw Ili2dbError(ErrorCode::DatabaseError, message);
-}
-
-} // namespace
 
 GpkgIdGenerator::GpkgIdGenerator(db::Connection& connection,
                                  const mapping::MappingCatalog& catalog) {

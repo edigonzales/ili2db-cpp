@@ -17,10 +17,16 @@ jobs:
         include:
           - name: linux-x64
             os: ubuntu-24.04
+            gpkg: ON
           - name: macos-arm64
             os: macos-14
+            gpkg: ON
           - name: windows-x64
             os: windows-2022
+            # The Windows runner has no SQLite development headers/library for
+            # a plain CMake source build. GeoPackage is exercised in the
+            # vcpkg-backed package job below.
+            gpkg: OFF
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +36,8 @@ jobs:
           cmake -S . -B build
           -DCMAKE_BUILD_TYPE=Release
           -DILI2DB_WARNINGS_AS_ERRORS=ON
-          -DILI2DB_ENABLE_INSTALL=ON
+          -DILI2DB_ENABLE_INSTALL=OFF
+          -DILI2DB_ENABLE_GPKG=${{ matrix.gpkg }}
 
       - name: Build
         run: cmake --build build --parallel

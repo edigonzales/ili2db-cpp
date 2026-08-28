@@ -1,6 +1,5 @@
 #include "ili2db/gpkg/GeoPackageCatalogWriter.h"
 
-#include "ili2db/core/Error.h"
 #include "ili2db/db/DbValue.h"
 
 #include <string>
@@ -14,10 +13,6 @@ namespace gpkg {
 namespace {
 
 using db::DbValue;
-
-[[noreturn]] void gpkgError(const std::string& message) {
-    throw Ili2dbError(ErrorCode::DatabaseError, message);
-}
 
 bool srsExists(db::Connection& connection, int epsg) {
     auto cursor = connection.query(

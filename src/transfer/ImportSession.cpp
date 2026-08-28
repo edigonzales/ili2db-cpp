@@ -65,7 +65,6 @@ ImportSession::ImportSession(db::Connection& connection,
                              ImportMetadataWriter& metadataWriter,
                              ImportOptions options)
     : connection_(connection),
-      dialect_(dialect),
       catalog_(catalog),
       idGenerator_(idGenerator),
       geometryBinder_(geometryBinder),
